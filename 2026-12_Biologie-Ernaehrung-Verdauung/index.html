@@ -1,0 +1,1828 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lernzentrale">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="/lernzentrale/icon.png">
+<link rel="icon" href="/lernzentrale/icon.png">
+<style>:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }</style>
+<title>Ex-Trainer Zellatmung</title>
+<meta name="description" content="Natur und Technik, Biologie: Zellatmung und unsere Nahrung – Ex-Training zur Stoff- und Energieumwandlung.">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  /* Layout: a calm crash plan on squared paper in the green of the Bio-Labor; cell, organs and arrows are drawn inline as SVG */
+  :root {
+    --paper: #f6faf7;
+    --sheet: #ffffff;
+    --rule: #dde7e1;
+    --line: #c3d2c9;
+    --ink: #1d2b24;
+    --ink-soft: #56685e;
+    --pen: #1d6b3f;
+    --on-pen: #ffffff;
+    --ocker: #c98a1b;
+    --ocker-ink: #8a5a10;
+    --ocker-bg: #fbf1dc;
+    --good: #23824f;
+    --good-bg: #e2f4e9;
+    --almost: #8a5a00;
+    --almost-bg: #fdf1d3;
+    --bad: #b8460f;
+    --bad-bg: #fde9dd;
+    --merk: #c8433a;
+    --merk-bg: #fdeceA;
+    --merk-ink: #8f2a22;
+    --plasma: #f6f2d8;
+    --membrane: #b08a4a;
+    --nucleus: #d9c8f0;
+    --nucleus-edge: #7a5aa8;
+    --mito: #f3a76b;
+    --mito-edge: #b0602a;
+    --bolt: #f5c518;
+    --bolt-edge: #b8860b;
+    --gut: #d6c07e;
+    --gut-edge: #9c8443;
+    --lung: #a9c4e8;
+    --lung-edge: #5d82b8;
+    --arrow: #ffffff;
+    --arrow-edge: #6f8379;
+    --f-hand: 'Playpen Sans', 'Chalkboard SE', 'Comic Sans MS', cursive;
+    --f-body: 'Andika', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1a15;
+      --sheet: #16231d;
+      --rule: #1b2a23;
+      --line: #2d4237;
+      --ink: #e6f0ea;
+      --ink-soft: #a3b8ac;
+      --pen: #7fd6a0;
+      --on-pen: #0f1a15;
+      --ocker: #e0a94a;
+      --ocker-ink: #f0c27a;
+      --ocker-bg: #3a2c12;
+      --good: #68d39a;
+      --good-bg: #16392a;
+      --almost: #f3c35b;
+      --almost-bg: #3d3115;
+      --bad: #ffa477;
+      --bad-bg: #44261a;
+      --merk: #ff8a7a;
+      --merk-bg: #3d1e1b;
+      --merk-ink: #ffb3a8;
+      --plasma: #3e3b28;
+      --membrane: #e2bd80;
+      --nucleus: #574483;
+      --nucleus-edge: #c9aef2;
+      --mito: #ae6631;
+      --mito-edge: #f6b788;
+      --bolt: #ffd84d;
+      --bolt-edge: #ffe9a0;
+      --gut: #8a7740;
+      --gut-edge: #e3cf8f;
+      --lung: #3b5b86;
+      --lung-edge: #a9c4e8;
+      --arrow: #22342b;
+      --arrow-edge: #a3b8ac;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1a15;
+    --sheet: #16231d;
+    --rule: #1b2a23;
+    --line: #2d4237;
+    --ink: #e6f0ea;
+    --ink-soft: #a3b8ac;
+    --pen: #7fd6a0;
+    --on-pen: #0f1a15;
+    --ocker: #e0a94a;
+    --ocker-ink: #f0c27a;
+    --ocker-bg: #3a2c12;
+    --good: #68d39a;
+    --good-bg: #16392a;
+    --almost: #f3c35b;
+    --almost-bg: #3d3115;
+    --bad: #ffa477;
+    --bad-bg: #44261a;
+    --merk: #ff8a7a;
+    --merk-bg: #3d1e1b;
+    --merk-ink: #ffb3a8;
+    --plasma: #3e3b28;
+    --membrane: #e2bd80;
+    --nucleus: #574483;
+    --nucleus-edge: #c9aef2;
+    --mito: #ae6631;
+    --mito-edge: #f6b788;
+    --bolt: #ffd84d;
+    --bolt-edge: #ffe9a0;
+    --gut: #8a7740;
+    --gut-edge: #e3cf8f;
+    --lung: #3b5b86;
+    --lung-edge: #a9c4e8;
+    --arrow: #22342b;
+    --arrow-edge: #a3b8ac;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font: 400 17px/1.5 var(--f-body);
+    -webkit-tap-highlight-color: transparent;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  button, input, textarea { font: inherit; color: inherit; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible, g[tabindex]:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding-block: 10px 48px; display: flex; flex-direction: column; gap: 18px; }
+
+  #view { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .hublink { align-self: flex-start; display: inline-flex; align-items: center; min-height: 36px; color: var(--pen); font-weight: 700; text-decoration: none; margin-bottom: -10px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font: 800 clamp(1.45rem, 5vw, 2rem)/1.1 var(--f-hand); color: var(--pen); background: none; border: 0; padding: 0; min-height: 44px; cursor: pointer; text-align: left; }
+  .brand svg { width: 36px; height: 36px; flex: none; }
+  .pill { font: 700 .95rem/1 var(--f-body); padding: .5em .85em; border-radius: 999px; background: var(--sheet); border: 1.5px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  h2 { font: 800 1.35rem/1.2 var(--f-hand); margin: 0; color: var(--ink); text-wrap: balance; }
+  h3 { font: 800 1.1rem/1.25 var(--f-hand); margin: 0; }
+  p { margin: 0; }
+  .muted { color: var(--ink-soft); }
+  .small { font-size: .9rem; }
+  .label { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+
+  .sheet { background: var(--sheet); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .spread { justify-content: space-between; }
+  .center { justify-content: center; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border-radius: 12px; border: 2px solid var(--pen); background: var(--pen); color: var(--on-pen); font-weight: 700; font-size: 1.05rem; cursor: pointer; text-align: center; }
+  .btn.ghost { background: var(--sheet); color: var(--pen); }
+  .btn.small { min-height: 48px; padding: 0 14px; font-size: .95rem; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn[disabled] { opacity: .45; cursor: default; }
+  .linkbtn { background: none; border: 0; color: var(--pen); font-weight: 700; padding: 8px 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .iconbtn { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 1.5px solid var(--line); background: var(--sheet); display: grid; place-items: center; cursor: pointer; color: var(--ink); }
+  .iconbtn svg { width: 20px; height: 20px; }
+  .speak { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .speak .hint { font-size: .82rem; color: var(--ink-soft); }
+
+  /* Home */
+  .hero { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 20px; align-items: center; }
+  .hero > svg { width: 100%; height: auto; display: block; }
+  .count { font: 800 clamp(1.7rem, 6.5vw, 2.3rem)/1.1 var(--f-hand); color: var(--pen); }
+  .bar { height: 12px; border-radius: 99px; background: var(--rule); overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--pen); border-radius: 99px; transition: width .4s; }
+  .bar.thin { height: 8px; }
+  .bar.ocker > span { background: var(--ocker); }
+
+  .round { background: var(--sheet); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .round.now { border: 2px solid var(--ocker); box-shadow: 0 0 0 4px var(--ocker-bg); }
+  .round.done { border-color: var(--good); }
+  .round.locked { opacity: .78; }
+  .rhead { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+  .rnum { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: 800 1.45rem/1 var(--f-hand); border: 3px solid var(--line); color: var(--ink-soft); background: var(--sheet); }
+  .round.now .rnum { border-color: var(--ocker); color: var(--ocker-ink); }
+  .round.done .rnum { background: var(--good); border-color: var(--good); color: var(--on-pen); }
+  .rhead h3 { color: var(--ink); }
+  .rtag { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: 4px 10px; border-radius: 99px; border: 1.5px solid var(--line); color: var(--ink-soft); white-space: nowrap; }
+  .round.now .rtag { border-color: var(--ocker); color: var(--ocker-ink); background: var(--ocker-bg); }
+  .round.done .rtag { border-color: var(--good); color: var(--good); background: var(--good-bg); }
+  .lock { font-size: .92rem; color: var(--ink-soft); border-left: 4px solid var(--line); padding: 4px 0 4px 12px; }
+  .mini { display: flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .mini .bar { flex: 1; }
+  .r3steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .r3step { text-align: left; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; background: var(--sheet); display: flex; flex-direction: column; gap: 6px; cursor: pointer; min-height: 92px; min-width: 0; }
+  .r3step.ok { border-color: var(--good); background: var(--good-bg); }
+  .r3step[disabled] { cursor: default; opacity: .6; }
+  .r3step h3 { color: var(--pen); font-size: 1.02rem; }
+
+  .path { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; position: relative; }
+  .path::before { content: ''; position: absolute; left: 23px; top: 20px; bottom: 20px; border-left: 3px dashed var(--line); }
+  .station { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; align-items: start; width: 100%; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; }
+  .station .num { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font: 800 1.2rem/1 var(--f-hand); background: var(--sheet); border: 3px solid var(--line); color: var(--ink-soft); z-index: 1; }
+  .station.started .num { border-color: var(--pen); color: var(--pen); }
+  .station.complete .num { background: var(--pen); border-color: var(--pen); color: var(--on-pen); }
+  .station.next .num { border-color: var(--ocker); color: var(--ocker-ink); box-shadow: 0 0 0 5px var(--ocker-bg); }
+  .station .card { background: var(--sheet); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .station.next .card { border-color: var(--ocker); }
+  .station:active .card { transform: scale(.99); }
+  .station .card .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .stars { color: var(--ocker); letter-spacing: .08em; white-space: nowrap; font-size: 1.1rem; }
+  .stars .off { color: var(--line); }
+  .steps { display: flex; flex-wrap: wrap; gap: 6px; }
+  .steps span { font-size: .8rem; font-weight: 700; padding: 2px 9px; border-radius: 99px; border: 1.5px solid var(--line); color: var(--ink-soft); }
+  .steps span.on { border-color: var(--good); color: var(--good); background: var(--good-bg); }
+  .nexttag { font-size: .78rem; font-weight: 800; color: var(--ocker-ink); text-transform: uppercase; letter-spacing: .06em; }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+  .tile { text-align: left; background: var(--sheet); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; min-height: 104px; min-width: 0; }
+  .tile:active { transform: scale(.98); }
+  .tile h3 { color: var(--pen); }
+  .tile p { font-size: .92rem; color: var(--ink-soft); }
+
+  /* Station */
+  .stepcard { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .stepcard .dot { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; border: 2.5px solid var(--line); background: var(--sheet); color: var(--ink-soft); }
+  .stepcard.on .dot { border-color: var(--good); background: var(--good); color: var(--on-pen); }
+  .stepcard .stack { gap: 8px; }
+
+  /* Learning content */
+  .notes ul { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; }
+  .merk { border: 2.5px solid var(--merk); background: var(--merk-bg); border-radius: 10px; padding: 10px 14px; font: 600 1.06rem/1.5 var(--f-hand); }
+  .merk .label { display: block; color: var(--merk-ink); font-family: var(--f-body); }
+  .rueck { border: 2px dashed var(--line); border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
+  .muster { border: 2px dashed var(--ocker); background: color-mix(in srgb, var(--ocker-bg) 60%, var(--sheet)); border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .muster > .label { color: var(--ocker-ink); }
+  .hl { font: 700 1.05rem/1.3 var(--f-hand); color: var(--pen); }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a { color: var(--pen); font-weight: 700; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 99px; text-decoration: none; background: var(--sheet); font-size: .92rem; }
+  .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .facts li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; }
+  .facts b { color: var(--ink-soft); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; }
+
+  /* Word equation */
+  .eq { display: flex; flex-direction: column; align-items: center; gap: 2px; font: 700 1rem/1.3 var(--f-hand); text-align: center; }
+  .eq .arr { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .eq .arr > b { transform: rotate(90deg); }
+  .eq .side { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: nowrap; min-width: 0; }
+  .eq .side > span { padding: 6px 4px; border-bottom: 2.5px solid var(--pen); overflow-wrap: anywhere; }
+  .eq b { font: 800 1.3rem/1 var(--f-body); color: var(--ink-soft); }
+  .eqe { display: flex; align-items: center; justify-content: center; gap: 6px; font: 700 1.08rem/1.3 var(--f-hand); }
+  .eqe svg, .tline svg.boltic { width: 26px; height: 34px; flex: none; vertical-align: middle; }
+  .eqe > span { padding: 6px 10px; border-bottom: 2.5px solid var(--ocker); }
+  .eqbox { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; container-type: inline-size; }
+  .eqslot { min-height: 50px; min-width: 92px; max-width: 100%; flex: 0 1 auto; padding: 6px 8px; border-radius: 10px; border: 2px dashed var(--pen); background: var(--sheet); cursor: pointer; font: 700 .95rem/1.25 var(--f-hand); overflow-wrap: anywhere; }
+  .eq.build .side { flex-wrap: nowrap; }
+  .eqslot.full { border-style: solid; }
+  .eqslot.ok { border-color: var(--good); background: var(--good-bg); }
+  .eqslot.no { border-color: var(--bad); background: var(--bad-bg); }
+  .eqslot[disabled] { cursor: default; }
+  .eq.build { gap: 8px; }
+  @container (min-width: 660px) {
+    .eq:not(.build) { display: grid; grid-template-columns: auto auto auto; justify-content: center; align-items: center; gap: 2px 12px; }
+    .eq:not(.build) .side > span { white-space: nowrap; }
+    .eq:not(.build) .arr { display: contents; }
+    .eq:not(.build) .side:first-child { grid-column: 1; grid-row: 1; }
+    .eq:not(.build) .side:last-child { grid-column: 3; grid-row: 1; }
+    .eq:not(.build) .arr > b { grid-column: 2; grid-row: 1; justify-self: center; transform: none; }
+    .eq:not(.build) .arr .eqe { grid-column: 2; grid-row: 2; }
+  }
+
+  /* Mind map */
+  .mind { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .mtitle { font: 800 1.15rem/1.3 var(--f-hand); color: var(--pen); text-decoration: underline wavy var(--pen) 1.5px; text-underline-offset: 6px; padding-bottom: 4px; }
+  .mlines { width: 60%; height: 22px; border: 2.5px solid var(--pen); border-bottom: 0; border-radius: 10px 10px 0 0; margin-top: 8px; }
+  .mboxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+  .mbox { border: 2.5px solid var(--pen); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .mbox ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font: 600 1rem/1.4 var(--f-hand); }
+  .mbox ul li::before { content: '– '; }
+  .mname { font: 800 1.05rem/1.3 var(--f-hand); }
+  .leaves { display: flex; flex-wrap: wrap; gap: 6px; }
+  .leaves span { padding: 4px 10px; border-radius: 99px; border: 1.5px solid var(--pen); font: 700 .95rem/1.3 var(--f-hand); overflow-wrap: anywhere; }
+
+  /* Cell drawing */
+  .fig { width: 100%; height: auto; display: block; }
+  .figwrap { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .figwrap .fig, .prompt .fig { max-width: 400px; }
+  .prompt .cell { max-height: 72vh; }
+  .figcap { font-size: .85rem; color: var(--ink-soft); text-align: center; }
+  .cell .plasma { fill: var(--plasma); stroke: var(--membrane); stroke-width: 3; }
+  .cell .nuc { fill: var(--nucleus); stroke: var(--nucleus-edge); stroke-width: 2; }
+  .cell .mito { fill: var(--mito); stroke: var(--mito-edge); stroke-width: 1.6; }
+  .cell .crista { fill: none; stroke: var(--mito-edge); stroke-width: 1.3; stroke-linejoin: round; }
+  .cell .bolt { fill: var(--bolt); stroke: var(--bolt-edge); stroke-width: 1.5; stroke-linejoin: round; }
+  .cell .gut { fill: none; stroke: var(--gut); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .cell .gut2 { fill: none; stroke: var(--gut-edge); stroke-width: 3; stroke-linecap: round; }
+  .cell .lobe { fill: var(--lung); stroke: var(--lung-edge); stroke-width: 2; }
+  .cell .trachea { fill: none; stroke: var(--lung-edge); stroke-width: 4; stroke-linecap: round; }
+  .cell .barr { fill: var(--arrow); stroke: var(--arrow-edge); stroke-width: 1.8; stroke-linejoin: round; }
+  .cell .org { font: 700 14px var(--f-body); fill: var(--ink-soft); }
+  .cell .dir { font: 700 12px var(--f-body); fill: var(--ink-soft); text-anchor: middle; letter-spacing: .06em; text-transform: uppercase; }
+  .slot .hit { fill: transparent; }
+  .slot .box { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; }
+  .slot.empty .box { stroke: var(--pen); stroke-dasharray: 5 4; }
+  .slot.click { cursor: pointer; }
+  .slot.ok .box { fill: var(--good-bg); stroke: var(--good); }
+  .slot.help .box { fill: var(--almost-bg); stroke: var(--almost); }
+  .slot.pre .box { stroke: var(--line); }
+  .slot .st { font: 700 15px var(--f-hand); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+  .slot .nb circle { fill: var(--sheet); stroke: var(--pen); stroke-width: 2; }
+  .slot .nb text { font: 800 13px var(--f-body); fill: var(--pen); text-anchor: middle; dominant-baseline: central; }
+  .cell.has-sel .slot.empty .box { stroke: var(--ocker); stroke-width: 2.5; }
+  .cell.has-sel .slot.empty .nb circle { fill: var(--ocker-bg); stroke: var(--ocker); }
+  .slotnums { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .slotnums .btn { min-width: 52px; padding: 0 12px; }
+
+  /* Quiz */
+  .qbar { display: flex; align-items: center; gap: 12px; }
+  .qbar .track { flex: 1; display: flex; gap: 4px; min-width: 0; }
+  .qbar .track span { flex: 1; height: 10px; border-radius: 99px; background: var(--rule); }
+  .qbar .track span.ok { background: var(--good); }
+  .qbar .track span.almost { background: var(--almost); }
+  .qbar .track span.no { background: var(--bad); }
+  .qbar .track span.now { background: var(--pen); }
+  .prompt { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding-block: 20px; }
+  .question { font: 600 clamp(1.12rem, 4.2vw, 1.4rem)/1.4 var(--f-hand); max-width: 38ch; text-wrap: balance; overflow-wrap: anywhere; }
+  .options { display: grid; gap: 10px; }
+  .options.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opt { min-height: 58px; text-align: left; padding: 12px 16px; border-radius: 12px; border: 2px solid var(--line); background: var(--sheet); cursor: pointer; font-size: 1.04rem; line-height: 1.35; display: flex; align-items: center; gap: 12px; overflow-wrap: anywhere; min-width: 0; }
+  .options.two .opt { justify-content: center; text-align: center; font-weight: 700; }
+  .opt:active { transform: scale(.98); }
+  .opt .key { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: .8rem; color: var(--ink-soft); }
+  .options.two .key { display: none; }
+  .opt.correct { border-color: var(--good); background: var(--good-bg); }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+  .opt.chosen { border-color: var(--pen); border-width: 3px; }
+  .opt.dim { opacity: .45; }
+  .opt[disabled] { cursor: default; }
+  .confask { border: 2px solid var(--pen); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; background: var(--sheet); }
+  .feedback { border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; border: 2px solid var(--good); background: var(--good-bg); min-width: 0; }
+  .feedback.no { border-color: var(--bad); background: var(--bad-bg); }
+  .feedback.almost { border-color: var(--almost); background: var(--almost-bg); }
+  .feedback .verdict { font: 800 1.3rem/1.2 var(--f-hand); color: var(--good); }
+  .feedback.no .verdict { color: var(--bad); }
+  .feedback.almost .verdict { color: var(--almost); }
+  .heft { margin: 0; padding: 10px 14px; border-left: 4px solid var(--pen); background: var(--sheet); border-radius: 0 10px 10px 0; font: 500 1rem/1.5 var(--f-hand); display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+  .heft .label { font-family: var(--f-body); }
+  .when { font-size: .88rem; color: var(--ink-soft); }
+
+  .tline { font: 500 1.12rem/2.4 var(--f-body); text-align: left; overflow-wrap: anywhere; }
+  .tin { min-height: 48px; min-width: 0; width: 100%; padding: 8px 14px; border-radius: 10px; border: 2px solid var(--line); background: var(--sheet); font-size: 1.12rem; }
+  .tline .tin { width: auto; display: inline-block; min-width: 5ch; max-width: 100%; min-height: 44px; padding: 4px 10px; line-height: 1.3; vertical-align: middle; border-style: dashed; border-color: var(--pen); }
+  .tin.ok { border: 2px solid var(--good); background: var(--good-bg); }
+  .tin.no { border: 2px solid var(--bad); background: var(--bad-bg); }
+  textarea.tin { min-height: 110px; resize: vertical; line-height: 1.45; }
+  .reslist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .reslist li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: start; }
+  .ok-t { color: var(--good); font-weight: 800; }
+  .no-t { color: var(--bad); font-weight: 800; }
+  .yours { border: 1.5px dashed var(--line); border-radius: 10px; padding: 8px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  .bank { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .term { min-height: 50px; padding: 8px 14px; border-radius: 10px; border: 2px solid var(--line); background: var(--sheet); cursor: pointer; font-weight: 700; text-align: left; overflow-wrap: anywhere; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; }
+  .term:active { transform: scale(.97); }
+  .term.sel { border-color: var(--pen); border-width: 3px; background: color-mix(in srgb, var(--ocker) 18%, var(--sheet)); }
+  .term[disabled] { opacity: .35; cursor: default; }
+
+  .answer { display: flex; gap: 10px; }
+  .answer input { flex: 1; }
+  .entries { display: flex; flex-wrap: wrap; gap: 8px; }
+  .entry { display: inline-flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--sheet); font-weight: 700; max-width: 100%; overflow-wrap: anywhere; }
+  .entry button { width: 40px; height: 40px; border: 0; background: none; cursor: pointer; border-radius: 50%; color: var(--ink-soft); flex: none; display: grid; place-items: center; }
+  .entry button svg { width: 16px; height: 16px; }
+
+  .rate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .rate button { min-height: 52px; border-radius: 12px; border: 2px solid var(--line); background: var(--sheet); font-weight: 700; cursor: pointer; padding: 6px; }
+  .rate button[aria-pressed="true"].r-h { border-color: var(--good); background: var(--good-bg); }
+  .rate button[aria-pressed="true"].r-t { border-color: var(--almost); background: var(--almost-bg); }
+  .rate button[aria-pressed="true"].r-f { border-color: var(--bad); background: var(--bad-bg); }
+  .checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .checklist li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: start; }
+  .checklist .ic { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; border: 2px solid var(--line); font-size: .85rem; }
+  .checklist .found .ic { border-color: var(--good); color: var(--good); }
+  .critbtn { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; width: 100%; min-height: 52px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--sheet); cursor: pointer; }
+  .critbtn .box { width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; }
+  .critbtn[aria-pressed="true"] { border-color: var(--good); background: var(--good-bg); }
+  .critbtn .found { display: block; margin-top: 2px; font-size: .85rem; color: var(--ink-soft); }
+  .spellnote { color: var(--bad); font-size: .9rem; }
+  .critbtn[aria-pressed="true"] .box { border-color: var(--good); background: var(--good); color: var(--on-pen); }
+
+  .zones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .zone { min-height: 120px; padding: 10px; border-radius: 12px; border: 2.5px solid var(--pen); background: var(--sheet); cursor: pointer; display: flex; flex-direction: column; gap: 6px; text-align: left; min-width: 0; }
+  .zone.ready { outline: 3px solid var(--ocker); outline-offset: 2px; }
+  .zone h3 { font-size: 1rem; }
+  .zone .zs { font-size: .85rem; color: var(--ink-soft); font-weight: 400; }
+  .chipok { font-size: .86rem; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: var(--good-bg); border: 2px solid var(--good); overflow-wrap: anywhere; }
+  .chipok.help { border-color: var(--almost); background: var(--almost-bg); }
+
+  /* Video */
+  .vbox { position: relative; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+  .vbox video { width: 100%; height: 100%; display: block; }
+  .vph { border-radius: 12px; border: 2px dashed var(--line); aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 16px; background: var(--sheet); }
+  .vph b { font: 800 1.3rem/1.2 var(--f-hand); color: var(--pen); }
+  .vbox, .vph { width: 100%; max-width: calc(70vh * 16 / 9); margin-inline: auto; }
+
+  /* Parents */
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .confirm { border: 2px solid var(--bad); background: var(--bad-bg); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .kpi { border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+  .kpi b { display: block; font: 800 1.4rem/1.1 var(--f-hand); font-variant-numeric: tabular-nums; }
+  .kpi.alert { border-color: var(--bad); background: var(--bad-bg); }
+  .note { border-left: 4px solid var(--ocker); padding: 6px 0 6px 12px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .seg button[aria-pressed="true"] { background: var(--pen); color: var(--on-pen); }
+  input[type="date"].tin { width: auto; }
+
+  .legal { text-align: center; font-size: .82rem; color: var(--ink-soft); padding-top: 8px; }
+  .legal a { color: inherit; display: inline-block; padding: 6px 4px; }
+
+  @media (max-width: 600px) {
+    .hero { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+    .hero > svg { max-width: 130px; }
+    .hero .stats { width: 100%; }
+    .sheet { padding: 14px; }
+    .mboxes { grid-template-columns: minmax(0, 1fr); }
+    .mlines { display: none; }
+    .r3steps { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 400px) {
+    .options.two { grid-template-columns: minmax(0, 1fr); }
+    .rate { grid-template-columns: minmax(0, 1fr); }
+    .zones { grid-template-columns: minmax(0, 1fr); }
+    .zone { min-height: 70px; }
+    .rhead { grid-template-columns: 44px minmax(0, 1fr); }
+    .rhead .rtag { grid-column: 2; justify-self: start; }
+    .rnum { width: 44px; height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar > span { transition: none; }
+  }
+  @media print {
+    body { background: none; }
+    .hublink, header.top, .legal, .speak, .toc, .noprint, .qbar .iconbtn { display: none !important; }
+    .sheet { border: 0; padding: 6px 0; }
+  }
+</style>
+
+<div class="wrap">
+  <a class="hublink" id="hubLink" href="../" hidden>‹ Lernzentrale</a>
+  <header class="top">
+    <button class="brand" data-act="home" aria-label="Zur Startseite">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="19" rx="15" ry="12" fill="none" stroke="currentColor" stroke-width="2.2"/><ellipse cx="10" cy="21" rx="4.5" ry="2.4" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-20 10 21)"/><ellipse cx="26" cy="22" rx="4.5" ry="2.4" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(20 26 22)"/><path d="M19 9 14.5 18h4l-2 9 6.5-11h-4l2-7z" fill="currentColor"/></svg>
+      Ex-Trainer
+    </button>
+    <span class="pill" id="statPill"></span>
+  </header>
+  <main id="view" aria-live="polite"></main>
+  <footer class="legal"><a href="https://breitec.de/#impressum" target="_blank" rel="noopener">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></footer>
+</div>
+
+<script>
+  // ---------- Notebook content (page 2 only, wording as in the notebook, typos fixed) ----------
+  const HEAD = '2. Stoff- und Energieumwandlung';
+  const MERKE1 = 'Unser Körper braucht immer Energie – auch in Ruhe.';
+  const MERKE2 = 'Diese Energie wird bei der Zellatmung in den Mitochondrien freigesetzt.';
+  const MERKE = `Merke: ${MERKE1} ${MERKE2}`;
+  const GLEICHUNG = 'Traubenzucker + Sauerstoff → Kohlenstoffdioxid + Wasser';
+  const HEFT_GLEICHUNG = `Wortgleichung: ${GLEICHUNG}, darunter ↯ Energie`;
+  const BILD = 'Bild 2.1: Traubenzucker (vom Darm) und Sauerstoff (von der Lunge) gehen in die Zelle. In der Zelle: Zellatmung. Aus der Zelle heraus kommen Wasser und Kohlenstoffdioxid.';
+  const LINKS = { props: ['Energielieferanten und Baustoffe', 'bei Verdauung in kleinste Bestandteile zerlegt'], name: 'Makronährstoffe', items: ['Kohlenhydrate', 'Fette', 'Proteine'] };
+  const RECHTS = { props: ['liefern keine Energie', 'müssen nicht zerlegt werden'], items: ['Vitamine', 'Mineralsalze', 'Ballaststoffe (= Pflanzenfasern)', 'Wasser'] };
+  const HEFT_LINKS = `Unsere Nahrung, linker Kasten: ${LINKS.props.join(' – ')} = ${LINKS.name}: ${LINKS.items.join(', ')}`;
+  const HEFT_RECHTS = `Unsere Nahrung, rechter Kasten: ${RECHTS.props.join(' – ')}: ${RECHTS.items.join(', ')}`;
+  const RUECK = ['Mitochondrien = „Kraftwerke der Zelle“', 'Energiebereitstellung durch Zellatmung'];
+  const HEFT_RUECK = RUECK.join(' · ');
+  const SCHLAF_MUSTER = 'Unser Körper braucht immer Energie – auch in Ruhe. Wenn ich schlafe, bin ich in Ruhe. Deshalb braucht mein Körper auch im Schlaf Energie. Diese Energie wird bei der Zellatmung in den Mitochondrien freigesetzt.';
+  const BROT_MUSTER = 'Kohlenhydrate sind Makronährstoffe. Sie werden bei der Verdauung in kleinste Bestandteile zerlegt. Sie sind Energielieferanten und Baustoffe.';
+
+  // ---------- Stations (round 1 = all of them once) ----------
+  const STATIONS = [
+    { n: 1, title: 'Video', sub: 'Erst raten, dann schauen, dann 2 Fragen' },
+    { n: 2, title: 'Merke', sub: 'Warum der Körper immer Energie braucht' },
+    { n: 3, title: 'Die Zellatmung', sub: 'Was geht in die Zelle hinein, was kommt heraus?' },
+    { n: 4, title: 'Unsere Nahrung', sub: 'Makronährstoffe und was keine Energie liefert' }
+  ];
+  const ST = Object.fromEntries(STATIONS.map(s => [s.n, s]));
+  const VIDEO = { id: 'v1', file: 'v1-zellatmung-nahrung', title: 'Zellatmung und unsere Nahrung',
+    pre: { q: 'Braucht dein Körper Energie, wenn du ganz ruhig auf dem Sofa liegst?', options: ['Nein, nur wenn ich mich bewege', 'Ja, immer – auch in Ruhe', 'Nur wenn ich gerade esse', 'Nur tagsüber, nachts nicht'], correct: 1 } };
+
+  // ---------- Cards ----------
+  const CARDS = [];
+  const add = c => CARDS.push(c);
+  const shuffle = a => {
+    a = a.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+
+  // Station 1: video check questions
+  add({ id: 'v-rein', st: 1, video: true, type: 'mc', title: 'Video: Was geht in die Zelle hinein?', heft: BILD, prompt: 'Welche zwei Stoffe gehen in die Zelle hinein?', right: 'Traubenzucker und Sauerstoff', wrongs: ['Kohlenstoffdioxid und Wasser', 'Vitamine und Wasser', 'Traubenzucker und Wasser'] });
+  add({ id: 'v-keine', st: 1, video: true, type: 'mc', title: 'Video: Was liefert keine Energie?', heft: HEFT_RECHTS, prompt: 'Welche Bestandteile unserer Nahrung liefern keine Energie?', right: 'Vitamine, Mineralsalze, Ballaststoffe und Wasser', wrongs: ['Kohlenhydrate, Fette und Proteine', 'Fette, Vitamine und Wasser', 'nur die Proteine'] });
+
+  // Station 2: Merke
+  add({ id: 'm-l1', st: 2, type: 'type', title: 'Merke, erster Satz', prompt: 'Ergänze den ersten Satz aus dem Merke-Kasten.', tpl: 'Unser Körper braucht {0} Energie – auch in {1}.', fields: [{ acc: ['immer'], rej: ['nimmer', 'nie'], show: 'immer' }, { acc: ['ruhe'], show: 'Ruhe' }], solution: 'immer · Ruhe', heft: MERKE });
+  add({ id: 'm-l2', st: 2, type: 'type', title: 'Merke, zweiter Satz', prompt: 'Ergänze den zweiten Satz aus dem Merke-Kasten.', tpl: 'Diese Energie wird bei der {0} in den {1} freigesetzt.', fields: [{ acc: ['zellatmung'], show: 'Zellatmung' }, { acc: ['mitochondrien'], show: 'Mitochondrien' }], solution: 'Zellatmung · Mitochondrien', heft: MERKE });
+  add({ id: 'm-ruhe', st: 2, type: 'mc', title: 'Wann braucht der Körper Energie?', heft: MERKE, prompt: 'Wann braucht unser Körper Energie?', right: 'immer – auch in Ruhe', wrongs: ['nur beim Sport', 'nur wenn wir essen', 'nur tagsüber'] });
+  add({ id: 'm-tippen', st: 2, type: 'self', title: 'Merke-Kasten aus dem Gedächtnis', prompt: 'Schreib den ganzen Merke-Kasten aus dem Gedächtnis auf.', model: `${MERKE1} ${MERKE2}`, modelLabel: 'Im Heft: Merke',
+    checks: [{ t: 'Unser Körper braucht immer Energie …', k: ['immer'], w: 'immer' }, { t: '… auch in Ruhe.', k: ['ruhe'], w: 'Ruhe' }, { t: 'Diese Energie wird bei der Zellatmung …', k: ['zellatmung'], w: 'Zellatmung' }, { t: '… in den Mitochondrien freigesetzt.', k: ['mitochondrien'], w: 'Mitochondrien' }] });
+  add({ id: 'm-schlaf', st: 2, anw: true, type: 'mc', title: 'Anwendung: Energie im Schlaf', heft: MERKE, prompt: 'Jemand sagt: „Wenn ich schlafe, braucht mein Körper keine Energie.“ Stimmt das?', right: 'Nein. Unser Körper braucht immer Energie – auch in Ruhe, also auch im Schlaf.', wrongs: ['Ja. Im Schlaf braucht der Körper gar keine Energie.', 'Ja. Energie braucht man nur beim Sport.', 'Nein. Aber nur, weil man im Schlaf träumt.'] });
+  add({ id: 'm-rueck', st: 2, rueck: true, type: 'type', title: 'Rückblick: Kraftwerke der Zelle', prompt: 'Rückblick auf dein Heft zu den Zellen: Wie werden die Mitochondrien auch genannt?', tpl: 'Mitochondrien = „{0} der Zelle“', fields: [{ acc: ['kraftwerke', 'kraftwerk'], show: 'Kraftwerke' }], solution: 'Kraftwerke der Zelle', heft: HEFT_RUECK, heftLabel: 'Früheres Heft (Zellen)' });
+
+  // Station 3: Zellatmung. Cell picture with the five boxes of the worksheet: 1 Darm, 2 Lunge, 3/4 out, 5 Zellatmung (under the bolt)
+  const CELL = [
+    ['z-tz', 'Traubenzucker', [1], 'Traubenzucker kommt aus dem Darm und geht in die Zelle hinein. Sein Kasten ist beim Darm.', BILD],
+    ['z-o2', 'Sauerstoff', [2], 'Sauerstoff kommt aus der Lunge und geht in die Zelle hinein. Sein Kasten ist bei der Lunge.', BILD],
+    ['z-co2', 'Kohlenstoffdioxid', [3, 4], 'Kohlenstoffdioxid kommt aus der Zelle heraus. Es gehört in einen der Kästen unten.', BILD],
+    ['z-h2o', 'Wasser', [3, 4], 'Wasser kommt aus der Zelle heraus. Es gehört in einen der Kästen unten.', BILD],
+    ['z-za', 'Zellatmung', [5], 'In der Zelle läuft die Zellatmung. Ihr Kasten steht in der Zelle unter dem Blitz.', BILD]
+  ];
+  CELL.forEach(([id, term, slots, why, heft]) => add({ id, st: 3, type: 'cell', group: 'g-zelle', term, slots, why, heft, title: `Zellbild: ${term}` }));
+  add({ id: 'z-woher', st: 3, type: 'type', title: 'Woher kommen die Stoffe?', prompt: 'Woher kommen die beiden Stoffe, die in die Zelle hineingehen?', tpl: 'Der Traubenzucker kommt aus dem {0}.|Der Sauerstoff kommt aus der {1}.', fields: [{ acc: ['darm', 'duenndarm', 'dickdarm'], show: 'Darm' }, { acc: ['lunge', 'lungen'], rej: ['zunge', 'zungen'], show: 'Lunge' }], solution: 'Darm · Lunge', heft: BILD });
+  add({ id: 'z-rein', st: 3, type: 'mc', title: 'Was geht in die Zelle hinein?', heft: BILD, prompt: 'Was geht bei der Zellatmung in die Zelle hinein?', right: 'Traubenzucker und Sauerstoff', wrongs: ['Kohlenstoffdioxid und Wasser', 'Sauerstoff und Kohlenstoffdioxid', 'Traubenzucker und Wasser'] });
+  add({ id: 'z-raus', st: 3, type: 'type', title: 'Was entsteht bei der Zellatmung?', prompt: 'Welche zwei Stoffe entstehen bei der Zellatmung und kommen aus der Zelle heraus?', tpl: '{0} und {1}', fields: [{ acc: ['kohlenstoffdioxid', 'kohlendioxid'], alt: ['co2'], show: 'Kohlenstoffdioxid' }, { acc: ['wasser'], alt: ['h2o'], show: 'Wasser' }], sets: [[0, 1]], solution: 'Kohlenstoffdioxid und Wasser', heft: HEFT_GLEICHUNG });
+  add({ id: 'z-legen', st: 3, type: 'eq', title: 'Wortgleichung legen', prompt: 'Lege die Wortgleichung der Zellatmung. Tippe die Kärtchen an, sie füllen die Lücken der Reihe nach.', heft: HEFT_GLEICHUNG });
+  add({ id: 'z-tippen', st: 3, type: 'type', title: 'Wortgleichung schreiben', prompt: 'Schreib die Wortgleichung der Zellatmung aus dem Kopf.', tpl: '{0} + {1}|→ {B} {4}|{2} + {3}',
+    fields: [{ acc: ['traubenzucker'], show: 'Traubenzucker' }, { acc: ['sauerstoff'], show: 'Sauerstoff' }, { acc: ['kohlenstoffdioxid', 'kohlendioxid'], alt: ['co2'], show: 'Kohlenstoffdioxid' }, { acc: ['wasser'], alt: ['h2o'], show: 'Wasser' }, { acc: ['energie'], show: 'Energie' }],
+    sets: [[0, 1], [2, 3]], solution: `${GLEICHUNG}, Blitz: Energie`, heft: HEFT_GLEICHUNG });
+  const TRUE_S = ['Traubenzucker kommt aus dem Darm.', 'Sauerstoff kommt aus der Lunge.', 'Traubenzucker und Sauerstoff gehen in die Zelle hinein.', 'Bei der Zellatmung entstehen Kohlenstoffdioxid und Wasser.', 'Bei der Zellatmung wird Energie freigesetzt.', 'Die Energie wird in den Mitochondrien freigesetzt.'];
+  const FALSE_S = [
+    ['Sauerstoff kommt aus dem Darm.', 'Sauerstoff kommt aus der Lunge.'],
+    ['Bei der Zellatmung geht Kohlenstoffdioxid in die Zelle hinein.', 'Bei der Zellatmung kommt Kohlenstoffdioxid aus der Zelle heraus.'],
+    ['Bei der Zellatmung entsteht Traubenzucker.', 'Bei der Zellatmung entstehen Kohlenstoffdioxid und Wasser.'],
+    ['Die Energie wird im Zellkern freigesetzt.', 'Die Energie wird in den Mitochondrien freigesetzt.'],
+    ['Bei der Zellatmung geht Wasser in die Zelle hinein.', 'Bei der Zellatmung kommt Wasser aus der Zelle heraus.']
+  ];
+  add({ id: 'z-falsch', st: 3, anw: true, type: 'mc', title: 'Anwendung: falsche Aussage finden', heft: `${BILD} ${MERKE2}`,
+    mk: () => {
+      const [wrong, fix] = pick(FALSE_S);
+      const o = shuffle([wrong, ...shuffle(TRUE_S.filter(s => s !== fix)).slice(0, 3)]);
+      return { prompt: 'Drei Aussagen stimmen, eine ist falsch. Tippe die falsche an.', options: o, correct: o.indexOf(wrong), fbText: `Falsch ist: „${wrong}“ Richtig ist: „${fix}“` };
+    } });
+  add({ id: 'z-bein', st: 3, anw: true, type: 'mc', title: 'Anwendung: Sauerstoff für eine Zelle im Bein', heft: BILD, prompt: 'Eine Zelle in deinem Bein braucht Sauerstoff für die Zellatmung. Woher kommt er laut Bild im Heft?', right: 'aus der Lunge', wrongs: ['aus dem Darm', 'aus den Mitochondrien', 'aus dem Wasser'], two: true });
+
+  // Station 4: Unsere Nahrung
+  const SORTS = {
+    'g-nahr': { task: 'Ordne die Begriffe den zwei Kästen der Mindmap „Unsere Nahrung“ zu.', A: ['Linker Kasten', LINKS.props[0]], B: ['Rechter Kasten', RECHTS.props[0]] },
+    'g-eig': { task: 'Welche Merkmale stehen in welchem Kasten?', A: ['Linker Kasten', LINKS.items.join(', ')], B: ['Rechter Kasten', 'Vitamine, Mineralsalze, Ballaststoffe, Wasser'] }
+  };
+  [['n-kh', 'Kohlenhydrate', 'A'], ['n-fe', 'Fette', 'A'], ['n-pr', 'Proteine', 'A'], ['n-vi', 'Vitamine', 'B'], ['n-mi', 'Mineralsalze', 'B'], ['n-ba', 'Ballaststoffe', 'B'], ['n-wa', 'Wasser', 'B']]
+    .forEach(([id, text, zone]) => add({ id, st: 4, type: 'sort', group: 'g-nahr', text, zone, title: `Mindmap: ${text}`, heft: zone === 'A' ? HEFT_LINKS : HEFT_RECHTS }));
+  [['e-el', LINKS.props[0], 'A'], ['e-ze', LINKS.props[1], 'A'], ['e-ke', RECHTS.props[0], 'B'], ['e-nz', RECHTS.props[1], 'B']]
+    .forEach(([id, text, zone]) => add({ id, st: 4, type: 'sort', group: 'g-eig', text, zone, title: `Merkmal: ${text}`, heft: zone === 'A' ? HEFT_LINKS : HEFT_RECHTS }));
+  add({ id: 'n-rc-makro', st: 4, type: 'recall', title: 'Die drei Makronährstoffe aufzählen', prompt: 'Nenne die drei Makronährstoffe.', heft: HEFT_LINKS,
+    items: [{ name: 'Kohlenhydrate', syn: ['kohlenhydrate', 'kohlenhydrat'] }, { name: 'Fette', syn: ['fette', 'fett'] }, { name: 'Proteine', syn: ['proteine', 'protein'], alt: ['eiweisse', 'eiweiss', 'eiweis'], altText: 'Zählt. Auf dieser Heftseite steht „Proteine“.' }],
+    wrong: [{ syn: ['vitamine', 'vitamin', 'mineralsalze', 'mineralsalz', 'mineralstoffe', 'mineralien', 'ballaststoffe', 'ballaststoff', 'pflanzenfasern', 'wasser'], text: 'Falsch: Das steht im rechten Kasten und liefert keine Energie.' }] });
+  add({ id: 'n-rc-rest', st: 4, type: 'recall', title: 'Was liefert keine Energie? Aufzählen', prompt: 'Nenne die vier Bestandteile unserer Nahrung, die keine Energie liefern.', heft: HEFT_RECHTS,
+    items: [{ name: 'Vitamine', syn: ['vitamine', 'vitamin'] }, { name: 'Mineralsalze', syn: ['mineralsalze', 'mineralsalz'], alt: ['mineralstoffe', 'mineralstoff', 'mineralien'], altText: 'Zählt. Im Heft steht „Mineralsalze“.' },
+      { name: 'Ballaststoffe (= Pflanzenfasern)', syn: ['ballaststoffe', 'ballaststoff', 'pflanzenfasern', 'pflanzenfaser'], bad: ['balaststoff'], badText: 'Zählt noch nicht: Ballaststoffe schreibt man mit ll.' }, { name: 'Wasser', syn: ['wasser'] }],
+    wrong: [{ syn: ['kohlenhydrate', 'kohlenhydrat', 'fette', 'fett', 'proteine', 'protein', 'eiweisse', 'eiweiss', 'makronaehrstoffe'], text: 'Falsch: Das steht im linken Kasten und liefert Energie.' }] });
+  add({ id: 'n-makro', st: 4, type: 'type', title: 'Name der Energielieferanten', prompt: 'Kohlenhydrate, Fette und Proteine sind Energielieferanten und Baustoffe. Wie heißen sie zusammen?', tpl: '= {0}', fields: [{ acc: ['makronaehrstoffe', 'makronaehrstoff'], rej: ['mikronaehrstoff'], show: 'Makronährstoffe' }], solution: 'Makronährstoffe', heft: HEFT_LINKS });
+  add({ id: 'n-pflanzen', st: 4, type: 'type', title: 'Ballaststoffe = ?', prompt: 'Ergänze die Mindmap.', tpl: 'Ballaststoffe (= {0})', fields: [{ acc: ['pflanzenfasern', 'pflanzenfaser'], show: 'Pflanzenfasern' }], solution: 'Pflanzenfasern', heft: HEFT_RECHTS });
+  add({ id: 'n-energie', st: 4, type: 'mc', title: 'Was liefert Energie?', heft: HEFT_LINKS, prompt: 'Welche Bestandteile unserer Nahrung sind Energielieferanten?', right: 'Kohlenhydrate, Fette und Proteine', wrongs: ['Vitamine, Mineralsalze und Wasser', 'Ballaststoffe und Wasser', 'Vitamine, Fette und Wasser'] });
+  add({ id: 'n-zerlegt', st: 4, type: 'mc', title: 'Was passiert bei der Verdauung?', heft: HEFT_LINKS, prompt: 'Was passiert mit den Makronährstoffen bei der Verdauung?', right: 'Sie werden in kleinste Bestandteile zerlegt.', wrongs: ['Sie werden gar nicht zerlegt.', 'Sie werden zu Vitaminen.', 'Sie werden zu Ballaststoffen.'] });
+  add({ id: 'n-brot', st: 4, anw: true, type: 'mc', title: 'Anwendung: Kohlenhydrate im Brot', heft: HEFT_LINKS, prompt: 'Im Brot stecken Kohlenhydrate. Was passiert mit ihnen bei der Verdauung?', right: 'Sie werden in kleinste Bestandteile zerlegt, denn Kohlenhydrate sind Makronährstoffe.', wrongs: ['Nichts. Kohlenhydrate müssen nicht zerlegt werden.', 'Sie werden zu Wasser und Vitaminen.', 'Sie werden zu Mineralsalzen.'] });
+  add({ id: 'n-wasser', st: 4, anw: true, type: 'mc', title: 'Anwendung: ein Glas Wasser', heft: HEFT_RECHTS, prompt: 'Du trinkst ein Glas Wasser. Was gilt für das Wasser?', right: 'Es liefert keine Energie und muss nicht zerlegt werden.', wrongs: ['Es ist ein Makronährstoff.', 'Es wird in kleinste Bestandteile zerlegt.', 'Es ist ein Energielieferant und Baustoff.'] });
+
+  const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
+  const TOTAL = CARDS.length;
+  const GROUPS = {};
+  CARDS.forEach(c => { if (c.group) (GROUPS[c.group] = GROUPS[c.group] || { type: c.type, ids: [] }).ids.push(c.id); });
+  const PATH = {
+    2: { abruf: ['m-l1', 'm-l2', 'm-ruhe'], anwenden: ['m-tippen', 'm-schlaf', 'm-rueck'] },
+    3: { abruf: ['g-zelle', 'z-woher', 'z-rein', 'z-raus'], anwenden: ['z-legen', 'z-tippen', 'z-falsch', 'z-bein'] },
+    4: { abruf: ['n-rc-makro', 'n-rc-rest', 'n-makro', 'n-pflanzen', 'n-energie'], anwenden: ['g-nahr', 'g-eig', 'n-zerlegt', 'n-brot', 'n-wasser'] }
+  };
+
+  // ---------- Probe-Ex (fixed, 10 tasks) ----------
+  // Probe-Ex criteria: nothing is pre-ticked. The trainer only marks "Stichwort gefunden".
+  // neg: no mark if the clause is negated · pair: organ word must belong to the right substance · bad: known misspelling · w: spelling shown on a typo
+  const TZ = ['traubenzucker', 'zucker'], O2 = ['sauerstoff'];
+  const PROBE = [
+    { id: 'p-merk', st: 2, q: 'Schreib den Merksatz aus dem Merke-Kasten auf.', crit: [{ t: 'Unser Körper braucht immer Energie …', k: ['immer'], w: 'immer', neg: true }, { t: '… auch in Ruhe.', k: ['ruhe'], w: 'Ruhe', neg: true }, { t: 'Die Energie wird bei der Zellatmung freigesetzt …', k: ['zellatmung'], w: 'Zellatmung', neg: true }, { t: '… in den Mitochondrien.', k: ['mitochondrien'], w: 'Mitochondrien', neg: true }], heft: MERKE },
+    { id: 'p-gl', st: 3, q: 'Schreib die Wortgleichung der Zellatmung auf. Was wird dabei frei?', crit: [{ t: 'Links vom Pfeil: Traubenzucker + Sauerstoff', auto: 'eqL' }, { t: 'Rechts vom Pfeil: Kohlenstoffdioxid + Wasser', auto: 'eqR' }, { t: 'Dabei wird Energie frei (Blitz).', k: ['energie'], w: 'Energie', neg: true }], heft: HEFT_GLEICHUNG },
+    { id: 'p-rein', st: 3, q: 'Welche zwei Stoffe gehen in die Zelle hinein? Woher kommen sie?', crit: [{ t: 'Traubenzucker …', k: ['traubenzucker'], w: 'Traubenzucker' }, { t: '… aus dem Darm', k: ['darm', 'duenndarm', 'dickdarm'], w: 'Darm', pair: [['darm'], TZ, O2] }, { t: 'Sauerstoff …', k: ['sauerstoff'], w: 'Sauerstoff' }, { t: '… aus der Lunge', k: ['lunge'], w: 'Lunge', pair: [['lunge'], O2, TZ] }], heft: BILD },
+    { id: 'p-raus', st: 3, q: 'Was entsteht bei der Zellatmung? Und wo in der Zelle wird die Energie freigesetzt?', crit: [{ t: 'Kohlenstoffdioxid', k: ['kohlenstoffdioxid', 'kohlendioxid', 'co2'], w: 'Kohlenstoffdioxid' }, { t: 'Wasser', k: ['wasser'], w: 'Wasser' }, { t: 'in den Mitochondrien', k: ['mitochondrien'], w: 'Mitochondrien', neg: true }], heft: `${HEFT_GLEICHUNG} · ${MERKE2}` },
+    { id: 'p-schlaf', st: 2, anw: true, q: 'Anwendung: Warum brauchst du auch im Schlaf Energie? Erkläre mit dem Merke-Kasten.', crit: [{ t: 'Der Körper braucht immer Energie, auch in Ruhe (im Schlaf ist man in Ruhe).', k: ['immer', 'ruhe'], all: true, neg: true }, { t: 'Die Energie wird bei der Zellatmung in den Mitochondrien freigesetzt.', k: ['zellatmung', 'mitochondrien'], all: true, neg: true }], model: SCHLAF_MUSTER, heft: MERKE },
+    { id: 'p-makro', st: 4, q: 'Nenne die drei Makronährstoffe.', crit: [{ t: 'Kohlenhydrate', k: ['kohlenhydrat'], w: 'Kohlenhydrate' }, { t: 'Fette', k: ['fett'], w: 'Fette' }, { t: 'Proteine', k: ['protein'], w: 'Proteine' }], heft: HEFT_LINKS },
+    { id: 'p-makro-eig', st: 4, q: 'Was gilt für die Makronährstoffe? Nenne zwei Merkmale aus deinem Heft.', crit: [{ t: 'Energielieferanten und Baustoffe', k: ['energieliefer', 'baustoff', 'liefern energie', 'liefert energie'], neg: true }, { t: 'werden bei der Verdauung in kleinste Bestandteile zerlegt', k: ['zerlegt', 'zerleg', 'kleinste', 'bestandteil'], neg: true }], heft: HEFT_LINKS },
+    { id: 'p-rest', st: 4, q: 'Nenne die vier Bestandteile unserer Nahrung, die keine Energie liefern.', crit: [{ t: 'Vitamine', k: ['vitamin'], w: 'Vitamine' }, { t: 'Mineralsalze', k: ['mineralsalz'], w: 'Mineralsalze' }, { t: 'Ballaststoffe (mit ll) oder Pflanzenfasern', k: ['ballaststoff', 'pflanzenfaser'], w: 'Ballaststoffe', exact: true, bad: ['balaststoff'] }, { t: 'Wasser', k: ['wasser'], w: 'Wasser' }], heft: HEFT_RECHTS },
+    { id: 'p-rest-eig', st: 4, q: 'Vitamine, Mineralsalze, Ballaststoffe und Wasser: Was gilt für sie? Nenne zwei Merkmale.', crit: [{ t: 'liefern keine Energie', k: ['keine energie', 'kein energie', 'liefern keine', 'liefert keine'] }, { t: 'müssen nicht zerlegt werden', k: ['nicht zerlegt', 'nicht zerleg', 'nicht zerkleinert'] }], heft: HEFT_RECHTS },
+    { id: 'p-brot', st: 4, anw: true, q: 'Anwendung: Im Brot stecken Kohlenhydrate. Was passiert mit ihnen bei der Verdauung? Wofür braucht dein Körper sie?', crit: [{ t: 'Sie werden bei der Verdauung in kleinste Bestandteile zerlegt.', k: ['zerleg', 'kleinste'], neg: true }, { t: 'Sie sind Energielieferanten und Baustoffe (Makronährstoffe).', k: ['energie', 'baustoff', 'makronaehr'], neg: true }], model: BROT_MUSTER, heft: HEFT_LINKS }
+  ];
+  const PRB = Object.fromEntries(PROBE.map(p => [p.id, p]));
+
+  // ---------- State ----------
+  const KEY = 'ex-trainer-zellatmung-v1';
+  const HUB_KEY = 'lernzentrale:2026-12_Biologie-Ernaehrung-Verdauung';
+  if (location.pathname.includes('/lernzentrale/')) document.getElementById('hubLink').hidden = false;
+  const NEED = 2;
+  const HOUR = 36e5;
+  const DAY = 864e5;
+  const R2_GAP = 8 * HOUR;
+  const R2_MAX = 16;
+  const R3_MAX = 12;
+  const FREE_MAX = 12;
+  const EX_DEFAULT = '2026-12-15';
+  const PRAISE = ['Richtig.', 'Genau.', 'Stimmt.', 'Gut erinnert.'];
+
+  const $view = document.getElementById('view');
+  let P = load();
+  let view = 'home';
+  let st = 2;
+  let round = null;
+  let vd = null;
+  let pr = null;
+  let resetAsk = false;
+
+  function fresh() {
+    return { c: {}, conf: {}, self: {}, path: {}, vid: {}, probe: [], rounds: {}, unlock: {}, ex: EX_DEFAULT };
+  }
+  function load() {
+    const base = fresh();
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === 'object') return Object.assign(base, p);
+      }
+    } catch (e) {}
+    return base;
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(P));
+      localStorage.setItem(HUB_KEY, JSON.stringify({ done: doneCount(), total: TOTAL, last: Date.now() }));
+    } catch (e) {}
+  }
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const dayNum = (t = Date.now()) => { const d = new Date(t); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY); };
+  const today = () => dayNum();
+  const isoDay = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? Math.round(Date.UTC(+m[1], m[2] - 1, +m[3]) / DAY) : isoDay(EX_DEFAULT); };
+  const exDay = () => isoDay(P.ex);
+  const fmtDay = dn => new Date(dn * DAY).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' });
+  const fmtWhen = t => new Date(t).toLocaleString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Rounds: 1 = everything once (stations), 2 = errors first plus a mix after sleeping, 3 = Probe-Ex plus last check
+  const R = k => P.rounds[k] || {};
+  function curRound() {
+    if (R(3).start) return 3 + Math.max(0, today() - dayNum(R(3).start));
+    return R(2).start ? 2 : 1;
+  }
+  const seen = id => !!P.c[id];
+  const okRounds = id => P.c[id]?.ok || [];
+  const sicher = id => okRounds(id).length >= NEED;
+  const doneCount = () => CARDS.filter(c => sicher(c.id)).length;
+  const stCards = n => CARDS.filter(c => c.st === n);
+  const answeredIn = (id, k) => (P.c[id]?.at || []).some(x => x >= k);
+  const pathOf = n => P.path[n] || {};
+  const stDone = n => n === 1 ? !!P.vid.v1?.quiz : !!(pathOf(n).e && pathOf(n).a && pathOf(n).w);
+  const r1Done = () => STATIONS.every(s => stDone(s.n));
+  const planDone = k => !!R(k).start && (R(k).plan || []).every(id => answeredIn(id, k));
+  const r2OpenAt = () => { const s = R(1).start; if (!s) return null; const d = new Date(s); return Math.min(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime(), s + R2_GAP); };
+  const r2Open = () => !!P.unlock[2] || !!R(2).start || (!!R(1).start && r1Done() && (Date.now() >= r2OpenAt() || today() >= exDay()));
+  const r3Open = () => !!P.unlock[3] || !!R(3).start || (!!R(2).start && (planDone(2) || today() > dayNum(R(2).start)));
+  const r3Done = () => !!R(3).start && !!R(3).probe && planDone(3);
+  function touchR1() { if (!R(1).start) P.rounds[1] = { start: Date.now() }; }
+  function checkRounds() {
+    const now = Date.now(), closed = [];
+    if (R(1).start && !R(1).end && r1Done()) { P.rounds[1].end = now; closed.push(1); }
+    if (R(2).start && !R(2).end && planDone(2)) { P.rounds[2].end = now; closed.push(2); }
+    if (R(3).start && !R(3).end && r3Done()) { P.rounds[3].end = now; closed.push(3); }
+    if (closed.length) save();
+    return closed;
+  }
+
+  // A card is "sicher" after correct answers in two different rounds; a mistake resets it and puts it first in the next round
+  function record(id, ok, sure) {
+    touchR1();
+    const rd = curRound();
+    const c = P.c[id] || { ok: [], at: [], r: 0, w: 0 };
+    const before = (c.ok || []).length >= NEED;
+    if (!c.at.includes(rd)) c.at.push(rd);
+    if (ok) {
+      c.r++;
+      if (!c.ok.includes(rd)) c.ok.push(rd);
+    } else {
+      c.w++;
+      c.ok = [];
+      c.lw = rd;
+    }
+    c.lastOk = ok;
+    c.g = sure === false;
+    c.last = Date.now();
+    P.c[id] = c;
+    if (sure !== undefined) {
+      const k = P.conf[id] || { sr: 0, sw: 0, gr: 0, gw: 0 };
+      k[(sure ? 's' : 'g') + (ok ? 'r' : 'w')]++;
+      P.conf[id] = k;
+    }
+    return { ok, newly: !before && c.ok.length >= NEED, n: c.ok.length };
+  }
+  const whenLine = r => {
+    if (!r || r.retry) return '';
+    if (!r.ok) return '<p class="when">Diese Karte kommt in der nächsten Runde als Erstes dran.</p>';
+    if (r.newly) return '<p class="when"><strong>Sicher!</strong> In zwei verschiedenen Runden richtig.</p>';
+    if (r.n >= NEED) return '<p class="when">Diese Karte sitzt schon.</p>';
+    return '<p class="when">Noch einmal in einer anderen Runde richtig, dann sitzt sie.</p>';
+  };
+
+  function starsOf(n) {
+    const cs = stCards(n);
+    return [stDone(n), cs.every(c => (P.c[c.id]?.r || 0) > 0), cs.every(c => sicher(c.id))].filter(Boolean).length;
+  }
+  const starHtml = n => { const s = starsOf(n); return `<span class="stars" aria-label="${s} von 3 Sternen">${'★'.repeat(s)}<span class="off">${'★'.repeat(3 - s)}</span></span>`; };
+  const nextStation = () => STATIONS.find(s => !stDone(s.n))?.n || null;
+
+  const heftQuote = (text, label = 'Im Heft') => `<blockquote class="heft"><span class="label">${esc(label)}</span>${esc(text)}</blockquote>`;
+  const musterBox = text => `<div class="muster"><span class="label">Ergänzung: Musterlösung</span><p>${esc(text)}</p></div>`;
+
+  // ---------- Speech (German voice) ----------
+  let deVoice = null;
+  function findVoice() {
+    try {
+      const voices = speechSynthesis.getVoices();
+      deVoice = voices.find(v => v.lang === 'de-DE' && /Anna|Petra|Helena|Google/i.test(v.name)) || voices.find(v => v.lang && v.lang.startsWith('de')) || null;
+    } catch (e) {}
+  }
+  const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  if (canSpeak) { findVoice(); speechSynthesis.onvoiceschanged = findVoice; }
+  const sayText = t => String(t).replace(/\{B\}/g, 'Blitz:').replace(/\(= ?([^)]*)\)/g, ', also $1,').replace(/ \+ /g, ' plus ').replace(/→/g, ' ergibt ').replace(/↯/g, ' Blitz: ')
+    .replace(/ – /g, ', ').replace(/ = /g, ' gleich ').replace(/=/g, ' gleich ').replace(/·/g, '.').replace(/[„“]/g, '').replace(/\{\d\}/g, ' Lücke ').replace(/\|/g, '. ');
+  function speak(text) {
+    if (!canSpeak || !text) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(sayText(text));
+      u.lang = 'de-DE';
+      if (deVoice) u.voice = deVoice;
+      u.rate = 0.92;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  const ICON_SPEAK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  const ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const BOLT = '<svg class="boltic" viewBox="0 0 26 34" aria-hidden="true"><path d="M15 1 3 19h8l-4 14 15-20h-8l4-12z" fill="var(--bolt)" stroke="var(--bolt-edge)" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  const SOUND_HINT = '<span class="hint">Kein Ton? Lautlos-Modus ausschalten und lauter stellen.</span>';
+  const speakBtn = (text, label = 'Vorlesen') => canSpeak ? `<div class="speak"><button class="btn ghost small" data-act="speak" data-say="${esc(text)}">${ICON_SPEAK}${label}</button>${SOUND_HINT}</div>` : '';
+  const closeBtn = (act = 'home', label = 'Zurück', arg = '') => `<button class="iconbtn" data-act="${act}" ${arg ? `data-arg="${arg}"` : ''} aria-label="${label}">${ICON_CLOSE}</button>`;
+
+  // ---------- Drawings (all self-drawn SVG) ----------
+  const SLOTS = {
+    1: { x: 10, y: 66, w: 160, h: 36 },
+    2: { x: 190, y: 66, w: 160, h: 36 },
+    3: { x: 10, y: 380, w: 160, h: 36 },
+    4: { x: 190, y: 380, w: 160, h: 36 },
+    5: { x: 115, y: 274, w: 130, h: 32 }
+  };
+  const SLOT_NRS = Object.keys(SLOTS).map(Number);
+  function blockArrow(x1, y1, x2, y2) {
+    const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1), sw = 6, hw = 13, hl = 15;
+    const pts = [[0, -sw], [L - hl, -sw], [L - hl, -hw], [L, 0], [L - hl, hw], [L - hl, sw], [0, sw]];
+    return `<polygon class="barr" points="${pts.map(([u, v]) => [x1 + u * Math.cos(a) - v * Math.sin(a), y1 + u * Math.sin(a) + v * Math.cos(a)].map(n => n.toFixed(1)).join(',')).join(' ')}"/>`;
+  }
+  const mitoEl = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><ellipse class="mito" rx="19" ry="9.5"/><path class="crista" d="M-13 0l3.2-4.5 3.2 9 3.2-9 3.2 9 3.2-9 3.2 9 3.2-4.5"/></g>`;
+  function slotG(k, o) {
+    const s = SLOTS[k], f = o.fill?.[k];
+    const click = o.click && !f;
+    const cls = ['slot', f ? `filled ${f.cls || ''}` : 'empty', click ? 'click' : ''].join(' ');
+    const cx = s.x + s.w / 2, cy = s.y + s.h / 2;
+    const inner = f ? `<text class="st" x="${cx}" y="${cy}">${esc(f.text)}</text>` : o.numbers ? `<g class="nb"><circle cx="${cx}" cy="${cy}" r="13"/><text x="${cx}" y="${cy}">${k}</text></g>` : '';
+    const attrs = click ? `data-act="cellSlot" data-arg="${k}" role="button" tabindex="0" aria-label="Kasten ${k}"` : '';
+    return `<g class="${cls}" ${attrs}><rect class="hit" x="${s.x - 6}" y="${s.y - 6}" width="${s.w + 12}" height="${s.h + 12}"/><rect class="box" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="5"/>${inner}</g>`;
+  }
+  // Layout like the worksheet, upright for phones: inputs on top (Darm, Lunge), cell in the middle, outputs at the bottom (no organ, see README)
+  function cellSVG(o = {}) {
+    const fill = o.fill || {};
+    return `<svg class="fig cell ${o.sel ? 'has-sel' : ''}" viewBox="0 0 360 422" role="img" aria-label="${esc(o.aria || 'Zellatmung: Traubenzucker vom Darm und Sauerstoff von der Lunge gehen in die Zelle, Kohlenstoffdioxid und Wasser kommen heraus')}">
+      <g transform="translate(30 4)"><path class="gut" d="M8 54V12q0-6 6-6h44q6 0 6 6v38"/><path class="gut2" d="M18 20q5-6 10 0t10 0t10 0M18 32q5-6 10 0t10 0t10 0M18 44q5-6 10 0t10 0"/></g>
+      <g transform="translate(240 2)"><path class="trachea" d="M32 2v18m0 0-9 8m9-8 9 8"/><path class="lobe" d="M25 20C13 16 4 32 4 45c0 9 7 12 15 10 6-2 8-8 8-15z"/><path class="lobe" d="M39 20c12-4 21 12 21 25 0 9-7 12-15 10-6-2-8-8-8-15z"/></g>
+      <text class="org" x="100" y="40">Darm</text><text class="org" x="306" y="40">Lunge</text>
+      ${blockArrow(90, 103, 103, 150)}${blockArrow(270, 103, 257, 150)}
+      <text class="dir" x="180" y="128">hinein</text>
+      <ellipse class="plasma" cx="180" cy="240" rx="172" ry="100"/>
+      <circle class="nuc" cx="180" cy="172" r="19"/>
+      ${mitoEl(55, 222, -25)}${mitoEl(305, 222, 25)}${mitoEl(290, 286, -15)}${mitoEl(72, 290, 15)}
+      <path class="bolt" d="M180 224 166 246h9l-5 18 17-24h-9l5-16z"/>
+      ${blockArrow(112, 334, 90, 378)}${blockArrow(248, 334, 270, 378)}
+      <text class="dir" x="180" y="368">heraus</text>
+      ${SLOT_NRS.map(k => slotG(k, { ...o, fill })).join('')}
+    </svg>`;
+  }
+  const CELL_FULL = { 1: { text: 'Traubenzucker' }, 2: { text: 'Sauerstoff' }, 3: { text: 'Wasser' }, 4: { text: 'Kohlenstoffdioxid' }, 5: { text: 'Zellatmung' } };
+  const cellFigure = () => `<div class="figwrap">${cellSVG({ fill: CELL_FULL })}<p class="figcap">Selbst gezeichnet nach dem Bild 2.1 im Heft.</p></div>`;
+  const eqHtml = () => `<div class="eqbox"><div class="eq"><div class="side"><span>Traubenzucker</span><b>+</b><span>Sauerstoff</span></div><div class="arr"><b>→</b><div class="eqe">${BOLT}<span>Energie</span></div></div><div class="side"><span>Kohlenstoffdioxid</span><b>+</b><span>Wasser</span></div></div></div>`;
+  const mindHtml = () => `<div class="mind"><div class="mtitle">a) Unsere Nahrung</div><div class="mlines" aria-hidden="true"></div>
+    <div class="mboxes">
+      <div class="mbox"><ul>${LINKS.props.map(p => `<li>${esc(p)}</li>`).join('')}</ul><div class="mname">= ${esc(LINKS.name)}</div><div class="leaves">${LINKS.items.map(i => `<span>${esc(i)}</span>`).join('')}</div></div>
+      <div class="mbox"><ul>${RECHTS.props.map(p => `<li>${esc(p)}</li>`).join('')}</ul><div class="leaves">${RECHTS.items.map(i => `<span>${esc(i)}</span>`).join('')}</div></div>
+    </div></div>`;
+  const rueckHtml = () => `<div class="rueck"><span class="label">Rückblick: dein früheres Heft (Zellen)</span>${RUECK.map(r => `<span>${esc(r)}</span>`).join('')}</div>`;
+
+  // ---------- Learning cards ----------
+  const LEARN = {
+    2: () => ({
+      html: `<h3>${esc(HEAD)}</h3><div class="merk"><span class="label">Merke</span>${esc(MERKE1)}<br>${esc(MERKE2)}</div>${rueckHtml()}
+        <p class="muted small">Tipp: Lies den Merke-Kasten zweimal laut. Gleich ergänzt du ihn und schreibst ihn aus dem Kopf.</p>`,
+      say: `${HEAD}. ${MERKE} Rückblick auf dein früheres Heft: ${RUECK.join('. ')}.`
+    }),
+    3: () => ({
+      html: `<h3>2.1 Die Zellatmung</h3>${cellFigure()}
+        <ul class="facts"><li><b>Hinein</b><span>Traubenzucker (vom Darm) und Sauerstoff (von der Lunge)</span></li><li><b>In der Zelle</b><span>Zellatmung in den Mitochondrien, Energie wird frei</span></li><li><b>Heraus</b><span>Wasser und Kohlenstoffdioxid</span></li></ul>
+        <span class="label">Wortgleichung</span>${eqHtml()}`,
+      say: `2.1 Die Zellatmung. ${BILD} Wortgleichung: ${GLEICHUNG}. Darunter ein Blitz: Energie.`
+    }),
+    4: () => ({
+      html: `<h3>2.2 Ernährung und Verdauung</h3>${mindHtml()}<p class="muted small">Tipp: Merk dir, welche drei in den linken Kasten gehören. Gleich zählst du beide Gruppen aus dem Kopf auf.</p>`,
+      say: `2.2 Ernährung und Verdauung. a) Unsere Nahrung. Linker Kasten: ${LINKS.props.join(', ')}, gleich ${LINKS.name}: ${LINKS.items.join(', ')}. Rechter Kasten: ${RECHTS.props.join(', ')}: ${RECHTS.items.join(', ')}.`
+    })
+  };
+
+  // ---------- Views ----------
+  function show(v) {
+    view = v;
+    render();
+    window.scrollTo(0, 0);
+  }
+  function render() {
+    if (view !== 'quiz') checkRounds();
+    document.getElementById('statPill').textContent = `${doneCount()} von ${TOTAL} sicher`;
+    const fn = { home: renderHome, station: renderStation, learn: renderLearn, video: renderVideo, quiz: renderQuiz, result: renderResult, zettel: renderZettel, probe: renderProbe, parents: renderParents }[view];
+    $view.innerHTML = fn();
+    if (view === 'video') wireVideo();
+  }
+
+  function exText() {
+    const d = exDay() - today();
+    return d > 1 ? `in ${d} Tagen` : d === 1 ? 'morgen' : d === 0 ? 'heute' : 'vorbei';
+  }
+  const heroCell = () => `<svg class="cell" viewBox="0 0 150 130" aria-hidden="true"><ellipse cx="75" cy="68" rx="70" ry="52" fill="var(--plasma)" stroke="var(--membrane)" stroke-width="3"/><circle cx="75" cy="44" r="11" fill="var(--nucleus)" stroke="var(--nucleus-edge)" stroke-width="2"/>${mitoEl(32, 70, -20)}${mitoEl(118, 72, 20)}${mitoEl(98, 100, -10)}${mitoEl(48, 100, 12)}<path d="M80 54 64 80h10l-6 22 20-30H78l6-18z" fill="var(--bolt)" stroke="var(--bolt-edge)" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+
+  function stationList() {
+    const nx = nextStation();
+    return `<ol class="path">${STATIONS.map(s => {
+      const cs = stCards(s.n), d = cs.filter(k => sicher(k.id)).length, p = pathOf(s.n);
+      const started = s.n === 1 ? P.vid.v1?.guess !== undefined : cs.some(k => seen(k.id)) || p.e;
+      const steps = s.n === 1
+        ? `<span class="steps"><span class="${P.vid.v1?.guess !== undefined ? 'on' : ''}">Raten</span><span class="${P.vid.v1?.watched ? 'on' : ''}">Schauen</span><span class="${P.vid.v1?.quiz ? 'on' : ''}">2 Fragen</span></span>`
+        : `<span class="steps"><span class="${p.e ? 'on' : ''}">Erklären</span><span class="${p.a ? 'on' : ''}">Abrufen</span><span class="${p.w ? 'on' : ''}">Anwenden</span></span>`;
+      return `<li><button class="station ${started ? 'started' : ''} ${stDone(s.n) ? 'complete' : ''} ${nx === s.n ? 'next' : ''}" data-act="${s.n === 1 ? 'openVideo' : 'station'}" data-arg="${s.n}">
+        <span class="num">${stDone(s.n) ? '✓' : s.n}</span>
+        <span class="card">
+          <span class="top"><h3>${esc(s.title)}</h3>${s.n === 1 ? '' : starHtml(s.n)}</span>
+          ${nx === s.n ? `<span class="nexttag">${started ? 'Hier geht es weiter' : 'Als Nächstes'}</span>` : ''}
+          <span class="muted small">${esc(s.sub)}</span>
+          ${steps}
+          <span class="mini"><span class="bar thin ocker" aria-hidden="true"><span style="width:${Math.round(100 * d / cs.length)}%"></span></span>${d}/${cs.length} sicher</span>
+        </span></button></li>`;
+    }).join('')}</ol>`;
+  }
+
+  function roundCard(k) {
+    const r = R(k);
+    if (k === 1) {
+      const n = STATIONS.filter(s => stDone(s.n)).length;
+      const state = r.end ? 'done' : 'now';
+      return `<section class="round ${state}" aria-label="Runde 1">
+        <div class="rhead"><span class="rnum">${r.end ? '✓' : 1}</span><div><h3>Runde 1 · Heute Abend</h3><p class="muted small">Alles einmal: Video und drei Stationen · ca. 30 Minuten</p></div><span class="rtag">${r.end ? 'Geschafft' : r.start ? 'Läuft' : 'Jetzt'}</span></div>
+        <span class="mini"><span class="bar" aria-hidden="true"><span style="width:${25 * n}%"></span></span>${n} von 4 Schritten</span>
+        ${stationList()}
+        ${r.end ? '' : '<p class="muted small">Nicht direkt vor dem Schlafen, aber gern am Abend. Danach Pause und gut schlafen: Im Schlaf speichert das Gehirn, was du gelernt hast.</p>'}
+      </section>`;
+    }
+    if (k === 2) {
+      const open = r2Open(), plan = r.plan || [], got = plan.filter(id => answeredIn(id, 2)).length;
+      const state = r.end ? 'done' : open && R(1).end ? 'now' : open ? '' : 'locked';
+      let body;
+      if (r.end) body = `<p>Geschafft: ${plan.length} Karten, Fehler zuerst.</p>`;
+      else if (r.start) body = `<span class="mini"><span class="bar" aria-hidden="true"><span style="width:${plan.length ? Math.round(100 * got / plan.length) : 100}%"></span></span>${got} von ${plan.length} Karten</span><div class="row"><button class="btn" data-act="runRound" data-arg="2">Weiter mit Runde 2</button></div>`;
+      else if (open) body = `<p>Zuerst kommen die Karten, die in Runde 1 falsch oder geraten waren. Dann ein gemischter Rest aus allen Stationen.</p><div class="row"><button class="btn" data-act="runRound" data-arg="2">Runde 2 starten</button></div>`;
+      else if (!R(1).start || !r1Done()) body = '<p class="lock">Öffnet, wenn Runde 1 fertig ist und du einmal geschlafen hast.</p>';
+      else { const at = r2OpenAt(); body = `<p class="lock">Öffnet ${dayNum(at) > today() ? 'morgen früh' : `um ${new Date(at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr`}. Zwischen den Runden soll Schlaf liegen, dann bleibt mehr hängen.</p>`; }
+      return `<section class="round ${state}" aria-label="Runde 2">
+        <div class="rhead"><span class="rnum">${r.end ? '✓' : 2}</span><div><h3>Runde 2 · Morgen früh</h3><p class="muted small">Fehler zuerst, dann gemischt · ca. 10 Minuten</p></div><span class="rtag">${r.end ? 'Geschafft' : r.start ? 'Läuft' : open ? 'Offen' : 'Später'}</span></div>
+        ${body}
+      </section>`;
+    }
+    const open = r3Open(), plan = r.plan || [], got = plan.filter(id => answeredIn(id, 3)).length;
+    const state = r.end ? 'done' : open ? 'now' : 'locked';
+    const exD = exDay() - today();
+    const body = open
+      ? `<div class="r3steps">
+          <button class="r3step ${r.probe ? 'ok' : ''}" data-act="probe"><h3>${r.probe ? '✓ ' : ''}Probe-Ex</h3><span class="muted small">10 Aufgaben wie in der Ex. Selbst vergleichen mit dem Erwartungshorizont.</span></button>
+          <button class="r3step ${planDone(3) ? 'ok' : ''}" data-act="runRound" data-arg="3"><h3>${planDone(3) ? '✓ ' : ''}Letzter Check</h3><span class="muted small">${r.start ? `${got} von ${plan.length} Karten` : 'Die Karten, die noch nicht sitzen. Fehler zuerst.'}</span></button>
+        </div>${r.end ? '' : `<p class="muted small">${exD >= 1 ? `Am besten am Ex-Tag früh (${fmtDay(exDay())}). Wenn dann keine Zeit ist, mach sie heute als Letztes.` : exD === 0 ? 'Die Ex ist heute: Jetzt ist der richtige Moment. Danach nur noch den Lernzettel lesen.' : 'Die Ex ist vorbei. Üben kannst du trotzdem.'}</p>`}`
+      : '<p class="lock">Öffnet nach Runde 2.</p>';
+    return `<section class="round ${state}" aria-label="Runde 3">
+      <div class="rhead"><span class="rnum">${r.end ? '✓' : 3}</span><div><h3>Runde 3 · Kurz vor der Ex</h3><p class="muted small">Probe-Ex und letzter Check · ca. 15 Minuten</p></div><span class="rtag">${r.end ? 'Geschafft' : r.start ? 'Läuft' : open ? 'Offen' : 'Später'}</span></div>
+      ${body}
+    </section>`;
+  }
+
+  function renderHome() {
+    const done = doneCount();
+    const errs = CARDS.filter(c => seen(c.id) && !P.c[c.id].lastOk).length;
+    return `
+      <section class="sheet hero">
+        ${heroCell()}
+        <div class="stats stack" style="gap:8px">
+          <span class="label">Ex-Countdown · ${esc(fmtDay(exDay()))}</span>
+          <div class="count">${exDay() < today() ? 'Die Ex ist vorbei' : `Ex ${exText()}`}</div>
+          <div><strong>${done} von ${TOTAL}</strong> Karten sicher.</div>
+          <div class="bar" aria-hidden="true"><span style="width:${Math.round(100 * done / TOTAL)}%"></span></div>
+          <div class="muted small">Sicher heißt: in zwei verschiedenen Runden richtig. Ein Fehler setzt die Karte zurück, dann kommt sie in der nächsten Runde als Erstes.</div>
+        </div>
+      </section>
+      <section class="stack"><h2>Dein Plan bis zur Ex</h2>${roundCard(1)}${roundCard(2)}${roundCard(3)}</section>
+      <section class="tiles">
+        <button class="tile" data-act="zettel"><h3>Lernzettel</h3><p>Die ganze Heftseite zum Nachlesen und Anhören.</p></button>
+        <button class="tile" data-act="probe"><h3>Probe-Ex</h3><p>10 Aufgaben wie in der Ex, mit Erwartungshorizont.</p></button>
+        ${errs ? `<button class="tile" data-act="free"><h3>Fehler üben</h3><p>${errs} ${errs === 1 ? 'Karte war' : 'Karten waren'} zuletzt falsch. Gleich nochmal üben.</p></button>` : ''}
+      </section>
+      <div class="row spread">
+        <button class="linkbtn" data-act="parents">Für Eltern</button>
+        <span class="muted small">Heft „Natur und Technik“, Seite vom 8.12.</span>
+      </div>`;
+  }
+
+  function renderStation() {
+    const s = ST[st], p = pathOf(st), pa = PATH[st];
+    const cs = stCards(st), d = cs.filter(k => sicher(k.id)).length;
+    const step = (on, n, title, text, btn) => `<section class="sheet stepcard ${on ? 'on' : ''}"><span class="dot">${on ? '✓' : n}</span><div class="stack"><h3>${title}</h3><p class="muted">${text}</p><div class="row">${btn}</div></div></section>`;
+    return `
+      <div class="qbar">${closeBtn('home', 'Zurück zum Plan')}<h2 style="flex:1">Station ${s.n}: ${esc(s.title)}</h2>${starHtml(s.n)}</div>
+      <p class="muted">${esc(s.sub)} · ${d} von ${cs.length} Karten sicher</p>
+      ${step(p.e, 1, 'Erklären', 'Heftseite lesen oder anhören.', `<button class="btn ${p.e ? 'ghost' : ''}" data-act="learn">${p.e ? 'Nochmal lesen' : 'Lernkarte öffnen'}</button>`)}
+      ${step(p.a, 2, 'Abrufen', `${pa.abruf.length} Aufgaben ohne Spicken, direkt nach dem Lesen.`, `<button class="btn ${p.a ? 'ghost' : ''}" data-act="path" data-arg="abruf">${p.a ? 'Nochmal abrufen' : 'Abrufen'}</button>`)}
+      ${step(p.w, 3, 'Anwenden', `${pa.anwenden.length} Aufgaben: ${st === 3 ? 'Wortgleichung legen und schreiben, Fehler finden' : st === 4 ? 'Mindmap sortieren, Fragen zum Alltag' : 'aus dem Kopf schreiben, Fragen zum Alltag'}.`, `<button class="btn ${p.w ? 'ghost' : ''}" data-act="path" data-arg="anwenden">${p.w ? 'Nochmal anwenden' : 'Anwenden'}</button>`)}
+      <p class="muted small">Was du hier übst, zählt für die Runde, in der du gerade bist. Fragen mit „Anwendung“ stehen so nicht im Heft, du kannst sie aber mit dem Heftwissen lösen.</p>`;
+  }
+
+  function renderLearn() {
+    const s = ST[st], l = LEARN[st]();
+    return `
+      <div class="qbar">${closeBtn('station', 'Zurück zur Station', st)}<h2 style="flex:1">Lernkarte: ${esc(s.title)}</h2></div>
+      <section class="sheet stack notes">${l.html}${speakBtn(l.say)}</section>
+      <div class="row center"><button class="btn" data-act="learned">Verstanden: weiter zum Abrufen</button></div>`;
+  }
+
+  // ---------- Video ----------
+  function renderVideo() {
+    const v = VIDEO, s = P.vid.v1 || {};
+    let body;
+    if (vd.step === 'pre') {
+      body = `
+        <section class="sheet prompt"><span class="label">Rate vorher</span><div class="question">${esc(v.pre.q)}</div><p class="muted">Kein Problem, wenn du es nicht weißt. Tipp einfach. Im Video kommt die Antwort.</p>${speakBtn(v.pre.q + ' ' + v.pre.options.join('. '))}</section>
+        <div class="options two">${v.pre.options.map((o, i) => `<button class="opt" data-act="preGuess" data-arg="${i}">${esc(o)}</button>`).join('')}</div>`;
+    } else {
+      const base = `videos/${v.file}`;
+      body = `
+        ${s.guess !== undefined ? `<p class="muted">Dein Tipp vorher: <strong>${esc(v.pre.options[s.guess])}</strong>. Ob er stimmt, erfährst du nach den Fragen.</p>` : ''}
+        <div id="vwrap">${vd.missing ? videoMissing() : `<div class="vbox"><video id="vid" controls playsinline preload="none" poster="${base}.jpg"><source src="${base}.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="${base}.vtt" default></video></div>`}</div>
+        <div class="row spread"><button class="btn ghost" data-act="home">Zum Plan</button><button class="btn" data-act="videoQuiz">Zu den 2 Fragen</button></div>`;
+    }
+    return `<div class="qbar">${closeBtn('home', 'Zurück zum Plan')}<h2 style="flex:1">Video: ${esc(v.title)}</h2></div>${body}`;
+  }
+  const videoMissing = () => '<div class="vph"><b>Video folgt bald</b><span>Das Video ist noch nicht fertig. Die Fragen kannst du trotzdem schon beantworten, alles steht auch im Lernzettel.</span></div>';
+  function wireVideo() {
+    const el = document.getElementById('vid');
+    if (!el) return;
+    const fail = () => {
+      if (vd.missing) return;
+      vd.missing = true;
+      const w = document.getElementById('vwrap');
+      if (w) w.innerHTML = videoMissing();
+    };
+    el.addEventListener('error', fail, true);
+    el.querySelector('source')?.addEventListener('error', fail);
+    const mark = () => { P.vid.v1 = { ...(P.vid.v1 || {}), watched: true }; save(); };
+    el.addEventListener('play', mark, { once: true });
+    el.addEventListener('ended', mark);
+    const probe = new Image();
+    probe.onerror = fail;
+    probe.src = `videos/${VIDEO.file}.jpg`;
+  }
+
+  // ---------- Text matching ----------
+  function norm(s) {
+    return String(s).toLowerCase().replace(/[₀-₉]/g, d => String(d.charCodeAt(0) - 8320)).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+      .replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  const stripArticles = n => n.replace(/^(der|die|das|dem|den|ein|eine|einen|einem|in|im|aus|als) /, '').replace(/^(der|die|das|dem|den) /, '');
+  function lev(a, b) {
+    const d = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      let prev = d[0];
+      d[0] = i;
+      for (let j = 1; j <= b.length; j++) {
+        const tmp = d[j];
+        d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = tmp;
+      }
+    }
+    return d[b.length];
+  }
+  const tol = len => len <= 4 ? 0 : len <= 7 ? 1 : 2;
+  function synHit(n, syns) {
+    return syns.some(syn => n === syn || ` ${n} `.includes(` ${syn} `) || (syn.length >= 5 && n.includes(syn)) || lev(n, syn) <= tol(syn.length)
+      || n.split(' ').some(w => w.length >= 5 && lev(w, syn) <= tol(syn.length)));
+  }
+  // rej: look-alike words that must not pass the typo tolerance; alt: accepted, but with a note
+  function fieldOk(f, val) {
+    const n = stripArticles(norm(val));
+    if (!n) return false;
+    if ((f.rej || []).some(r => n.split(' ').some(w => w.startsWith(r)))) return false;
+    return [...f.acc, ...(f.alt || [])].some(a => n === a || lev(n, a) <= tol(a.length) || (a.length >= 4 && ` ${n} `.includes(` ${a} `)));
+  }
+  const usedAlt = (card, vals) => card.fields.some(f => (f.alt || []).some(a => vals.some(v => stripArticles(norm(v || '')) === a)));
+  // Fields in one set may be swapped (order on one side of the arrow does not matter)
+  function checkFields(card, vals) {
+    const res = card.fields.map((f, i) => fieldOk(f, vals[i] || ''));
+    (card.sets || []).forEach(([a, b]) => {
+      const sw = [fieldOk(card.fields[b], vals[a] || ''), fieldOk(card.fields[a], vals[b] || '')];
+      if (sw.filter(Boolean).length > [res[a], res[b]].filter(Boolean).length) { res[a] = sw[0]; res[b] = sw[1]; }
+    });
+    return res;
+  }
+  // Accepted with a typo or a lower-case noun: show how it is written
+  function spellNotes(card, vals, res) {
+    const out = [];
+    card.fields.forEach((_, i) => {
+      const v = (vals[i] || '').trim();
+      const f = card.fields.find(g => fieldOk(g, v));
+      if (!res[i] || !f?.show) return;
+      const n = stripArticles(norm(v));
+      const word = v.split(/\s+/).pop() || '';
+      if (!f.acc.includes(n) || (f.show[0] === f.show[0].toUpperCase() && word[0] !== word[0].toUpperCase())) out.push(f.show);
+    });
+    return [...new Set(out)];
+  }
+  // Keyword search on word starts. exact = no typo and, if w is a noun, written with a capital letter
+  const wordHit = (w, k) => w.startsWith(k) || (k.length >= 5 && w.length >= k.length - 1 && lev(w.slice(0, k.length), k) <= tol(k.length));
+  function keyMatch(text, keys, w) {
+    const raw = String(text).split(/[^A-Za-zÄÖÜäöüß0-9₀-₉]+/).filter(Boolean);
+    const n = norm(text);
+    for (const k of keys) {
+      if (k.includes(' ')) { if (` ${n}`.includes(` ${k}`)) return { hit: true, exact: true }; continue; }
+      const i = raw.findIndex(t => norm(t).startsWith(k));
+      if (i >= 0) return { hit: true, exact: !(w && w[0] !== w[0].toLowerCase() && raw[i][0] === raw[i][0].toLowerCase()) };
+    }
+    for (const k of keys) if (!k.includes(' ') && raw.some(t => wordHit(norm(t), k))) return { hit: true, exact: false };
+    return { hit: false, exact: false };
+  }
+  const keyHit = (text, keys) => keyMatch(text, keys).hit;
+  const NEG = ['nicht', 'kein', 'keine', 'keinen', 'keinem', 'keiner', 'keines', 'nie', 'niemals', 'ohne'];
+  const clauses = text => String(text).split(/[.,;:!?\n–]+|\s(?:und|oder|aber|sondern|denn|weil|doch)\s/i).filter(s => s.trim());
+  const negated = clause => norm(clause).split(' ').some(w => NEG.includes(w));
+  // Which substance is meant by an organ word: the nearest one before it, else the nearest one after it
+  function pairHit(text, organ, mine, other) {
+    const ws = norm(text).split(' ');
+    const isS = w => mine.some(k => wordHit(w, k)) ? 'm' : other.some(k => wordHit(w, k)) ? 'o' : '';
+    return ws.some((w, i) => {
+      if (!organ.some(k => w.startsWith(k) || w.endsWith(k))) return false;
+      for (let j = i - 1; j >= 0; j--) if (isS(ws[j])) return isS(ws[j]) === 'm';
+      for (let j = i + 1; j < ws.length; j++) if (isS(ws[j])) return isS(ws[j]) === 'm';
+      return false;
+    });
+  }
+  // Recall: bad = known misspelling (counts as missing), alt = other word for the same thing (counts, with a note), wrong = term from the other box (error)
+  function checkRecall(card, entries) {
+    const found = new Map(), notes = new Map(), extra = [];
+    entries.forEach(e => {
+      const n = norm(e);
+      if (!n) return;
+      const bad = card.items.find(it => (it.bad || []).some(b => n.split(' ').some(w => w.startsWith(b))));
+      if (bad) { extra.push({ e, hint: bad.badText, spell: true }); return; }
+      let hits = card.items.filter(it => synHit(n, it.syn));
+      const exactHit = it => n.split(' ').some(w => it.syn.includes(w));
+      hits.forEach(it => { if (!found.has(it.name)) { found.set(it.name, e); if (!exactHit(it)) notes.set(it.name, `So schreibt man es: ${it.name.replace(/ \(.*\)$/, '')}`); } });
+      if (!hits.length) {
+        hits = card.items.filter(it => it.alt && synHit(n, it.alt));
+        hits.forEach(it => { if (!found.has(it.name)) { found.set(it.name, e); notes.set(it.name, it.altText); } });
+      }
+      if (hits.length) return;
+      const wrong = (card.wrong || []).find(g => synHit(n, g.syn));
+      if (wrong) { extra.push({ e, hint: wrong.text, bad: true }); return; }
+      const hint = (card.hints || []).find(h => synHit(n, h.syn));
+      extra.push({ e, hint: hint ? hint.text : '' });
+    });
+    const missing = card.items.filter(it => !found.has(it.name));
+    return { found, notes, missing, extra, ok: !missing.length && !extra.some(x => x.bad) };
+  }
+
+  // ---------- Rounds ----------
+  const itemOf = x => GROUPS[x] ? { type: GROUPS[x].type, ids: GROUPS[x].ids.slice() } : { type: CARD[x].type, ids: [x] };
+  function spreadIds(list) {
+    const out = [], rest = list.slice();
+    while (rest.length) {
+      const prev = out[out.length - 1];
+      let i = rest.findIndex(c => !prev || CARD[c].st !== CARD[prev].st);
+      if (i < 0) i = 0;
+      out.push(rest.splice(i, 1)[0]);
+    }
+    return out;
+  }
+  function itemsFor(ids) {
+    const out = [], groups = new Set();
+    ids.forEach(id => {
+      const c = CARD[id];
+      if (c.group) {
+        if (groups.has(c.group)) return;
+        groups.add(c.group);
+        out.push({ type: c.type, ids: ids.filter(x => CARD[x].group === c.group) });
+      } else out.push({ type: c.type, ids: [id] });
+    });
+    return out;
+  }
+  // Errors first, then guessed, then the rest of the open cards (mixed across stations), then unseen cards
+  function buildPlan(max) {
+    const rank = id => { const s = P.c[id]; return !s ? 3 : !s.lastOk ? 0 : s.g ? 1 : 2; };
+    const open = CARDS.map(c => c.id).filter(id => !sicher(id));
+    const ordered = [0, 1, 2, 3].flatMap(t => spreadIds(shuffle(open.filter(id => rank(id) === t))));
+    const items = itemsFor(ordered);
+    const must = items.filter(it => it.ids.some(id => rank(id) <= 1)).length;
+    return items.slice(0, Math.max(max, must)).flatMap(it => it.ids);
+  }
+  function startRound(kind, items, extra = {}) {
+    if (!items.length) return show('home');
+    round = { kind, items, idx: 0, log: [], newly: [], ...extra };
+    round.q = makeQ(items[0]);
+    show('quiz');
+  }
+  function makeQ(item) {
+    const q = { type: item.type, ids: item.ids, retry: !!item.retry, vals: [], done: false };
+    const card = CARD[item.ids[0]];
+    if (item.type === 'mc') {
+      const m = card.mk ? card.mk() : (() => { const o = shuffle([card.right, ...shuffle(card.wrongs).slice(0, 3)]); return { prompt: card.prompt, options: o, correct: o.indexOf(card.right), two: card.two }; })();
+      Object.assign(q, m);
+    } else if (item.type === 'recall') {
+      q.entries = [];
+    } else if (item.type === 'self') {
+      q.rate = {};
+      q.phase = 'write';
+    } else if (item.type === 'sort') {
+      q.order = shuffle(item.ids);
+      q.placed = {};
+      q.sel = q.order[0];
+      q.fb = null;
+    } else if (item.type === 'cell') {
+      q.order = shuffle(item.ids);
+      q.at = {};
+      q.placed = {};
+      q.sel = q.order[0];
+      q.fb = null;
+    } else if (item.type === 'eq') {
+      q.bank = shuffle(['Traubenzucker', 'Sauerstoff', 'Kohlenstoffdioxid', 'Wasser', 'Energie', 'Mitochondrien', 'Zellatmung']);
+      q.slots = [null, null, null, null, null];
+    }
+    return q;
+  }
+  function log(id, ok, extra = {}) {
+    if (round.q.retry) { round.log.push({ id, ok, retry: true }); return { retry: true }; }
+    const r = record(id, ok, extra.sure);
+    round.log.push({ id, ok, sure: extra.sure });
+    if (r.newly) round.newly.push(id);
+    return r;
+  }
+  function finishItem(ok) {
+    round.q.done = true;
+    round.q.allOk = ok;
+    const it = round.items[round.idx];
+    if (!ok && !it.retry && ['mc', 'type'].includes(it.type)) round.items.push({ ...it, retry: true });
+    save();
+    render();
+    focusFeedback();
+  }
+  function focusFeedback() {
+    const f = [...document.querySelectorAll('.feedback')].pop();
+    f?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+  }
+  function next() {
+    round.idx++;
+    if (round.idx >= round.items.length) return finishRound();
+    round.q = makeQ(round.items[round.idx]);
+    render();
+    window.scrollTo(0, 0);
+  }
+  function finishRound() {
+    if (round.kind === 'abruf' || round.kind === 'anwenden') {
+      const p = P.path[round.st] = { ...pathOf(round.st) };
+      p[round.kind === 'abruf' ? 'a' : 'w'] = true;
+    }
+    if (round.kind === 'video') P.vid.v1 = { ...(P.vid.v1 || {}), quiz: true };
+    save();
+    round.closed = checkRounds();
+    show('result');
+  }
+  const KIND = { abruf: 'Abrufen', anwenden: 'Anwenden', video: 'Video-Fragen', r2: 'Runde 2', r3: 'Runde 3 · Letzter Check', free: 'Fehler üben' };
+  const qLabel = () => {
+    const c = CARD[round.q.ids[0]];
+    const base = round.kind === 'video' ? KIND.video : round.st ? `${ST[round.st].title} · ${KIND[round.kind]}` : `${KIND[round.kind]} · ${ST[c.st].title}`;
+    return base + (c.anw ? ' · Anwendung' : '') + (c.rueck ? ' · Rückblick' : '');
+  };
+  function trackHtml() {
+    return round.items.map((it, i) => {
+      if (i === round.idx && !round.q.done) return '<span class="now"></span>';
+      if (i > round.idx) return '<span></span>';
+      const ls = round.log.filter(l => it.ids.includes(l.id) && !!l.retry === !!it.retry);
+      const okAll = ls.length && ls.every(l => l.ok);
+      return `<span class="${okAll ? 'ok' : ls.some(l => l.ok) ? 'almost' : 'no'}"></span>`;
+    }).join('');
+  }
+
+  function renderQuiz() {
+    const q = round.q, card = CARD[q.ids[0]];
+    const body = { mc: renderMC, type: renderType, recall: renderRecall, self: renderSelf, sort: renderSort, cell: renderCell, eq: renderEq }[q.type](q, card);
+    return `
+      <div class="qbar">${closeBtn('quit', 'Runde beenden')}<div class="track" aria-label="Aufgabe ${round.idx + 1} von ${round.items.length}">${trackHtml()}</div></div>
+      ${q.retry ? '<p class="muted small">Gleich nochmal, damit es sitzt. Diese Wiederholung zählt nicht für die Karte.</p>' : ''}
+      ${body}`;
+  }
+  const nextBtn = () => `<button class="btn" data-act="next" id="nextBtn">${round.idx + 1 >= round.items.length ? 'Fertig' : 'Weiter'}</button>`;
+  const heftOf = card => heftQuote(card.heft, card.heftLabel || 'Im Heft');
+
+  function renderMC(q, card) {
+    const a = q.answer;
+    const opts = q.options.map((o, i) => {
+      let cls = '';
+      if (a) cls = i === q.correct ? 'correct' : i === a.i ? 'wrong' : 'dim';
+      else if (q.pending === i) cls = 'chosen';
+      return `<button class="opt ${cls}" data-act="answer" data-arg="${i}" ${a ? 'disabled' : ''}>${q.two ? '' : `<span class="key">${i + 1}</span>`}<span>${esc(o)}</span></button>`;
+    }).join('');
+    const conf = q.pending !== undefined && !a ? `<section class="confask"><h3>Wie sicher bist du?</h3><div class="options two"><button class="btn" data-act="conf" data-arg="1">Ganz sicher</button><button class="btn ghost" data-act="conf" data-arg="0">Eher geraten</button></div><button class="linkbtn" data-act="unpick">Doch eine andere Antwort</button></section>` : '';
+    const sol = q.fbText ? `<p>${esc(q.fbText)}</p>` : `<p>Richtig ist: <strong>${esc(q.options[q.correct])}</strong></p>`;
+    const fb = a ? `<section class="feedback ${a.ok ? '' : 'no'}"><div class="verdict">${a.ok ? esc(pick(PRAISE)) : 'Nicht ganz.'}</div>${a.ok && !q.fbText ? '' : sol}${heftOf(card)}${whenLine(a.r)}<div class="row spread">${speakBtn(card.heft, 'Heftsatz vorlesen')}${nextBtn()}</div></section>` : '';
+    return `
+      <section class="sheet prompt"><span class="label">${esc(qLabel())}</span><div class="question">${esc(q.prompt)}</div>${a ? '' : speakBtn(q.prompt + ' ' + q.options.join('. '))}</section>
+      <div class="options ${q.two ? 'two' : ''}">${opts}</div>
+      ${conf}${fb}`;
+  }
+
+  function renderType(q, card) {
+    const a = q.answer;
+    const wid = f => (f.show || f.acc[0]).length;
+    const input = (i, f) => `<input class="tin ${a ? (a.res[i] ? 'ok' : 'no') : ''}" data-in="${i}" type="text" value="${esc(q.vals[i] || '')}" ${a ? 'disabled' : ''} enterkeyhint="next" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${i + 1}" style="width:${Math.max(6, (card.sets ? Math.max(...card.fields.map(wid)) : wid(f)) + 2)}ch">`;
+    const field = `<p class="tline">${card.tpl.split('|').map(line => esc(line).replace(/\{B\}/g, BOLT).replace(/\{(\d)\}/g, (_, i) => input(Number(i), card.fields[Number(i)]))).join('<br>')}</p>`;
+    const actions = a ? '' : `<div class="stack" style="gap:8px"><span class="label">Prüfen: Wie sicher bist du?</span><div class="options two"><button class="btn" data-act="typeCheck" data-arg="1">Ganz sicher</button><button class="btn ghost" data-act="typeCheck" data-arg="0">Eher geraten</button></div><button class="linkbtn" data-act="typeCheck" data-arg="x">Weiß ich nicht</button></div>`;
+    const spell = a ? spellNotes(card, q.vals, a.res) : [];
+    const spellHtml = (a && usedAlt(card, q.vals) ? '<p>Im Heft stehen hier Wörter, keine Abkürzungen.</p>' : '') + (spell.length ? `<p>So schreibt man es: <strong>${spell.map(esc).join(', ')}</strong></p>` : '');
+    const fb = a ? `<section class="feedback ${a.ok ? '' : a.res.some(Boolean) ? 'almost' : 'no'}"><div class="verdict">${a.ok ? esc(pick(PRAISE)) : a.res.some(Boolean) ? 'Teilweise richtig.' : 'Nicht ganz.'}</div>${a.ok ? '' : `<p>Lösung: <strong>${esc(card.solution)}</strong></p>`}${spellHtml}${heftOf(card)}${whenLine(a.r)}<div class="row spread">${speakBtn(card.heft, 'Heftsatz vorlesen')}${nextBtn()}</div></section>` : '';
+    return `
+      <section class="sheet prompt"><span class="label">${esc(qLabel())}</span><div class="question">${esc(card.prompt)}</div>${a ? '' : speakBtn(card.prompt + ' ' + card.tpl)}</section>
+      <section class="sheet stack"><form data-form="type" class="stack" autocomplete="off">${field}</form>${actions}</section>
+      ${fb}`;
+  }
+
+  function renderRecall(q, card) {
+    let body;
+    if (!q.res) {
+      body = `
+        <p class="muted">Ohne Spicken! Schreib jeden Begriff einzeln und tippe auf „Dazu“. Kleine Tippfehler sind kein Problem.</p>
+        <form class="answer" data-form="recall" autocomplete="off">
+          <input id="rcIn" class="tin" type="text" enterkeyhint="enter" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Begriff">
+          <button class="btn" type="submit">Dazu</button>
+        </form>
+        <div class="entries">${q.entries.map((e, i) => `<span class="entry">${esc(e)}<button data-act="rcDel" data-arg="${i}" aria-label="${esc(e)} löschen">${ICON_CLOSE}</button></span>`).join('')}</div>
+        <div class="row spread"><span class="muted">${q.entries.length} aufgeschrieben</span><button class="btn" data-act="rcCheck">${q.entries.length ? 'Fertig: vergleichen' : 'Mir fällt nichts ein'}</button></div>`;
+    } else {
+      const r = q.res, n = card.items.length;
+      const wrongs = r.extra.filter(x => x.bad), spells = r.extra.filter(x => x.spell), others = r.extra.filter(x => !x.bad && !x.spell);
+      const verdict = q.allOk ? `Alle ${n} gefunden!` : !r.missing.length ? `Alle ${n} gefunden, aber ${wrongs.length === 1 ? 'ein Begriff gehört' : 'Begriffe gehören'} in den anderen Kasten.` : `${r.found.size} von ${n} gefunden`;
+      const extraList = (xs, mark) => `<ul class="reslist">${xs.map(x => `<li><span class="${mark}">${mark === 'no-t' ? '✗' : '–'}</span><span>${esc(x.e)}${x.hint ? `<br><span class="muted">${esc(x.hint)}</span>` : ''}</span></li>`).join('')}</ul>`;
+      body = `
+        <section class="feedback ${q.allOk ? '' : r.found.size ? 'almost' : 'no'}">
+          <div class="verdict">${verdict}</div>
+          ${r.found.size ? `<ul class="reslist">${card.items.filter(it => r.found.has(it.name)).map(it => `<li><span class="ok-t">✓</span><span><strong>${esc(it.name)}</strong>${r.notes.has(it.name) ? `<br><span class="muted">Du: ${esc(r.found.get(it.name))}. ${esc(r.notes.get(it.name))}</span>` : ''}</span></li>`).join('')}</ul>` : ''}
+          ${r.missing.length ? `<p><strong>Vergessen:</strong></p><ul class="reslist">${r.missing.map(it => `<li><span class="no-t">✗</span><strong>${esc(it.name)}</strong></li>`).join('')}</ul>` : ''}
+          ${wrongs.length ? `<p><strong>Gehört in den anderen Kasten:</strong></p>${extraList(wrongs, 'no-t')}` : ''}
+          ${spells.length ? `<p><strong>Falsch geschrieben:</strong></p>${extraList(spells, 'no-t')}` : ''}
+          ${others.length ? `<p><strong>Gehört nicht in diese Liste:</strong></p>${extraList(others, 'muted')}` : ''}
+          ${heftOf(card)}
+          ${whenLine(q.r)}
+          <div class="row spread">${speakBtn(card.heft, 'Heftsatz vorlesen')}${nextBtn()}</div>
+        </section>`;
+    }
+    return `
+      <section class="sheet prompt"><span class="label">${esc(qLabel())} · Gedächtnis leeren</span><div class="question">${esc(card.prompt)}</div>${q.res ? '' : speakBtn(card.prompt)}</section>
+      <section class="sheet stack">${body}</section>`;
+  }
+
+  function renderSelf(q) {
+    const c = CARD[q.ids[0]];
+    if (q.phase === 'write') {
+      return `
+        <section class="sheet prompt"><span class="label">${esc(qLabel())} · aus dem Kopf</span><div class="question">${esc(c.prompt)}</div>${speakBtn(c.prompt)}</section>
+        <section class="sheet stack">
+          <label class="stack" style="gap:6px"><span class="label">Deine Antwort</span><textarea class="tin" data-in="0" rows="5" autocomplete="off" spellcheck="true">${esc(q.vals[0] || '')}</textarea></label>
+          <p class="muted small">Schreib so, wie du es in der Ex schreiben würdest. Danach vergleichst du selbst mit dem Heft.</p>
+          <div class="row spread"><button class="linkbtn" data-act="selfShow">Weiß ich nicht</button><button class="btn" data-act="selfShow">Vergleichen</button></div>
+        </section>`;
+    }
+    const val = q.vals[0] || '';
+    const checks = c.checks.map(k => {
+      const m = keyMatch(val, k.k, k.w);
+      return `<li class="${m.hit ? 'found' : ''}"><span class="ic" aria-hidden="true">${m.hit ? '✓' : '?'}</span><span>${esc(k.t)}${m.hit && !m.exact ? `<br><span class="spellnote">So schreibt man es: <strong>${esc(k.w)}</strong></span>` : ''}</span></li>`;
+    }).join('');
+    const r = q.rate[c.id];
+    const fb = q.done ? `<section class="feedback ${q.allOk ? '' : 'almost'}"><div class="verdict">${q.allOk ? 'Prima, das hattest du.' : 'Gut, dass du ehrlich vergleichst.'}</div><p>${q.allOk ? 'Weiter so.' : 'Lies den Heftsatz nochmal laut.'}</p>${whenLine(q.r)}<div class="row spread">${speakBtn(c.model, 'Vorlesen')}${nextBtn()}</div></section>` : '';
+    return `
+      <section class="sheet prompt"><span class="label">${esc(qLabel())} · vergleichen</span><div class="question">${esc(c.prompt)}</div></section>
+      <section class="sheet stack">
+        <span class="label">Deine Antwort</span><div class="yours">${val.trim() ? esc(val) : '<span class="muted">(nichts geschrieben)</span>'}</div>
+        ${heftQuote(c.model, c.modelLabel || 'Im Heft')}
+        <span class="label">Das gehört hinein</span><ul class="checklist">${checks}</ul><p class="muted small">✓ = dieses Stichwort steht schon in deiner Antwort. Entscheide selbst, ob der Satz stimmt.</p>
+        <span class="label">Wie viel davon hattest du?</span>
+        <div class="rate" role="group" aria-label="Selbstbewertung">
+          <button class="r-h" data-act="rate" data-arg="h" aria-pressed="${r === 'h'}" ${q.done ? 'disabled' : ''}>Hatte ich</button>
+          <button class="r-t" data-act="rate" data-arg="t" aria-pressed="${r === 't'}" ${q.done ? 'disabled' : ''}>Teilweise</button>
+          <button class="r-f" data-act="rate" data-arg="f" aria-pressed="${r === 'f'}" ${q.done ? 'disabled' : ''}>Fehlte</button>
+        </div>
+      </section>
+      ${q.done ? fb : `<div class="row center"><button class="btn" data-act="selfDone" ${r ? '' : 'disabled'}>${r ? 'Fertig' : 'Erst bewerten'}</button></div>`}`;
+  }
+
+  const ZONE_DAT = { A: 'linken Kasten', B: 'rechten Kasten' };
+  function renderSort(q) {
+    const G = SORTS[CARD[q.ids[0]].group];
+    const left = q.order.filter(id => !q.placed[id]);
+    const zones = ['A', 'B'].map(z => {
+      const here = q.order.filter(id => q.placed[id] && CARD[id].zone === z);
+      return `<button class="zone ${q.sel ? 'ready' : ''}" data-act="sortZone" data-arg="${z}" ${q.sel ? '' : 'aria-disabled="true"'}><h3>${esc(G[z][0])}<br><span class="zs">${esc(G[z][1])}</span></h3>${here.map(id => `<span class="chipok ${q.placed[id] === 'help' ? 'help' : ''}">${esc(CARD[id].text)}</span>`).join('')}</button>`;
+    }).join('');
+    const other = z => z === 'A' ? 'B' : 'A';
+    const fb = q.fb ? `<section class="feedback ${q.fb.ok ? '' : 'no'}"><div class="verdict">${q.fb.ok ? esc(pick(PRAISE)) : 'Nicht ganz.'}</div>${q.fb.ok ? '' : `<p>„<strong>${esc(CARD[q.fb.id].text)}</strong>“ steht im <strong>${ZONE_DAT[CARD[q.fb.id].zone]}</strong>, nicht im ${ZONE_DAT[other(CARD[q.fb.id].zone)]}.</p>`}${heftOf(CARD[q.fb.id])}${whenLine(q.fb.r)}</section>` : '';
+    const firstOk = Object.values(q.placed).filter(v => v === 'ok').length;
+    const end = q.done ? `<section class="feedback ${firstOk === q.ids.length ? '' : 'almost'}"><div class="verdict">${q.ids.length > 1 ? 'Alles zugeordnet!' : 'Erledigt.'}</div>${q.ids.length > 1 ? `<p>${firstOk} von ${q.ids.length} auf Anhieb richtig.</p>` : ''}<div class="row center">${nextBtn()}</div></section>` : '';
+    return `
+      <section class="sheet prompt"><span class="label">${esc(qLabel())} · Mindmap</span><div class="question">${esc(G.task)}</div><p class="muted">Tippe für jeden Begriff den passenden Kasten an.</p></section>
+      ${q.sel ? `<section class="sheet stack" style="align-items:center;text-align:center"><span class="label">Begriff ${q.ids.length - left.length + 1} von ${q.ids.length}</span><span class="term sel" style="cursor:default">${esc(CARD[q.sel].text)}</span><span class="muted small">In welchen Kasten gehört das?</span></section>` : ''}
+      <div class="zones">${zones}</div>
+      ${fb}${end}`;
+  }
+
+  function cellFill(q, showAll) {
+    const fill = {};
+    const others = GROUPS['g-zelle'].ids.filter(id => !q.ids.includes(id));
+    const taken = new Set();
+    const put = (id, cls) => { const k = (q.at[id] && !taken.has(q.at[id])) ? q.at[id] : CARD[id].slots.find(s => !taken.has(s)); taken.add(k); fill[k] = { text: CARD[id].term, cls }; };
+    q.ids.filter(id => q.placed[id]).forEach(id => put(id, q.placed[id]));
+    if (showAll || others.length) others.forEach(id => put(id, 'pre'));
+    return fill;
+  }
+  function renderCell(q) {
+    const fill = cellFill(q, true);
+    const free = SLOT_NRS.filter(k => !fill[k]);
+    const fb = q.fb ? `<section class="feedback ${q.fb.ok ? '' : 'no'}"><div class="verdict">${q.fb.ok ? esc(pick(PRAISE)) : 'Nicht ganz.'}</div>${q.fb.ok ? '' : `<p>„<strong>${esc(CARD[q.fb.id].term)}</strong>“ steht in Kasten ${q.at[q.fb.id]}. ${esc(CARD[q.fb.id].why)}</p>`}${heftOf(CARD[q.fb.id])}${whenLine(q.fb.r)}</section>` : '';
+    const firstOk = Object.values(q.placed).filter(v => v === 'ok').length;
+    const end = q.done ? `<section class="feedback ${firstOk === q.ids.length ? '' : 'almost'}"><div class="verdict">${q.ids.length > 1 ? 'Das Bild ist fertig!' : 'Erledigt.'}</div>${q.ids.length > 1 ? `<p>${firstOk} von ${q.ids.length} auf Anhieb richtig.${firstOk === q.ids.length ? '' : ' Orange Kästen kommen in der nächsten Runde zuerst.'}</p>` : ''}<div class="row center">${nextBtn()}</div></section>` : '';
+    return `
+      <section class="sheet prompt"><span class="label">${esc(qLabel())} · Bild 2.1</span>
+        ${q.sel ? `<div class="question">Wohin gehört <strong>„${esc(CARD[q.sel].term)}“</strong>?</div><p class="muted small">Tippe den passenden Kasten im Bild an.</p>` : '<div class="question">Alle Kästen sind beschriftet.</div>'}
+        ${cellSVG({ fill, numbers: true, click: !!q.sel, sel: !!q.sel, aria: 'Bild zur Zellatmung mit leeren Kästen' })}
+        ${q.sel ? `<div class="slotnums" role="group" aria-label="Kasten wählen"><span class="muted small" style="align-self:center">Oder Nummer:</span>${free.map(k => `<button class="btn ghost small" data-act="cellSlot" data-arg="${k}">${k}</button>`).join('')}</div>` : ''}
+      </section>
+      ${fb}${end}`;
+  }
+
+  const EQ_RIGHT = [['Traubenzucker', 'Sauerstoff'], ['Traubenzucker', 'Sauerstoff'], ['Kohlenstoffdioxid', 'Wasser'], ['Kohlenstoffdioxid', 'Wasser'], ['Energie']];
+  function renderEq(q, card) {
+    const slot = k => {
+      const t = q.slots[k];
+      const cls = q.res ? (q.res[k] ? 'ok' : 'no') : '';
+      return `<button class="eqslot ${t !== null ? 'full' : ''} ${cls}" data-act="eqSlot" data-arg="${k}" ${q.res ? 'disabled' : ''} aria-label="Lücke ${k + 1}${t !== null ? `: ${esc(q.bank[t])}` : ''}">${t !== null ? esc(q.bank[t]) : '…'}</button>`;
+    };
+    const used = new Set(q.slots.filter(x => x !== null));
+    const full = q.slots.every(x => x !== null);
+    const fb = q.res ? `<section class="feedback ${q.allOk ? '' : 'no'}"><div class="verdict">${q.allOk ? 'Die Wortgleichung stimmt.' : 'Nicht ganz.'}</div>${q.allOk ? '<p>Links und rechts vom Pfeil darfst du die beiden Stoffe auch tauschen.</p>' : `<p>So steht sie im Heft:</p>${eqHtml()}`}${heftOf(card)}${whenLine(q.r)}<div class="row spread">${speakBtn(card.heft, 'Heftsatz vorlesen')}${nextBtn()}</div></section>` : '';
+    return `
+      <section class="sheet prompt"><span class="label">${esc(qLabel())}</span><div class="question">${esc(card.prompt)}</div>${q.res ? '' : speakBtn(card.prompt)}</section>
+      <section class="sheet stack">
+        <div class="eq build"><div class="side">${slot(0)}<b>+</b>${slot(1)}</div><div class="arr"><b>→</b><div class="eqe">${BOLT}${slot(4)}</div></div><div class="side">${slot(2)}<b>+</b>${slot(3)}</div></div>
+        ${q.res ? '' : `<p class="muted small" style="text-align:center">Tippe eine volle Lücke an, um das Kärtchen zurückzulegen. Zwei Kärtchen gehören nicht hinein.</p>
+        <div class="bank">${q.bank.map((t, i) => `<button class="term" data-act="eqTerm" data-arg="${i}" ${used.has(i) ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>
+        <div class="row center"><button class="btn" data-act="eqCheck" ${full ? '' : 'disabled'}>${full ? 'Prüfen' : 'Erst alle Lücken füllen'}</button></div>`}
+      </section>
+      ${fb}`;
+  }
+
+  function renderResult() {
+    const r = round;
+    const real = r.log.filter(l => !l.retry);
+    const wrongIds = [...new Set(real.filter(l => !l.ok).map(l => l.id))];
+    const okN = real.filter(l => l.ok).length;
+    let vid = '';
+    if (r.kind === 'video') {
+      const g = P.vid.v1?.guess;
+      if (g !== undefined) vid = `<section class="sheet stack"><span class="label">Und dein Tipp vor dem Video?</span><p>Du hast „<strong>${esc(VIDEO.pre.options[g])}</strong>“ getippt. ${g === VIDEO.pre.correct ? 'Das war richtig!' : `Richtig ist „<strong>${esc(VIDEO.pre.options[VIDEO.pre.correct])}</strong>“.`}</p>${heftQuote(MERKE)}</section>`;
+    }
+    const closed = (r.closed || []).map(k => k === 1
+      ? '<p><strong>Runde 1 ist geschafft.</strong> Jetzt Pause und gut schlafen. Runde 2 öffnet morgen früh.</p>'
+      : k === 2 ? '<p><strong>Runde 2 ist geschafft.</strong> Runde 3 (Probe-Ex und letzter Check) machst du am besten kurz vor der Ex.</p>'
+        : '<p><strong>Runde 3 ist geschafft.</strong> Lies vor der Ex nur noch einmal den Lernzettel. Viel Erfolg!</p>').join('');
+    const s = r.st;
+    const nextAct = r.kind === 'abruf' ? `<button class="btn" data-act="path" data-arg="anwenden">Weiter: Anwenden</button>`
+      : r.kind === 'anwenden' && nextStation() ? `<button class="btn" data-act="${nextStation() === 1 ? 'openVideo' : 'station'}" data-arg="${nextStation()}">Weiter: ${esc(ST[nextStation()].title)}</button>`
+        : r.kind === 'video' && nextStation() ? `<button class="btn" data-act="station" data-arg="${nextStation()}">Weiter: ${esc(ST[nextStation()].title)}</button>`
+          : r.kind === 'r3' && !R(3).probe ? '<button class="btn" data-act="probe">Weiter: Probe-Ex</button>' : '';
+    const title = { abruf: 'Abrufen geschafft', anwenden: 'Anwenden geschafft', video: 'Video-Fragen geschafft', r2: 'Runde 2 geschafft', r3: 'Letzter Check geschafft', free: 'Üben geschafft' }[r.kind];
+    const backAct = s ? `data-act="station" data-arg="${s}"` : 'data-act="home"';
+    return `
+      <section class="sheet stack" style="text-align:center;align-items:center">
+        <h2>${title}</h2>
+        ${s ? `<div>${starHtml(s)}</div>` : ''}
+        <p>${okN} von ${real.length} Antworten richtig.${r.newly.length ? ` ${r.newly.length} ${r.newly.length === 1 ? 'Karte sitzt' : 'Karten sitzen'} jetzt sicher.` : ''}</p>
+        ${closed}
+      </section>
+      ${vid}
+      ${wrongIds.length ? `<section class="sheet stack"><h2>Das schaust du dir nochmal an</h2><p class="muted">Diese Karten kommen in der nächsten Runde als Erstes.</p><ul class="reslist">${wrongIds.map(id => `<li><span class="no-t">!</span><span><strong>${esc(CARD[id].title)}</strong><br><span class="muted">${esc(CARD[id].heft || CARD[id].model || '')}</span></span></li>`).join('')}</ul></section>` : ''}
+      <div class="row center">${nextAct}<button class="btn ${nextAct ? 'ghost' : ''}" ${backAct}>${s ? 'Zur Station' : 'Zum Plan'}</button>${s ? '<button class="btn ghost" data-act="home">Zum Plan</button>' : ''}</div>`;
+  }
+
+  // ---------- Notes (complete page 2) ----------
+  function zettelSections() {
+    return [
+      [HEAD, `<div class="merk"><span class="label">Merke</span>${esc(MERKE1)}<br>${esc(MERKE2)}</div>`, MERKE],
+      ['2.1 Die Zellatmung', `${cellFigure()}<span class="label">Wortgleichung</span>${eqHtml()}`, `${BILD} Wortgleichung: ${GLEICHUNG}. Darunter ein Blitz: Energie.`],
+      ['2.2 Ernährung und Verdauung', mindHtml(), `a) Unsere Nahrung. Linker Kasten: ${LINKS.props.join(', ')}, gleich ${LINKS.name}: ${LINKS.items.join(', ')}. Rechter Kasten: ${RECHTS.props.join(', ')}: ${RECHTS.items.join(', ')}.`],
+      ['Rückblick: Zellen', `${rueckHtml()}<p class="muted small">Steht in deinem früheren Heft zu den Zellen, nicht auf dieser Seite.</p>`, `Aus deinem früheren Heft: ${RUECK.join('. ')}.`]
+    ];
+  }
+  function renderZettel() {
+    const secs = zettelSections();
+    return `
+      <div class="qbar">${closeBtn()}<h2 style="flex:1">Lernzettel</h2><button class="btn ghost small noprint" data-act="print">Drucken</button></div>
+      <p class="muted">Die ganze Heftseite vom 8.12., sauber abgeschrieben. Das Bild ist selbst nachgezeichnet. Tipp: Lies alles einmal laut, deck es dann ab und sag es auswendig.</p>
+      <nav class="toc">${secs.map(([t], i) => `<a href="#z${i}">${esc(t)}</a>`).join('')}</nav>
+      ${secs.map(([t, body, say], i) => `<section class="sheet stack notes" id="z${i}"><h2>${esc(t)}</h2>${body}${speakBtn(`${t}. ${say}`)}</section>`).join('')}
+      <div class="row center noprint"><button class="btn" data-act="home">Zum Plan</button></div>`;
+  }
+
+  // ---------- Probe-Ex ----------
+  const pmax = p => p.crit.length;
+  function eqSides(val) {
+    const n = norm(String(val).replace(/→|->|=>|⟶|⇒|=/g, ' pfeil '));
+    const parts = n.split(/ pfeil | ergibt | ergeben | wird zu | werden zu | entsteht | entstehen /);
+    return { l: parts[0] || '', r: parts.slice(1).join(' ') };
+  }
+  // Returns { hit, note }: hit = keyword found (only a hint, never pre-ticked), note = spelling hint
+  function autoCrit(c, val) {
+    if (c.auto === 'eqL') { const { l } = eqSides(val); return { hit: keyHit(l, ['traubenzucker']) && keyHit(l, ['sauerstoff']) }; }
+    if (c.auto === 'eqR') { const { r } = eqSides(val); return { hit: keyHit(r, ['kohlenstoffdioxid', 'kohlendioxid', 'co2']) && keyHit(r, ['wasser']) }; }
+    const n = norm(val);
+    if ((c.bad || []).some(b => n.split(' ').some(w => w.startsWith(b)))) return { hit: false, note: `So schreibt man es: ${c.w} (mit ll)` };
+    if (c.pair && !pairHit(val, ...c.pair)) return { hit: false };
+    const parts = c.neg ? clauses(val).filter(cl => !negated(cl)) : [val];
+    const ms = c.all ? c.k.map(k => parts.map(p => keyMatch(p, [k], c.w)).find(m => m.hit)) : [parts.map(p => keyMatch(p, c.k, c.w)).find(m => m.hit)];
+    if (!ms.every(Boolean)) return { hit: false };
+    if (c.exact && !c.k.some(k => n.split(' ').some(w => w.startsWith(k)))) return { hit: false };
+    return { hit: true, note: c.w && ms.some(m => !m.exact) ? `So schreibt man es: ${c.w}` : '' };
+  }
+  function renderProbe() {
+    if (!pr) return '';
+    if (pr.idx >= pr.ids.length) return renderProbeEnd();
+    const p = PRB[pr.ids[pr.idx]];
+    const val = pr.vals[p.id] || '';
+    const head = `<div class="qbar">${closeBtn('home', 'Probe-Ex beenden')}<div class="track" aria-label="Aufgabe ${pr.idx + 1} von ${pr.ids.length}">${pr.ids.map((_, i) => `<span class="${i < pr.idx ? 'ok' : i === pr.idx ? 'now' : ''}"></span>`).join('')}</div></div>`;
+    if (pr.phase === 'write') {
+      return `${head}
+        <section class="sheet prompt"><span class="label">Probe-Ex · Aufgabe ${pr.idx + 1} von ${pr.ids.length}</span><div class="question">${esc(p.q)}</div>${speakBtn(p.q)}</section>
+        <section class="sheet stack"><label class="stack" style="gap:6px"><span class="label">Deine Antwort</span><textarea class="tin" data-pin="${p.id}" rows="5" spellcheck="true">${esc(val)}</textarea></label>
+        <div class="row spread"><button class="linkbtn" data-act="prShow">Weiß ich nicht</button><button class="btn" data-act="prShow">Fertig: Erwartungshorizont</button></div></section>`;
+    }
+    const chk = pr.checks[p.id];
+    const pts = chk.filter(Boolean).length;
+    return `${head}
+      <section class="sheet stack"><span class="label">Aufgabe ${pr.idx + 1}</span><h3>${esc(p.q)}</h3><span class="label">Deine Antwort</span><div class="yours">${val.trim() ? esc(val) : '<span class="muted">(nichts geschrieben)</span>'}</div></section>
+      <section class="sheet stack"><h3>Erwartungshorizont</h3>
+        <p class="muted small">Hake selbst an, was in deiner Antwort richtig steht. „Stichwort gefunden“ heißt nur: Das Wort kommt vor. Ob dein Satz stimmt, entscheidest du. Sei ehrlich, das hilft dir am meisten.</p>
+        ${p.crit.map((c, i) => { const f = (pr.found[p.id] || [])[i] || {}; return `<button class="critbtn" data-act="prCheck" data-arg="${i}" aria-pressed="${!!chk[i]}"><span class="box" aria-hidden="true">${chk[i] ? '✓' : ''}</span><span>${esc(c.t)}${f.hit || f.note ? `<span class="found">${f.hit ? 'Stichwort gefunden' : ''}${f.hit && f.note ? ' · ' : ''}${f.note ? `<span class="spellnote">${esc(f.note)}</span>` : ''}</span>` : ''}</span></button>`; }).join('')}
+        ${p.model ? musterBox(p.model) : ''}${heftQuote(p.heft)}
+        <p class="muted small">${pts === pmax(p) ? 'Du hast alles angehakt.' : 'Was fehlt, liest du im Lernzettel nochmal nach.'}</p>
+        <div class="row center"><button class="btn" data-act="prNext">${pr.idx + 1 >= pr.ids.length ? 'Probe-Ex abschließen' : 'Nächste Aufgabe'}</button></div>
+      </section>`;
+  }
+  function renderProbeEnd() {
+    const rows = pr.ids.map(id => { const p = PRB[id]; return { p, full: pr.checks[id].filter(Boolean).length === pmax(p) }; });
+    const good = rows.filter(r => r.full), again = rows.filter(r => !r.full);
+    const goCheck = pr.r3 && !planDone(3);
+    return `
+      <div class="qbar">${closeBtn()}<h2 style="flex:1">Probe-Ex fertig</h2></div>
+      <section class="sheet stack"><p>Du hast alle ${pr.ids.length} Aufgaben bearbeitet und selbst mit dem Erwartungshorizont verglichen. Genau das hilft in der Ex.</p></section>
+      ${good.length ? `<section class="sheet stack"><h3>Das saß</h3><ul class="reslist">${good.map(r => `<li><span class="ok-t">✓</span><span>${esc(r.p.q)}</span></li>`).join('')}</ul></section>` : ''}
+      ${again.length ? `<section class="sheet stack"><h3>Das schaust du dir nochmal an</h3><ul class="reslist">${again.map(r => `<li><span class="no-t">!</span><span>${esc(r.p.q)} <span class="muted">(Station ${esc(ST[r.p.st].title)})</span></span></li>`).join('')}</ul></section>` : ''}
+      <div class="row center">${goCheck ? '<button class="btn" data-act="runRound" data-arg="3">Weiter: Letzter Check</button>' : ''}<button class="btn ${goCheck ? 'ghost' : ''}" data-act="zettel">Zum Lernzettel</button><button class="btn ghost" data-act="home">Zum Plan</button></div>`;
+  }
+
+  // ---------- Parents ----------
+  const grade = pct => pct >= 0.88 ? '1' : pct >= 0.75 ? '2' : pct >= 0.62 ? '3' : pct >= 0.5 ? '4' : pct >= 0.25 ? '5' : '6';
+  function renderParents() {
+    const conf = Object.values(P.conf).reduce((s, c) => ({ sr: s.sr + c.sr, sw: s.sw + c.sw, gr: s.gr + c.gr, gw: s.gw + c.gw }), { sr: 0, sw: 0, gr: 0, gw: 0 });
+    const sureWrong = CARDS.filter(c => P.conf[c.id]?.sw).sort((a, b) => P.conf[b.id].sw - P.conf[a.id].sw);
+    const hardest = CARDS.filter(c => P.c[c.id]?.w).sort((a, b) => P.c[b.id].w - P.c[a.id].w).slice(0, 10);
+    const selfStats = Object.values(P.self).reduce((s, v) => ({ h: s.h + (v.h || 0), t: s.t + (v.t || 0), f: s.f + (v.f || 0) }), { h: 0, t: 0, f: 0 });
+    const stRows = STATIONS.map(s => {
+      const cs = stCards(s.n), p = pathOf(s.n);
+      const path = s.n === 1 ? (P.vid.v1?.quiz ? '✓' : '–') : ['e', 'a', 'w'].map(k => p[k] ? '✓' : '–').join(' ');
+      return `<tr><td>${s.n}. ${esc(s.title)}</td><td>${s.n === 1 ? '' : starHtml(s.n)}</td><td>${path}</td><td class="num">${cs.filter(k => sicher(k.id)).length}/${cs.length}</td></tr>`;
+    }).join('');
+    const rRow = k => {
+      const r = R(k), plan = r.plan || [];
+      const state = r.end ? `fertig ${fmtWhen(r.end)}` : r.start ? `läuft seit ${fmtWhen(r.start)}` : (k === 1 || (k === 2 ? r2Open() : r3Open())) ? 'offen' : 'gesperrt';
+      const prog = k === 1 ? `${STATIONS.filter(s => stDone(s.n)).length}/4 Schritte` : k === 2 ? (r.start ? `${plan.filter(id => answeredIn(id, 2)).length}/${plan.length} Karten` : '–') : (r.start ? `Probe ${r.probe ? '✓' : '–'}, Check ${plan.filter(id => answeredIn(id, 3)).length}/${plan.length}` : '–');
+      const unlock = k > 1 && !(k === 2 ? r2Open() : r3Open()) ? `<button class="btn ghost small" data-act="unlock" data-arg="${k}">Jetzt freischalten</button>` : '';
+      return `<tr><td>Runde ${k}</td><td>${esc(state)}</td><td>${esc(prog)}</td><td>${unlock}</td></tr>`;
+    };
+    const probes = P.probe.slice().reverse().map(r => `<tr><td>${new Date(r.t).toLocaleString('de-DE', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })}</td><td class="num">${r.pts}/${r.max}</td><td class="num">${Math.round(100 * r.pts / r.max)} %</td><td class="num"><strong>${grade(r.pts / r.max)}</strong></td><td class="small">${r.items.filter(i => i.pts < i.max).map(i => esc(PRB[i.id] ? (PRB[i.id].q.length > 50 ? PRB[i.id].q.slice(0, 48) + '…' : PRB[i.id].q) : i.id)).join('<br>')}</td></tr>`).join('');
+    const allRows = STATIONS.map(s => `<tr><th colspan="4" style="padding-top:14px">${s.n}. ${esc(s.title)}</th></tr>` + stCards(s.n).map(c => {
+      const x = P.c[c.id];
+      return `<tr><td>${esc(c.title)}</td><td>${sicher(c.id) ? '<strong>sicher</strong>' : x ? (x.lastOk ? 'einmal richtig' : 'zuletzt falsch') : '–'}</td><td class="num">${(x?.ok || []).join(', ') || '–'}</td><td class="num">${x?.w || 0}</td></tr>`;
+    }).join('')).join('');
+    const v = P.vid.v1 || {};
+    const reset = resetAsk
+      ? `<div class="confirm"><strong>Wirklich den ganzen Fortschritt löschen?</strong><span>Alle Karten, Runden, Selbstbewertungen, der Video-Tipp und die Probe-Ex-Ergebnisse werden gelöscht. Das Ex-Datum bleibt. Das lässt sich nicht rückgängig machen.</span><div class="row"><button class="btn" data-act="resetYes">Ja, alles löschen</button><button class="btn ghost" data-act="resetNo">Abbrechen</button></div></div>`
+      : `<button class="btn ghost" data-act="resetAsk">Fortschritt zurücksetzen</button>`;
+    return `
+      <div class="qbar">${closeBtn()}<h2 style="flex:1">Für Eltern</h2></div>
+      <section class="sheet stack">
+        <span class="label">Ex-Termin</span>
+        <div class="seg"><button class="btn ghost small" data-act="exSet" data-arg="2026-12-15" aria-pressed="${P.ex === '2026-12-15'}">Di, 15.12.</button><button class="btn ghost small" data-act="exSet" data-arg="2026-12-16" aria-pressed="${P.ex === '2026-12-16'}">Mi, 16.12.</button><label class="row" style="gap:6px"><span class="muted small">anderes Datum</span><input class="tin" type="date" data-ex value="${esc(P.ex)}"></label></div>
+        <div class="muted small">Der Termin steuert nur den Countdown und die Hinweise. Wenn unklar, ist Dienstag eingestellt.</div>
+      </section>
+      <section class="sheet stack">
+        <span class="label">Stand</span>
+        <div>${doneCount()} von ${TOTAL} Karten sicher.</div>
+        <div class="muted small">„Sicher“ heißt: in zwei verschiedenen Runden richtig. Ein Fehler setzt die Karte zurück; sie kommt in der nächsten Runde zuerst. Runde 2 öffnet nach Runde 1, frühestens am nächsten Morgen (oder 8 Stunden nach Beginn von Runde 1). Runde 3 öffnet, wenn Runde 2 fertig ist. Der Fortschritt bleibt nur auf diesem Gerät.</div>
+        <div class="tablewrap"><table><thead><tr><th>Runde</th><th>Status</th><th>Fortschritt</th><th></th></tr></thead><tbody>${[1, 2, 3].map(rRow).join('')}</tbody></table></div>
+        <div class="tablewrap"><table><thead><tr><th>Station</th><th>Sterne</th><th>Schritte</th><th style="text-align:right">Sicher</th></tr></thead><tbody>${stRows}</tbody></table></div>
+        <div class="muted small">Schritte: Erklären, Abrufen, Anwenden. Sterne: ★ Station durchgearbeitet, ★★ jede Karte einmal richtig, ★★★ alle Karten sicher.</div>
+      </section>
+      <section class="sheet stack">
+        <span class="label">Probe-Ex (nur hier sichtbar)</span>
+        ${probes ? `<div class="tablewrap"><table><thead><tr><th>Wann</th><th style="text-align:right">Punkte</th><th style="text-align:right">Anteil</th><th style="text-align:right">Note ca.</th><th>Lücken</th></tr></thead><tbody>${probes}</tbody></table></div>` : '<div>Noch keine Probe-Ex gemacht.</div>'}
+        <div class="muted small">Grobe Einschätzung nach Selbstbewertung des Kindes mit dem Erwartungshorizont (1 ab 88 %, 2 ab 75 %, 3 ab 62 %, 4 ab 50 %, 5 ab 25 %). Ersetzt keine Bewertung durch die Lehrkraft. Das Kind sieht keine Note und keine Punkte.</div>
+      </section>
+      <section class="sheet stack">
+        <span class="label">Wie gut schätzt sich das Kind ein?</span>
+        <div class="kpis">
+          <div class="kpi"><b>${conf.sr}</b>sicher und richtig</div>
+          <div class="kpi ${conf.sw ? 'alert' : ''}"><b>${conf.sw}</b>sicher, aber falsch</div>
+          <div class="kpi"><b>${conf.gr}</b>geraten und richtig</div>
+          <div class="kpi"><b>${conf.gw}</b>geraten und falsch</div>
+        </div>
+        <div class="muted small">„Sicher, aber falsch“ ist am wichtigsten: Hier hat sich etwas Falsches festgesetzt. Diese Karten mit dem Heftsatz besprechen.</div>
+        ${sureWrong.length ? `<ul class="reslist">${sureWrong.map(c => `<li><strong style="color:var(--bad)">${P.conf[c.id].sw}×</strong><span>${esc(c.title)}<br><span class="muted">${esc(c.heft || '')}</span></span></li>`).join('')}</ul>` : '<div>Noch keine Karte „sicher, aber falsch“ beantwortet.</div>'}
+        <span class="label">Merke-Kasten aus dem Kopf, selbst bewertet</span>
+        <div>Hatte ich: ${selfStats.h} · teilweise: ${selfStats.t} · fehlte: ${selfStats.f}</div>
+      </section>
+      <section class="sheet stack">
+        <span class="label">Schwierigste Karten</span>
+        ${hardest.length ? `<ul class="reslist">${hardest.map(c => `<li><strong>${P.c[c.id].w}×</strong><span>${esc(c.title)}<br><span class="muted">${esc(c.heft || c.model || '')}</span></span></li>`).join('')}</ul>` : '<div>Noch keine Fehler.</div>'}
+      </section>
+      <section class="sheet stack">
+        <span class="label">Hinweise zum Inhalt</span>
+        <p class="note">Nur Heftseite 2 vom 8.12. (Merke, 2.1 Zellatmung, 2.2 a) Unsere Nahrung). Die Nährstoff-Tabelle (Seite 1) und Teilchenmodelle und Verdauungsorgane (Seite 3) sind bewusst nicht enthalten.</p>
+        <p class="note">Heftinhalt wörtlich, nur Tippfehler korrigiert (u. a. „Balaststoffe“ → „Ballaststoffe“). Fragen mit „Anwendung“ und die Musterlösungen stehen so nicht im Heft, sind aber mit dem Heftwissen lösbar. Der Rückblick „Kraftwerke der Zelle“ stammt aus dem früheren Heft zu den Zellen.</p>
+        <p class="note">Das Zellbild ist selbst gezeichnet. Auf der Ausgangsseite ist bewusst kein Organ eingezeichnet; wohin Wasser und Kohlenstoffdioxid danach gehen, wird nicht abgefragt.</p>
+      </section>
+      <section class="sheet stack"><span class="label">Video</span><div>${esc(VIDEO.title)}: ${v.watched ? 'angeschaut' : 'noch nicht angeschaut'}${v.guess !== undefined ? `, Tipp vorher „${esc(VIDEO.pre.options[v.guess])}“ (${v.guess === VIDEO.pre.correct ? 'richtig' : 'falsch'})` : ''}${v.quiz ? ', Fragen beantwortet' : ''}.</div><div class="muted small">Datei: videos/${VIDEO.file}.mp4. Fehlt sie, zeigt der Ex-Trainer „Video folgt bald“.</div></section>
+      <section class="sheet stack">
+        <span class="label">Alle Karten</span>
+        <div class="tablewrap"><table><thead><tr><th>Karte</th><th>Status</th><th style="text-align:right">Richtig in Runde</th><th style="text-align:right">Fehler</th></tr></thead><tbody>${allRows}</tbody></table></div>
+      </section>
+      <section class="stack">${reset}</section>`;
+  }
+
+  // ---------- Actions ----------
+  function startPath(kind) {
+    startRound(kind, PATH[st][kind].map(itemOf), { st });
+  }
+  function runRound(k) {
+    k = Number(k);
+    if (k === 2 && !r2Open()) return show('home');
+    if (k === 3 && !r3Open()) return show('home');
+    if (!R(k).start) { P.rounds[k] = { start: Date.now(), plan: buildPlan(k === 2 ? R2_MAX : R3_MAX) }; save(); }
+    const ids = R(k).plan.filter(id => !answeredIn(id, k));
+    if (!ids.length) { checkRounds(); return show('home'); }
+    startRound(`r${k}`, itemsFor(ids));
+  }
+  function answerMC(sure) {
+    const q = round.q;
+    const ok = q.pending === q.correct;
+    const r = log(q.ids[0], ok, { sure });
+    q.answer = { i: q.pending, ok, r };
+    finishItem(ok);
+  }
+  function checkType(arg) {
+    const q = round.q, card = CARD[q.ids[0]];
+    document.querySelectorAll('[data-in]').forEach(el => { q.vals[Number(el.dataset.in)] = el.value; });
+    const res = checkFields(card, q.vals);
+    const ok = arg !== 'x' && res.every(Boolean);
+    const r = log(q.ids[0], ok, { sure: arg === '1' });
+    q.answer = { res: arg === 'x' ? res.map(() => false) : res, ok, r };
+    finishItem(ok);
+  }
+
+  const ACTIONS = {
+    home: () => { resetAsk = false; round = null; pr = null; show('home'); },
+    station: n => { st = Number(n) || st; round = null; show('station'); },
+    learn: () => show('learn'),
+    learned: () => { touchR1(); P.path[st] = { ...pathOf(st), e: true }; save(); startPath('abruf'); },
+    path: kind => { if (round?.st) st = round.st; startPath(kind); },
+    runRound: k => { pr = null; runRound(k); },
+    free: () => { const ids = buildPlan(FREE_MAX).filter(id => seen(id)); startRound('free', itemsFor(ids)); },
+    zettel: () => show('zettel'),
+    print: () => window.print(),
+    parents: () => { resetAsk = false; show('parents'); },
+    speak: (arg, el) => speak(el.dataset.say),
+    quit: () => {
+      const r = round;
+      round = null;
+      if (r?.kind === 'video') { vd = { step: 'watch' }; show('video'); }
+      else if (r?.st) { st = r.st; show('station'); }
+      else show('home');
+    },
+    next: () => next(),
+    answer: i => { if (!round.q.answer) { round.q.pending = Number(i); render(); document.querySelector('.confask')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' }); } },
+    conf: v => { if (round.q.pending !== undefined && !round.q.answer) answerMC(v === '1'); },
+    unpick: () => { delete round.q.pending; render(); },
+    typeCheck: arg => { if (!round.q.answer) checkType(arg); },
+    rcDel: i => { round.q.entries.splice(Number(i), 1); render(); },
+    rcCheck: () => {
+      const q = round.q, card = CARD[q.ids[0]];
+      if (q.res) return;
+      const inp = document.getElementById('rcIn');
+      if (inp?.value.trim()) q.entries.push(...inp.value.split(/[,;\n]/).map(s => s.trim()).filter(Boolean));
+      q.res = checkRecall(card, q.entries);
+      const ok = q.res.ok;
+      q.r = log(q.ids[0], ok);
+      finishItem(ok);
+    },
+    selfShow: () => {
+      const q = round.q;
+      const el = document.querySelector('[data-in]');
+      if (el) q.vals[0] = el.value;
+      q.phase = 'rate';
+      render();
+      window.scrollTo(0, 0);
+    },
+    rate: v => { const q = round.q; if (q.done) return; q.rate[q.ids[0]] = v; render(); },
+    selfDone: () => {
+      const q = round.q, id = q.ids[0], v = q.rate[id];
+      if (q.done || !v) return;
+      const s = P.self[id] = P.self[id] || { h: 0, t: 0, f: 0 };
+      s[v]++;
+      q.r = log(id, v === 'h');
+      finishItem(v === 'h');
+    },
+    sortZone: z => {
+      const q = round.q;
+      if (!q.sel || q.done) return;
+      const card = CARD[q.sel];
+      const ok = card.zone === z;
+      const r = log(card.id, ok);
+      q.placed[card.id] = ok ? 'ok' : 'help';
+      q.fb = { ok, id: card.id, r };
+      q.sel = q.order.find(id => !q.placed[id]) || null;
+      if (q.ids.every(id => q.placed[id])) return finishItem(q.ids.every(id => q.placed[id] === 'ok'));
+      save();
+      render();
+    },
+    cellSlot: k => {
+      const q = round.q;
+      if (!q.sel || q.done) return;
+      k = Number(k);
+      const fill = cellFill(q, true);
+      if (fill[k]) return;
+      const card = CARD[q.sel];
+      const ok = card.slots.includes(k);
+      const target = ok ? k : card.slots.find(s => !fill[s]);
+      q.at[card.id] = target;
+      const r = log(card.id, ok);
+      q.placed[card.id] = ok ? 'ok' : 'help';
+      q.fb = { ok, id: card.id, r };
+      q.sel = q.order.find(id => !q.placed[id]) || null;
+      if (q.ids.every(id => q.placed[id])) return finishItem(q.ids.every(id => q.placed[id] === 'ok'));
+      save();
+      render();
+      if (!ok) focusFeedback();
+    },
+    eqTerm: i => {
+      const q = round.q;
+      if (q.res) return;
+      i = Number(i);
+      if (q.slots.includes(i)) return;
+      const k = [0, 1, 4, 2, 3].find(j => q.slots[j] === null);
+      if (k === undefined) return;
+      q.slots[k] = i;
+      render();
+    },
+    eqSlot: k => { const q = round.q; if (q.res) return; q.slots[Number(k)] = null; render(); },
+    eqCheck: () => {
+      const q = round.q, card = CARD[q.ids[0]];
+      if (q.res || q.slots.some(x => x === null)) return;
+      q.res = q.slots.map((t, k) => EQ_RIGHT[k].includes(q.bank[t]));
+      const ok = q.res.every(Boolean);
+      q.r = log(card.id, ok);
+      finishItem(ok);
+    },
+    // video
+    openVideo: () => { const g = P.vid.v1?.guess; vd = { step: g === undefined ? 'pre' : 'watch' }; show('video'); },
+    preGuess: i => { touchR1(); P.vid.v1 = { ...(P.vid.v1 || {}), guess: Number(i) }; save(); vd.step = 'watch'; render(); },
+    videoQuiz: () => startRound('video', shuffle(CARDS.filter(c => c.video).map(c => ({ type: 'mc', ids: [c.id] })))),
+    // probe
+    probe: () => {
+      const r3 = r3Open() && !R(3).probe;
+      if (r3 && !R(3).start) { P.rounds[3] = { start: Date.now(), plan: buildPlan(R3_MAX) }; save(); }
+      pr = { ids: PROBE.map(p => p.id), idx: 0, phase: 'write', vals: {}, checks: {}, found: {}, r3 };
+      show('probe');
+    },
+    prShow: () => {
+      const p = PRB[pr.ids[pr.idx]];
+      const el = document.querySelector('[data-pin]');
+      if (el) pr.vals[p.id] = el.value;
+      pr.found[p.id] = p.crit.map(c => autoCrit(c, pr.vals[p.id] || ''));
+      pr.checks[p.id] = pr.checks[p.id] || p.crit.map(() => false);
+      pr.phase = 'rate';
+      render();
+      window.scrollTo(0, 0);
+    },
+    prCheck: i => { const id = pr.ids[pr.idx]; pr.checks[id][Number(i)] = !pr.checks[id][Number(i)]; render(); },
+    prNext: () => {
+      pr.idx++;
+      pr.phase = 'write';
+      if (pr.idx >= pr.ids.length) {
+        const items = pr.ids.map(id => ({ id, pts: pr.checks[id].filter(Boolean).length, max: pmax(PRB[id]) }));
+        P.probe.push({ t: Date.now(), pts: items.reduce((s, i) => s + i.pts, 0), max: items.reduce((s, i) => s + i.max, 0), items, r3: pr.r3 });
+        P.probe = P.probe.slice(-20);
+        if (pr.r3) P.rounds[3] = { ...R(3), probe: true };
+        save();
+      }
+      render();
+      window.scrollTo(0, 0);
+    },
+    // parents
+    exSet: iso => { P.ex = iso; save(); render(); },
+    unlock: k => { P.unlock[Number(k)] = true; save(); render(); },
+    resetAsk: () => { resetAsk = true; render(); document.querySelector('.confirm')?.scrollIntoView({ block: 'nearest' }); },
+    resetNo: () => { resetAsk = false; render(); },
+    resetYes: () => { const ex = P.ex; P = fresh(); P.ex = ex; resetAsk = false; save(); show('home'); }
+  };
+
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-act]');
+    if (!el || el.disabled) return;
+    ACTIONS[el.dataset.act]?.(el.dataset.arg, el);
+  });
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset.in !== undefined && round?.q) round.q.vals[Number(t.dataset.in)] = t.value;
+    if (t.dataset.pin && pr) pr.vals[t.dataset.pin] = t.value;
+  });
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.ex !== undefined && /^\d{4}-\d{2}-\d{2}$/.test(t.value)) { P.ex = t.value; save(); render(); }
+  });
+  document.addEventListener('submit', e => {
+    e.preventDefault();
+    if (e.target.matches('[data-form="recall"]')) {
+      const inp = document.getElementById('rcIn');
+      const vals = (inp?.value || '').split(/[,;\n]/).map(s => s.trim()).filter(Boolean);
+      if (!vals.length) return;
+      round.q.entries.push(...vals);
+      render();
+      document.getElementById('rcIn')?.focus({ preventScroll: true });
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && t.matches?.('g[data-act]')) {
+      e.preventDefault();
+      ACTIONS[t.dataset.act]?.(t.dataset.arg, t);
+      return;
+    }
+    if (e.key === 'Enter' && t.matches?.('input[data-in]')) {
+      e.preventDefault();
+      const all = [...document.querySelectorAll('input[data-in]')];
+      const i = all.indexOf(t);
+      if (i < all.length - 1) all[i + 1].focus();
+      else document.querySelector('[data-act="typeCheck"]')?.focus();
+      return;
+    }
+    if (view === 'quiz' && round?.q?.done && e.key === 'Enter' && !t.matches?.('textarea, input')) {
+      if (document.activeElement?.id === 'nextBtn') return;
+      e.preventDefault();
+      next();
+    }
+  });
+  window.addEventListener('pageshow', e => { if (e.persisted) { P = load(); render(); } });
+
+  render();
+</script>
