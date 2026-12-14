@@ -6,7 +6,7 @@ Kleine Lernspiele für die Schule, gebaut für Tablet und Handy. Jedes Spiel beh
 
 ## Spiele
 
-- **[Ex-Trainer Zellatmung](https://breitec.github.io/lernzentrale/2026-12_Biologie-Ernaehrung-Verdauung/)** – Natur und Technik, Biologie: Zellatmung und unsere Nahrung – Ex-Training zur Stoff- und Energieumwandlung.
+- **[Ex-Trainer Zellatmung](https://breitec.github.io/lernzentrale/2026-12_Biologie-Ernaehrung-Verdauung/)** – Natur und Technik, Biologie: Zellatmung, Nährstoffe und Teilchenmodelle – Ex-Training zur Stoff- und Energieumwandlung und zu unserer Nahrung.
 - **[Erd-Atlas](https://breitec.github.io/lernzentrale/2026-11_Geographie-Erde-Sonnensystem-Klima/)** – Geographie: Kopernikus, Sonnensystem, Besonderheiten der Erde und Treibhauseffekt.
 - **[Sagen-Sonne](https://breitec.github.io/lernzentrale/2026-10_Wortfeld-Sagen/)** – Deutsch, Wortfeld „sagen“: 62 Verben kennenlernen, abfragen und in Sätze einsetzen.
 - **[Vokabel-Bus](https://breitec.github.io/lernzentrale/2026-10_Englisch-Vokabeln/)** – Englisch, Vokabeln aus dem Heft: 269 Wörter und Sätze hören, nachsprechen und schreiben, dazu das Alphabet.

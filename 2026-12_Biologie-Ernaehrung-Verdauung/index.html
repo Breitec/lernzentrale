@@ -10,7 +10,7 @@
 <link rel="icon" href="/lernzentrale/icon.png">
 <style>:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }</style>
 <title>Ex-Trainer Zellatmung</title>
-<meta name="description" content="Natur und Technik, Biologie: Zellatmung und unsere Nahrung – Ex-Training zur Stoff- und Energieumwandlung.">
+<meta name="description" content="Natur und Technik, Biologie: Zellatmung, Nährstoffe und Teilchenmodelle – Ex-Training zur Stoff- und Energieumwandlung und zu unserer Nahrung.">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -53,6 +53,15 @@
     --lung-edge: #5d82b8;
     --arrow: #ffffff;
     --arrow-edge: #6f8379;
+    --hex: #2a6fbf;
+    --hex-edge: #133f73;
+    --fat: #f1df1f;
+    --fat-edge: #9b8b00;
+    --am-c: #c46db3;
+    --am-t: #e8957a;
+    --am-d: #86b864;
+    --am-s: #f2c43c;
+    --am-edge: #4d4249;
     --f-hand: 'Playpen Sans', 'Chalkboard SE', 'Comic Sans MS', cursive;
     --f-body: 'Andika', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
     --radius: 14px;
@@ -93,6 +102,15 @@
       --lung-edge: #a9c4e8;
       --arrow: #22342b;
       --arrow-edge: #a3b8ac;
+      --hex: #4f8fd8;
+      --hex-edge: #b9d6f7;
+      --fat: #e2cf1c;
+      --fat-edge: #fff4a3;
+      --am-c: #c97cba;
+      --am-t: #eba088;
+      --am-d: #8fc26e;
+      --am-s: #f2c94c;
+      --am-edge: #f0e6ec;
       color-scheme: dark;
     }
   }
@@ -131,6 +149,15 @@
     --lung-edge: #a9c4e8;
     --arrow: #22342b;
     --arrow-edge: #a3b8ac;
+    --hex: #4f8fd8;
+    --hex-edge: #b9d6f7;
+    --fat: #e2cf1c;
+    --fat-edge: #fff4a3;
+    --am-c: #c97cba;
+    --am-t: #eba088;
+    --am-d: #8fc26e;
+    --am-s: #f2c94c;
+    --am-edge: #f0e6ec;
     color-scheme: dark;
   }
 
@@ -434,6 +461,56 @@
   .seg button[aria-pressed="true"] { background: var(--pen); color: var(--on-pen); }
   input[type="date"].tin { width: auto; }
 
+  /* Nutrient table (page 1) */
+  .ntab { width: 100%; border-collapse: collapse; table-layout: fixed; font: 600 .98rem/1.35 var(--f-hand); }
+  .ntab th, .ntab td { border: 1.5px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; overflow-wrap: break-word; }
+  .ntab thead th { font: 800 1rem/1.25 var(--f-hand); color: var(--pen); text-transform: none; letter-spacing: 0; }
+  .ntab tbody th { width: 24%; font: 700 .88rem/1.3 var(--f-body); color: var(--ink-soft); text-transform: none; letter-spacing: 0; }
+  .ntab ul, .ncard ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .ncards { display: none; gap: 10px; }
+  .ncard { border: 2px solid var(--pen); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .ncard h4, .tcol h4 { margin: 0; font: 800 1.08rem/1.2 var(--f-hand); color: var(--pen); }
+  .ncard dl { margin: 0; display: grid; grid-template-columns: minmax(0, 7.2em) minmax(0, 1fr); gap: 4px 10px; }
+  .ncard dt { font: 700 .85rem/1.4 var(--f-body); color: var(--ink-soft); }
+  .ncard dd { margin: 0; font: 600 1rem/1.35 var(--f-hand); overflow-wrap: anywhere; }
+  @media (max-width: 640px) { .ntab { display: none; } .ncards { display: grid; } }
+  .koerper { border-left: 4px solid var(--pen); padding: 6px 0 6px 12px; font: 600 1.02rem/1.55 var(--f-hand); overflow-wrap: anywhere; }
+  .tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; text-align: left; }
+  .tcol { border: 2px solid var(--pen); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .tcol label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; font-weight: 700; color: var(--ink-soft); }
+  .tcol .tin { font-size: 1.02rem; color: var(--ink); font-weight: 400; }
+  .tcol textarea.tin { min-height: 66px; }
+  .cres { display: flex; flex-direction: column; gap: 2px; font-size: .9rem; font-weight: 400; color: var(--ink); overflow-wrap: anywhere; }
+
+  /* Particle models (page 3, self-drawn) */
+  .tsheet { display: flex; flex-direction: column; gap: 16px; }
+  .trow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .trow > .tl { font: 700 1rem/1.3 var(--f-body); text-decoration: underline; text-underline-offset: 3px; min-width: 12em; }
+  .tsub { display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 100%; }
+  .tpair { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+  .tpair b, .legend b { font: 700 1rem/1.25 var(--f-hand); }
+  .legend { display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid var(--ink-soft); padding: 6px 10px; align-self: flex-start; max-width: 100%; }
+  .tm { display: block; max-width: 100%; height: auto; flex: none; }
+  .prompt .tm { margin-inline: auto; }
+  .tm .hex { fill: var(--hex); stroke: var(--hex-edge); stroke-width: 1.5; stroke-linejoin: round; }
+  .tm .bond { stroke: var(--ink-soft); stroke-width: 2.5; stroke-linecap: round; }
+  .tm .kbond { stroke: var(--hex-edge); }
+  .tm .fat { fill: var(--fat); stroke: var(--fat-edge); stroke-width: 1.5; }
+  .tm .am-c { fill: var(--am-c); }
+  .tm .am-t { fill: var(--am-t); }
+  .tm .am-d { fill: var(--am-d); }
+  .tm .am-s { fill: var(--am-s); }
+  .tm .am { stroke: var(--am-edge); stroke-width: 1.2; stroke-linejoin: round; }
+  .tm .snip { stroke: var(--ocker); stroke-width: 3; stroke-dasharray: 4 3; }
+  .tm .cutzone { cursor: pointer; }
+  .tm .cutzone .hit { fill: transparent; }
+  .tm .cutzone:hover .snip, .tm .cutzone:focus-visible .snip { stroke-width: 5; }
+  .term .tm { max-height: 40px; width: auto; }
+  .chipok .tm { max-height: 26px; width: auto; }
+  .zones.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .opt.missed { border: 2px dashed var(--good); }
+  .opt .key.box { border-radius: 6px; font-weight: 800; color: var(--pen); }
+
   .legal { text-align: center; font-size: .82rem; color: var(--ink-soft); padding-top: 8px; }
   .legal a { color: inherit; display: inline-block; padding: 6px 4px; }
 
@@ -445,11 +522,13 @@
     .mboxes { grid-template-columns: minmax(0, 1fr); }
     .mlines { display: none; }
     .r3steps { grid-template-columns: minmax(0, 1fr); }
+    .zones.three { grid-template-columns: minmax(0, 1fr); }
+    .zones.three .zone { min-height: 72px; }
   }
   @media (max-width: 400px) {
     .options.two { grid-template-columns: minmax(0, 1fr); }
     .rate { grid-template-columns: minmax(0, 1fr); }
-    .zones { grid-template-columns: minmax(0, 1fr); }
+    .zones, .zones.three { grid-template-columns: minmax(0, 1fr); }
     .zone { min-height: 70px; }
     .rhead { grid-template-columns: 44px minmax(0, 1fr); }
     .rhead .rtag { grid-column: 2; justify-self: start; }
@@ -479,7 +558,7 @@
 </div>
 
 <script>
-  // ---------- Notebook content (page 2 only, wording as in the notebook, typos fixed) ----------
+  // ---------- Notebook content page 2 (wording as in the notebook, typos fixed) ----------
   const HEAD = '2. Stoff- und Energieumwandlung';
   const MERKE1 = 'Unser Körper braucht immer Energie – auch in Ruhe.';
   const MERKE2 = 'Diese Energie wird bei der Zellatmung in den Mitochondrien freigesetzt.';
@@ -496,16 +575,46 @@
   const SCHLAF_MUSTER = 'Unser Körper braucht immer Energie – auch in Ruhe. Wenn ich schlafe, bin ich in Ruhe. Deshalb braucht mein Körper auch im Schlaf Energie. Diese Energie wird bei der Zellatmung in den Mitochondrien freigesetzt.';
   const BROT_MUSTER = 'Kohlenhydrate sind Makronährstoffe. Sie werden bei der Verdauung in kleinste Bestandteile zerlegt. Sie sind Energielieferanten und Baustoffe.';
 
-  // ---------- Stations (round 1 = all of them once) ----------
+  // ---------- Notebook content pages 1 and 3 (page 3 without the digestion picture, typos fixed, see README) ----------
+  const NUTR = [
+    { k: 'kh', name: 'Kohlenhydrate', dat: 'bei den Kohlenhydraten', food: ['Nudeln', 'Brot', 'Kartoffeln'], pct: '55–60 %', num: [55, 60], fn: ['Haupt-Energielieferant'] },
+    { k: 'ei', name: 'Eiweiße', dat: 'bei den Eiweißen', food: ['Milch', 'Fleisch', 'Fisch', 'Eiern'], pct: '10–15 %', num: [10, 15], fn: ['Energielieferant', 'Baustoff'] },
+    { k: 'fe', name: 'Fette', dat: 'bei den Fetten', food: ['Öle', 'Butter', 'Wurst', 'Fisch'], pct: '25–30 %', num: [25, 30], fn: ['Energielieferant', 'Baustoff', 'essenzielle Fettsäuren für die Aufnahme von Vitaminen'] }
+  ];
+  const NU = Object.fromEntries(NUTR.map(n => [n.k, n]));
+  const heftFood = n => `${n.name} – enthalten in: ${n.food.join(', ')}`;
+  const heftFn = n => `${n.name} – Funktion: ${n.fn.join(', ')}`;
+  const heftNutr = n => `${n.name} – enthalten in: ${n.food.join(', ')} · empfohlene Menge: ${n.pct} · Funktion: ${n.fn.join(', ')}`;
+  const HEFT_TAB = `Tabelle Nährstoffe. ${NUTR.map(heftNutr).join('. ')}.`;
+  const HEFT_MENGE = `Empfohlene Menge (%): ${NUTR.map(n => `${n.name} ${n.pct}`).join(', ')}`;
+  const HEFT_FN = `Funktion: ${NUTR.map(n => `${n.name}: ${n.fn.join(', ')}`).join(' · ')}`;
+  const KOERPER = ['Eiweiße und Fette werden in körpereigene Stoffe umgewandelt:', '(Fette) → z. B. Depotfett,', 'Eiweiße → z. B. körpereigene Eiweiße für Zellwachstum'];
+  const HEFT_KOERPER = KOERPER.join(' ');
+  const HEFT_FETT_T = 'Fett-Teilchen: gelbes Modell (Balken mit drei Streifen)';
+  const HEFT_KH_T = 'Kohlenhydrat-Teilchen (blaue Sechsecke): viele verbundene → Mehrfachzucker · zwei → Zweifachzucker · eins → Einfachzucker';
+  const HEFT_EI_T = 'Eiweiß-Teilchen: Kette aus Kreis, Dreieck, Raute und Stern = verschiedene Aminosäuren';
+  const HEFT_TEILCHEN = `${HEFT_FETT_T} · ${HEFT_KH_T} · ${HEFT_EI_T}`;
+  const HEFT_ZERL = 'Seite 2: Makronährstoffe werden bei Verdauung in kleinste Bestandteile zerlegt.';
+  const ZERL_MUSTER = 'Ein Mehrfachzucker wird in Einfachzucker zerlegt. Ein Eiweiß-Teilchen wird in die verschiedenen Aminosäuren zerlegt.';
+
+  // ---------- Stations (round 1 = all of them once); numbers are ids, 5–7 came with pages 1 and 3 ----------
   const STATIONS = [
-    { n: 1, title: 'Video', sub: 'Erst raten, dann schauen, dann 2 Fragen' },
-    { n: 2, title: 'Merke', sub: 'Warum der Körper immer Energie braucht' },
-    { n: 3, title: 'Die Zellatmung', sub: 'Was geht in die Zelle hinein, was kommt heraus?' },
-    { n: 4, title: 'Unsere Nahrung', sub: 'Makronährstoffe und was keine Energie liefert' }
+    { n: 1, title: 'Video 1', sub: 'Zellatmung und unsere Nahrung: erst raten, dann schauen, dann 2 Fragen', video: 'v1' },
+    { n: 2, title: 'Merke', sub: 'Warum der Körper immer Energie braucht', anw: 'aus dem Kopf schreiben, Fragen zum Alltag' },
+    { n: 3, title: 'Die Zellatmung', sub: 'Was geht in die Zelle hinein, was kommt heraus?', anw: 'Wortgleichung legen und schreiben, Fehler finden' },
+    { n: 4, title: 'Unsere Nahrung', sub: 'Makronährstoffe und was keine Energie liefert', anw: 'Mindmap sortieren, Fragen zum Alltag' },
+    { n: 5, title: 'Video 2', sub: 'Nährstoffe und ihre Teilchen: erst raten, dann schauen, dann 2 Fragen', video: 'v2', neu: true },
+    { n: 6, title: 'Die Nährstoffe', sub: 'Die Tabelle: enthalten in, empfohlene Menge, Funktion', anw: 'Prozente und Lückentext, Fragen zum Alltag, die ganze Tabelle aus dem Kopf', neu: true },
+    { n: 7, title: 'Die Teilchenmodelle', sub: 'Fett, Kohlenhydrat und Eiweiß als Teilchen', anw: 'Teilchen zerschneiden und zerlegen', neu: true }
   ];
   const ST = Object.fromEntries(STATIONS.map(s => [s.n, s]));
-  const VIDEO = { id: 'v1', file: 'v1-zellatmung-nahrung', title: 'Zellatmung und unsere Nahrung',
-    pre: { q: 'Braucht dein Körper Energie, wenn du ganz ruhig auf dem Sofa liegst?', options: ['Nein, nur wenn ich mich bewege', 'Ja, immer – auch in Ruhe', 'Nur wenn ich gerade esse', 'Nur tagsüber, nachts nicht'], correct: 1 } };
+  const VIDEOS = {
+    v1: { id: 'v1', n: 1, file: 'v1-zellatmung-nahrung', title: 'Zellatmung und unsere Nahrung', heft: MERKE,
+      pre: { q: 'Braucht dein Körper Energie, wenn du ganz ruhig auf dem Sofa liegst?', options: ['Nein, nur wenn ich mich bewege', 'Ja, immer – auch in Ruhe', 'Nur wenn ich gerade esse', 'Nur tagsüber, nachts nicht'], correct: 1 } },
+    v2: { id: 'v2', n: 5, file: 'v2-naehrstoffe-teilchen', title: 'Nährstoffe und ihre Teilchen', heft: HEFT_MENGE,
+      pre: { q: 'Was glaubst du: Von welchem Nährstoff soll am meisten in unserem Essen stecken?', options: ['Kohlenhydrate, z. B. in Nudeln und Brot', 'Eiweiße, z. B. in Milch und Fleisch', 'Fette, z. B. in Ölen und Butter', 'Von allen gleich viel'], correct: 0 } }
+  };
+  const vidOf = n => P.vid[ST[n].video] || {};
 
   // ---------- Cards ----------
   const CARDS = [];
@@ -587,7 +696,53 @@
   add({ id: 'n-zerlegt', st: 4, type: 'mc', title: 'Was passiert bei der Verdauung?', heft: HEFT_LINKS, prompt: 'Was passiert mit den Makronährstoffen bei der Verdauung?', right: 'Sie werden in kleinste Bestandteile zerlegt.', wrongs: ['Sie werden gar nicht zerlegt.', 'Sie werden zu Vitaminen.', 'Sie werden zu Ballaststoffen.'] });
   add({ id: 'n-brot', st: 4, anw: true, type: 'mc', title: 'Anwendung: Kohlenhydrate im Brot', heft: HEFT_LINKS, prompt: 'Im Brot stecken Kohlenhydrate. Was passiert mit ihnen bei der Verdauung?', right: 'Sie werden in kleinste Bestandteile zerlegt, denn Kohlenhydrate sind Makronährstoffe.', wrongs: ['Nichts. Kohlenhydrate müssen nicht zerlegt werden.', 'Sie werden zu Wasser und Vitaminen.', 'Sie werden zu Mineralsalzen.'] });
   add({ id: 'n-wasser', st: 4, anw: true, type: 'mc', title: 'Anwendung: ein Glas Wasser', heft: HEFT_RECHTS, prompt: 'Du trinkst ein Glas Wasser. Was gilt für das Wasser?', right: 'Es liefert keine Energie und muss nicht zerlegt werden.', wrongs: ['Es ist ein Makronährstoff.', 'Es wird in kleinste Bestandteile zerlegt.', 'Es ist ein Energielieferant und Baustoff.'] });
+  // Station 5: video 2 check questions
+  add({ id: 'v2-haupt', st: 5, video: true, type: 'mc', title: 'Video 2: Haupt-Energielieferant', heft: heftFn(NU.kh), prompt: 'Welcher Nährstoff ist der Haupt-Energielieferant?', right: 'Kohlenhydrate', wrongs: ['Eiweiße', 'Fette', 'Vitamine'] });
+  add({ id: 'v2-zucker', st: 5, video: true, type: 'mc', title: 'Video 2: viele verbundene Sechsecke', heft: HEFT_KH_T, prompt: 'Wie heißt ein Kohlenhydrat-Teilchen aus vielen verbundenen Sechsecken?', right: 'Mehrfachzucker', wrongs: ['Einfachzucker', 'Zweifachzucker', 'Aminosäure'] });
 
+  // Station 6: Die Nährstoffe (page 1). Fisch is in two columns of the table, both count
+  const SORTS_NEW = {
+    'g-food': { task: 'In welcher Spalte der Tabelle steht das Lebensmittel?', label: 'Tabelle', unit: 'Lebensmittel', ask: 'Bei welchem Nährstoff steht das?', hint: 'Tippe die passende Spalte an.', verb: 'steht im Heft', zones: NUTR.map(n => [n.k, n.name, 'enthalten in', n.dat]) },
+    'g-pct': { task: 'Welche empfohlene Menge steht bei welchem Nährstoff?', label: 'Tabelle', unit: 'Menge', ask: 'Bei welchem Nährstoff steht das?', hint: 'Tippe die passende Spalte an.', verb: 'steht im Heft', zones: NUTR.map(n => [n.k, n.name, 'empfohlene Menge', n.dat]) },
+    'g-modell': { task: 'Welches Teilchen ist das?', label: 'Teilchenmodell', unit: 'Modell', ask: 'Welches Teilchen ist das?', hint: 'Tippe den passenden Namen an.', verb: 'ist', zones: [['fett', 'Fett-Teilchen', '', 'ein Fett-Teilchen'], ['kh', 'Kohlenhydrat-Teilchen', '', 'ein Kohlenhydrat-Teilchen'], ['ei', 'Eiweiß-Teilchen', '', 'ein Eiweiß-Teilchen']] },
+    'g-zucker': { task: 'Wie heißt dieses Kohlenhydrat-Teilchen?', label: 'Teilchenmodell', unit: 'Modell', ask: 'Wie heißt dieses Teilchen?', hint: 'Tippe den passenden Namen an.', verb: 'ist', zones: [['m', 'Mehrfachzucker', '', 'ein Mehrfachzucker'], ['z', 'Zweifachzucker', '', 'ein Zweifachzucker'], ['e', 'Einfachzucker', '', 'ein Einfachzucker']] }
+  };
+  const FOODS = [['nudeln', 'Nudeln', ['kh']], ['brot', 'Brot', ['kh']], ['kartoffeln', 'Kartoffeln', ['kh']], ['milch', 'Milch', ['ei']], ['fleisch', 'Fleisch', ['ei']], ['fisch', 'Fisch', ['ei', 'fe']], ['eier', 'Eier', ['ei']], ['oele', 'Öle', ['fe']], ['butter', 'Butter', ['fe']], ['wurst', 'Wurst', ['fe']]];
+  FOODS.forEach(([k, text, zone]) => add({ id: `nt-f-${k}`, st: 6, type: 'sort', group: 'g-food', text, zone, title: `Lebensmittel: ${text}`, heft: zone.map(z => heftFood(NU[z])).join(' · '),
+    note: zone.length > 1 ? 'Fisch steht im Heft bei den Eiweißen und bei den Fetten. Beides ist richtig.' : '' }));
+  NUTR.forEach(n => add({ id: `nt-p-${n.k}`, st: 6, type: 'sort', group: 'g-pct', text: n.pct, zone: [n.k], title: `Empfohlene Menge: ${n.pct}`, heft: HEFT_MENGE }));
+  add({ id: 'nt-haupt', st: 6, type: 'mc', title: 'Haupt-Energielieferant', heft: HEFT_FN, prompt: 'Welcher Nährstoff ist laut Tabelle der Haupt-Energielieferant?', right: 'Kohlenhydrate', wrongs: ['Eiweiße', 'Fette'] });
+  add({ id: 'nt-baustoff', st: 6, type: 'multi', title: 'Wo steht „Baustoff“?', heft: HEFT_FN, prompt: 'Bei welchen Nährstoffen steht in der Tabelle „Baustoff“?', opts: NUTR.map(n => n.name), right: ['Eiweiße', 'Fette'] });
+  add({ id: 'nt-essenz', st: 6, type: 'mc', title: 'Essenzielle Fettsäuren', heft: heftFn(NU.fe), prompt: 'Bei welchem Nährstoff steht „essenzielle Fettsäuren für die Aufnahme von Vitaminen“?', right: 'Fette', wrongs: ['Kohlenhydrate', 'Eiweiße'] });
+  add({ id: 'nt-k-depot', st: 6, type: 'mc', title: 'Körpereigene Stoffe: Fette', heft: HEFT_KOERPER, prompt: 'Eiweiße und Fette werden in körpereigene Stoffe umgewandelt. Was wird laut Heft aus Fetten, zum Beispiel?', right: 'Depotfett', wrongs: ['körpereigene Eiweiße für Zellwachstum', 'Ballaststoffe', 'Mineralsalze'] });
+  add({ id: 'nt-menge', st: 6, type: 'type', title: 'Empfohlene Menge aufschreiben', prompt: 'Schreib die empfohlene Menge aus der Tabelle auf.', tpl: 'Kohlenhydrate: {0} %|Eiweiße: {1} %|Fette: {2} %',
+    fields: NUTR.map(n => ({ num: n.num, show: n.pct.replace(' %', '') })), solution: NUTR.map(n => `${n.name} ${n.pct}`).join(' · '), heft: HEFT_MENGE, hint: 'Schreib zum Beispiel 55-60.' });
+  add({ id: 'nt-k-luecke', st: 6, type: 'type', title: 'Körpereigene Stoffe', prompt: 'Ergänze den Text unter der Tabelle.', tpl: 'Eiweiße und Fette werden in {0} Stoffe umgewandelt:|(Fette) → z. B. {1},|Eiweiße → z. B. {2} Eiweiße für {3}',
+    fields: [{ acc: ['koerpereigene', 'koerpereigen'], show: 'körpereigene', lower: true }, { acc: ['depotfett', 'depotfette'], show: 'Depotfett' }, { acc: ['koerpereigene', 'koerpereigen'], show: 'körpereigene', lower: true }, { acc: ['zellwachstum'], show: 'Zellwachstum' }],
+    solution: 'körpereigene · Depotfett · körpereigene · Zellwachstum', heft: HEFT_KOERPER });
+  add({ id: 'nt-fisch', st: 6, type: 'multi', title: 'In welchen Spalten steht Fisch?', heft: `${heftFood(NU.ei)} · ${heftFood(NU.fe)}`, prompt: 'In welchen Spalten der Tabelle steht Fisch?', opts: NUTR.map(n => n.name), right: ['Eiweiße', 'Fette'] });
+  add({ id: 'nt-meist', st: 6, anw: true, type: 'mc', title: 'Anwendung: die größte empfohlene Menge', heft: HEFT_MENGE, prompt: 'Welcher Nährstoff hat in der Tabelle die größte empfohlene Menge?', right: 'Kohlenhydrate', wrongs: ['Fette', 'Eiweiße'], explain: 'Kohlenhydrate 55–60 %, Fette 25–30 %, Eiweiße 10–15 %.' });
+  add({ id: 'nt-wenig', st: 6, anw: true, type: 'mc', title: 'Anwendung: die kleinste empfohlene Menge', heft: HEFT_MENGE, prompt: 'Welcher Nährstoff hat in der Tabelle die kleinste empfohlene Menge?', right: 'Eiweiße', wrongs: ['Fette', 'Kohlenhydrate'], explain: 'Eiweiße 10–15 %, Fette 25–30 %, Kohlenhydrate 55–60 %.' });
+  add({ id: 'nt-pausenbrot', st: 6, anw: true, type: 'multi', title: 'Anwendung: Brot mit Butter', heft: `${heftFood(NU.kh)} · ${heftFood(NU.fe)}`, prompt: 'Dein Pausenbrot ist ein Brot mit Butter. In welchen Spalten der Tabelle stehen Brot und Butter?', opts: NUTR.map(n => n.name), right: ['Kohlenhydrate', 'Fette'], explain: 'Brot steht bei den Kohlenhydraten, Butter bei den Fetten.' });
+  add({ id: 'nt-makro', st: 6, anw: true, type: 'mc', title: 'Anwendung: Tabelle und Mindmap', heft: `${HEFT_LINKS} · Seite 1: Kohlenhydrate, Eiweiße, Fette`, prompt: 'Auf Seite 2 stehen die Makronährstoffe. Welche Nährstoffe aus der Tabelle auf Seite 1 gehören dazu?', right: 'alle drei: Kohlenhydrate, Eiweiße und Fette', wrongs: ['nur die Kohlenhydrate', 'nur die Eiweiße und die Fette', 'keiner davon'], explain: 'Auf Seite 2 heißen die Eiweiße „Proteine“.' });
+  add({ id: 'nt-tabelle', st: 6, type: 'table', title: 'Tabelle aus dem Gedächtnis', prompt: 'Füll die Tabelle „Nährstoffe“ aus dem Gedächtnis aus.', heft: HEFT_TAB });
+
+  // Station 7: Die Teilchenmodelle (page 3, only the sheet with the models)
+  [['fett', 'gelbes Modell mit drei Streifen', () => fatSVG(40)], ['kh', 'Kette aus blauen Sechsecken', () => chainSVG('kh', 5, { open: 'left', h: 30 })], ['ei', 'Kette aus Kreis, Dreieck, Raute und Stern', () => chainSVG('ei', 6, { open: 'right', h: 30 })]]
+    .forEach(([k, text, svg]) => add({ id: `tm-m-${k}`, st: 7, type: 'sort', group: 'g-modell', text, svg, zone: [k], title: `Modell: ${text}`, heft: HEFT_TEILCHEN }));
+  [['viele', 'viele verbundene Sechsecke', 5, 'm'], ['zwei', 'zwei Sechsecke', 2, 'z'], ['eins', 'ein Sechseck', 1, 'e']]
+    .forEach(([k, text, n, z]) => add({ id: `tm-z-${k}`, st: 7, type: 'sort', group: 'g-zucker', text, svg: () => chainSVG('kh', n, { open: n > 2 ? 'left' : '', h: 30 }), zone: [z], title: `Zucker: ${text}`, heft: HEFT_KH_T }));
+  add({ id: 'tm-z-tippen', st: 7, type: 'type', title: 'Die drei Zucker schreiben', prompt: 'Wie heißen diese Kohlenhydrat-Teilchen? Schreib die Namen.', fig: () => zuckerFig(), tpl: 'viele verbundene Sechsecke → {0}|zwei Sechsecke → {1}|ein Sechseck → {2}',
+    fields: [{ acc: ['mehrfachzucker'], show: 'Mehrfachzucker' }, { acc: ['zweifachzucker'], show: 'Zweifachzucker' }, { acc: ['einfachzucker'], show: 'Einfachzucker' }], solution: 'Mehrfachzucker · Zweifachzucker · Einfachzucker', heft: HEFT_KH_T });
+  add({ id: 'tm-amino', st: 7, type: 'type', title: 'Woraus besteht ein Eiweiß-Teilchen?', prompt: 'Woraus besteht ein Eiweiß-Teilchen?', fig: () => chainSVG('ei', 6, { open: 'right', h: 40 }), tpl: 'aus verschiedenen {0}',
+    fields: [{ acc: ['aminosaeuren', 'aminosaeure'], show: 'Aminosäuren' }], solution: 'aus verschiedenen Aminosäuren', heft: HEFT_EI_T });
+  add({ id: 'tm-formen', st: 7, type: 'mc', title: 'Die Formen im Eiweiß-Teilchen', heft: HEFT_EI_T, fig: () => legendFig(), prompt: 'Im Eiweiß-Teilchen siehst du Kreis, Dreieck, Raute und Stern. Was zeigen die verschiedenen Formen?', right: 'verschiedene Aminosäuren', wrongs: ['verschiedene Einfachzucker', 'verschiedene Fett-Teilchen', 'verschiedene Vitamine'] });
+  add({ id: 'tm-cut-kh', st: 7, anw: true, type: 'cut', chain: 'kh', title: 'Anwendung: Mehrfachzucker zerschneiden', heft: `${HEFT_ZERL} · ${HEFT_KH_T}`, prompt: 'Bei der Verdauung werden Makronährstoffe in kleinste Bestandteile zerlegt. Zerschneide den Mehrfachzucker!', ask: 'Was ist übrig geblieben?', right: 'lauter Einfachzucker', wrongs: ['lauter Zweifachzucker', 'Aminosäuren', 'Fett-Teilchen'] });
+  add({ id: 'tm-cut-ei', st: 7, anw: true, type: 'cut', chain: 'ei', title: 'Anwendung: Eiweiß-Teilchen zerlegen', heft: `${HEFT_ZERL} · ${HEFT_EI_T}`, prompt: 'Auch Eiweiße werden bei der Verdauung in kleinste Bestandteile zerlegt. Zerschneide das Eiweiß-Teilchen!', ask: 'Was ist übrig geblieben?', right: 'verschiedene Aminosäuren', wrongs: ['lauter Einfachzucker', 'ein Mehrfachzucker', 'Fett-Teilchen'] });
+  add({ id: 'tm-zwei', st: 7, anw: true, type: 'mc', title: 'Anwendung: Zweifachzucker zerlegen', heft: `${HEFT_ZERL} · ${HEFT_KH_T}`, fig: () => chainSVG('kh', 2, { h: 40 }), prompt: 'Ein Zweifachzucker wird bei der Verdauung in kleinste Bestandteile zerlegt. Was entsteht?', right: 'zwei Einfachzucker', wrongs: ['ein Mehrfachzucker', 'zwei Aminosäuren', 'ein Fett-Teilchen'] });
+  add({ id: 'tm-kette', st: 7, anw: true, type: 'mc', title: 'Anwendung: Teilchen erkennen', heft: HEFT_KH_T, prompt: 'Ein Teilchen besteht aus vielen verbundenen blauen Sechsecken. Zu welchem Nährstoff gehört es, und wie heißt es?', right: 'Kohlenhydrat, Mehrfachzucker', wrongs: ['Eiweiß, Aminosäure', 'Fett, Mehrfachzucker', 'Kohlenhydrat, Einfachzucker'] });
+
+  Object.assign(SORTS, SORTS_NEW);
   const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
   const TOTAL = CARDS.length;
   const GROUPS = {};
@@ -595,13 +750,17 @@
   const PATH = {
     2: { abruf: ['m-l1', 'm-l2', 'm-ruhe'], anwenden: ['m-tippen', 'm-schlaf', 'm-rueck'] },
     3: { abruf: ['g-zelle', 'z-woher', 'z-rein', 'z-raus'], anwenden: ['z-legen', 'z-tippen', 'z-falsch', 'z-bein'] },
-    4: { abruf: ['n-rc-makro', 'n-rc-rest', 'n-makro', 'n-pflanzen', 'n-energie'], anwenden: ['g-nahr', 'g-eig', 'n-zerlegt', 'n-brot', 'n-wasser'] }
+    4: { abruf: ['n-rc-makro', 'n-rc-rest', 'n-makro', 'n-pflanzen', 'n-energie'], anwenden: ['g-nahr', 'g-eig', 'n-zerlegt', 'n-brot', 'n-wasser'] },
+    6: { abruf: ['g-food', 'g-pct', 'nt-haupt', 'nt-baustoff', 'nt-essenz', 'nt-k-depot'], anwenden: ['nt-menge', 'nt-k-luecke', 'nt-fisch', 'nt-meist', 'nt-wenig', 'nt-pausenbrot', 'nt-makro', 'nt-tabelle'] },
+    7: { abruf: ['g-modell', 'g-zucker', 'tm-z-tippen', 'tm-amino', 'tm-formen'], anwenden: ['tm-cut-kh', 'tm-cut-ei', 'tm-zwei', 'tm-kette'] }
   };
 
-  // ---------- Probe-Ex (fixed, 10 tasks) ----------
+  // ---------- Probe-Ex (fixed order: page 2, page 1, page 3, then the two applications) ----------
   // Probe-Ex criteria: nothing is pre-ticked. The trainer only marks "Stichwort gefunden".
-  // neg: no mark if the clause is negated · pair: organ word must belong to the right substance · bad: known misspelling · w: spelling shown on a typo
+  // neg: no mark if the clause is negated · pair: organ word must belong to the right substance · src: result must belong to the right starting substance
+  // anchor: sugar name must belong to the right number word · bad: known misspelling · w: spelling shown on a typo
   const TZ = ['traubenzucker', 'zucker'], O2 = ['sauerstoff'];
+  const S_FE = ['fett'], S_EI = ['eiweiss', 'eiweis', 'protein'], S_KH = ['mehrfachzucker', 'kohlenhydrat', 'kohlehydrat'];
   const PROBE = [
     { id: 'p-merk', st: 2, q: 'Schreib den Merksatz aus dem Merke-Kasten auf.', crit: [{ t: 'Unser Körper braucht immer Energie …', k: ['immer'], w: 'immer', neg: true }, { t: '… auch in Ruhe.', k: ['ruhe'], w: 'Ruhe', neg: true }, { t: 'Die Energie wird bei der Zellatmung freigesetzt …', k: ['zellatmung'], w: 'Zellatmung', neg: true }, { t: '… in den Mitochondrien.', k: ['mitochondrien'], w: 'Mitochondrien', neg: true }], heft: MERKE },
     { id: 'p-gl', st: 3, q: 'Schreib die Wortgleichung der Zellatmung auf. Was wird dabei frei?', crit: [{ t: 'Links vom Pfeil: Traubenzucker + Sauerstoff', auto: 'eqL' }, { t: 'Rechts vom Pfeil: Kohlenstoffdioxid + Wasser', auto: 'eqR' }, { t: 'Dabei wird Energie frei (Blitz).', k: ['energie'], w: 'Energie', neg: true }], heft: HEFT_GLEICHUNG },
@@ -612,7 +771,13 @@
     { id: 'p-makro-eig', st: 4, q: 'Was gilt für die Makronährstoffe? Nenne zwei Merkmale aus deinem Heft.', crit: [{ t: 'Energielieferanten und Baustoffe', k: ['energieliefer', 'baustoff', 'liefern energie', 'liefert energie'], neg: true }, { t: 'werden bei der Verdauung in kleinste Bestandteile zerlegt', k: ['zerlegt', 'zerleg', 'kleinste', 'bestandteil'], neg: true }], heft: HEFT_LINKS },
     { id: 'p-rest', st: 4, q: 'Nenne die vier Bestandteile unserer Nahrung, die keine Energie liefern.', crit: [{ t: 'Vitamine', k: ['vitamin'], w: 'Vitamine' }, { t: 'Mineralsalze', k: ['mineralsalz'], w: 'Mineralsalze' }, { t: 'Ballaststoffe (mit ll) oder Pflanzenfasern', k: ['ballaststoff', 'pflanzenfaser'], w: 'Ballaststoffe', exact: true, bad: ['balaststoff'] }, { t: 'Wasser', k: ['wasser'], w: 'Wasser' }], heft: HEFT_RECHTS },
     { id: 'p-rest-eig', st: 4, q: 'Vitamine, Mineralsalze, Ballaststoffe und Wasser: Was gilt für sie? Nenne zwei Merkmale.', crit: [{ t: 'liefern keine Energie', k: ['keine energie', 'kein energie', 'liefern keine', 'liefert keine'] }, { t: 'müssen nicht zerlegt werden', k: ['nicht zerlegt', 'nicht zerleg', 'nicht zerkleinert'] }], heft: HEFT_RECHTS },
-    { id: 'p-brot', st: 4, anw: true, q: 'Anwendung: Im Brot stecken Kohlenhydrate. Was passiert mit ihnen bei der Verdauung? Wofür braucht dein Körper sie?', crit: [{ t: 'Sie werden bei der Verdauung in kleinste Bestandteile zerlegt.', k: ['zerleg', 'kleinste'], neg: true }, { t: 'Sie sind Energielieferanten und Baustoffe (Makronährstoffe).', k: ['energie', 'baustoff', 'makronaehr'], neg: true }], model: BROT_MUSTER, heft: HEFT_LINKS }
+    { id: 'p-tab-food', st: 6, q: 'Nenne für Kohlenhydrate, Eiweiße und Fette je zwei Lebensmittel aus der Tabelle in deinem Heft.', crit: [{ t: 'Kohlenhydrate: zwei von Nudeln, Brot, Kartoffeln', k: ['nudel', 'brot', 'kartoffel'], min: 2, seg: 'kh' }, { t: 'Eiweiße: zwei von Milch, Fleisch, Fisch, Eiern', k: ['milch', 'fleisch', 'fisch', 'eier'], min: 2, seg: 'ei' }, { t: 'Fette: zwei von Öle, Butter, Wurst, Fisch', k: ['oel', 'butter', 'wurst', 'fisch'], min: 2, seg: 'fe' }], heft: NUTR.map(heftFood).join(' · ') },
+    { id: 'p-menge', st: 6, q: 'Wie hoch ist laut Tabelle die empfohlene Menge (%) für Kohlenhydrate, Eiweiße und Fette?', crit: NUTR.map(n => ({ t: `${n.name}: ${n.pct}`, nums: n.num, seg: n.k })), heft: HEFT_MENGE },
+    { id: 'p-funktion', st: 6, q: 'Welche Funktion haben Kohlenhydrate, Eiweiße und Fette laut Tabelle?', crit: [{ t: 'Kohlenhydrate: Haupt-Energielieferant', k: ['hauptenergie', 'haupt energie'], w: 'Haupt-Energielieferant', seg: 'kh', neg: true }, { t: 'Eiweiße: Energielieferant und Baustoff', k: ['energieliefer', 'baustoff'], all: true, seg: 'ei', neg: true }, { t: 'Fette: Energielieferant und Baustoff', k: ['energieliefer', 'baustoff'], all: true, seg: 'fe', neg: true }, { t: 'Fette: essenzielle Fettsäuren für die Aufnahme von Vitaminen', k: ['fettsaeur', 'vitamin'], all: true, seg: 'fe', neg: true }], heft: HEFT_FN },
+    { id: 'p-koerper', st: 6, q: 'Eiweiße und Fette werden in körpereigene Stoffe umgewandelt. Nenne für Fette und für Eiweiße je ein Beispiel aus dem Heft.', crit: [{ t: 'Fette → z. B. Depotfett', k: ['depotfett'], w: 'Depotfett', neg: true, src: [S_FE, S_EI] }, { t: 'Eiweiße → z. B. körpereigene Eiweiße für Zellwachstum', k: ['zellwachstum'], w: 'Zellwachstum', neg: true, src: [S_EI, S_FE] }], heft: HEFT_KOERPER },
+    { id: 'p-zucker', st: 7, q: 'Kohlenhydrat-Teilchen bestehen aus Sechsecken. Wie heißen sie, wenn sie aus vielen verbundenen, aus zwei oder aus einem Sechseck bestehen?', fig: () => zuckerFig(), crit: [{ t: 'viele verbundene Sechsecke: Mehrfachzucker', k: ['mehrfachzucker'], w: 'Mehrfachzucker', anchor: 'viel' }, { t: 'zwei Sechsecke: Zweifachzucker', k: ['zweifachzucker'], w: 'Zweifachzucker', anchor: 'zwei' }, { t: 'ein Sechseck: Einfachzucker', k: ['einfachzucker'], w: 'Einfachzucker', anchor: 'ein' }], heft: HEFT_KH_T },
+    { id: 'p-brot', st: 4, anw: true, q: 'Anwendung: Im Brot stecken Kohlenhydrate. Was passiert mit ihnen bei der Verdauung? Wofür braucht dein Körper sie?', crit: [{ t: 'Sie werden bei der Verdauung in kleinste Bestandteile zerlegt.', k: ['zerleg', 'kleinste'], neg: true }, { t: 'Sie sind Energielieferanten und Baustoffe (Makronährstoffe).', k: ['energie', 'baustoff', 'makronaehr'], neg: true }], model: BROT_MUSTER, heft: HEFT_LINKS },
+    { id: 'p-zerlegen', st: 7, anw: true, q: 'Anwendung: Bei der Verdauung werden Makronährstoffe in kleinste Bestandteile zerlegt. In welche Teilchen wird ein Mehrfachzucker zerlegt, in welche ein Eiweiß-Teilchen?', crit: [{ t: 'Mehrfachzucker → Einfachzucker', k: ['einfachzucker'], w: 'Einfachzucker', neg: true, src: [S_KH, S_EI] }, { t: 'Eiweiß-Teilchen → (verschiedene) Aminosäuren', k: ['aminosaeure'], w: 'Aminosäuren', neg: true, src: [S_EI, S_KH] }], model: ZERL_MUSTER, heft: `${HEFT_ZERL} · ${HEFT_KH_T} · ${HEFT_EI_T}` }
   ];
   const PRB = Object.fromEntries(PROBE.map(p => [p.id, p]));
 
@@ -624,8 +789,8 @@
   const HOUR = 36e5;
   const DAY = 864e5;
   const R2_GAP = 8 * HOUR;
-  const R2_MAX = 16;
-  const R3_MAX = 12;
+  const R2_MAX = 20;
+  const R3_MAX = 14;
   const FREE_MAX = 12;
   const EX_DEFAULT = '2026-12-15';
   const PRAISE = ['Richtig.', 'Genau.', 'Stimmt.', 'Gut erinnert.'];
@@ -682,11 +847,15 @@
   const stCards = n => CARDS.filter(c => c.st === n);
   const answeredIn = (id, k) => (P.c[id]?.at || []).some(x => x >= k);
   const pathOf = n => P.path[n] || {};
-  const stDone = n => n === 1 ? !!P.vid.v1?.quiz : !!(pathOf(n).e && pathOf(n).a && pathOf(n).w);
+  const stDone = n => ST[n].video ? !!vidOf(n).quiz : !!(pathOf(n).e && pathOf(n).a && pathOf(n).w);
+  const stStarted = n => ST[n].video ? vidOf(n).guess !== undefined : stCards(n).some(k => seen(k.id)) || !!pathOf(n).e;
+  const goAct = n => ST[n].video ? 'openVideo' : 'station';
   const r1Done = () => STATIONS.every(s => stDone(s.n));
   const planDone = k => !!R(k).start && (R(k).plan || []).every(id => answeredIn(id, k));
   const r2OpenAt = () => { const s = R(1).start; if (!s) return null; const d = new Date(s); return Math.min(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime(), s + R2_GAP); };
-  const r2Open = () => !!P.unlock[2] || !!R(2).start || (!!R(1).start && r1Done() && (Date.now() >= r2OpenAt() || today() >= exDay()));
+  // R(1).end without r1Done(): round 1 was finished before stations 5–7 existed, round 2 opens as before
+  const r1Ok = () => r1Done() || !!R(1).end;
+  const r2Open = () => !!P.unlock[2] || !!R(2).start || (!!R(1).start && r1Ok() && (Date.now() >= r2OpenAt() || today() >= exDay()));
   const r3Open = () => !!P.unlock[3] || !!R(3).start || (!!R(2).start && (planDone(2) || today() > dayNum(R(2).start)));
   const r3Done = () => !!R(3).start && !!R(3).probe && planDone(3);
   function touchR1() { if (!R(1).start) P.rounds[1] = { start: Date.now() }; }
@@ -739,6 +908,7 @@
   }
   const starHtml = n => { const s = starsOf(n); return `<span class="stars" aria-label="${s} von 3 Sternen">${'★'.repeat(s)}<span class="off">${'★'.repeat(3 - s)}</span></span>`; };
   const nextStation = () => STATIONS.find(s => !stDone(s.n))?.n || null;
+  const joinUnd = a => a.length > 1 ? `${a.slice(0, -1).join(', ')} und ${a[a.length - 1]}` : a[0] || '';
 
   const heftQuote = (text, label = 'Im Heft') => `<blockquote class="heft"><span class="label">${esc(label)}</span>${esc(text)}</blockquote>`;
   const musterBox = text => `<div class="muster"><span class="label">Ergänzung: Musterlösung</span><p>${esc(text)}</p></div>`;
@@ -754,7 +924,7 @@
   const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
   if (canSpeak) { findVoice(); speechSynthesis.onvoiceschanged = findVoice; }
   const sayText = t => String(t).replace(/\{B\}/g, 'Blitz:').replace(/\(= ?([^)]*)\)/g, ', also $1,').replace(/ \+ /g, ' plus ').replace(/→/g, ' ergibt ').replace(/↯/g, ' Blitz: ')
-    .replace(/ – /g, ', ').replace(/ = /g, ' gleich ').replace(/=/g, ' gleich ').replace(/·/g, '.').replace(/[„“]/g, '').replace(/\{\d\}/g, ' Lücke ').replace(/\|/g, '. ');
+    .replace(/(\d)–(\d)/g, '$1 bis $2').replace(/ ?%/g, ' Prozent').replace(/ – /g, ', ').replace(/ = /g, ' gleich ').replace(/=/g, ' gleich ').replace(/·/g, '.').replace(/[„“]/g, '').replace(/\{\d\}/g, ' Lücke ').replace(/\|/g, '. ');
   function speak(text) {
     if (!canSpeak || !text) return;
     try {
@@ -825,6 +995,71 @@
       <div class="mbox"><ul>${RECHTS.props.map(p => `<li>${esc(p)}</li>`).join('')}</ul><div class="leaves">${RECHTS.items.map(i => `<span>${esc(i)}</span>`).join('')}</div></div>
     </div></div>`;
   const rueckHtml = () => `<div class="rueck"><span class="label">Rückblick: dein früheres Heft (Zellen)</span>${RUECK.map(r => `<span>${esc(r)}</span>`).join('')}</div>`;
+  // Page 1: nutrient table (table on wide screens, one card per nutrient on phones)
+  const SHY = s => s.replace('Kohlenhydrate', 'Kohlen­hydrate').replace('Fettsäuren', 'Fett­säuren');
+  const fnHtml = (n, h = x => x) => n.fn.length > 1 ? `<ul>${n.fn.map(f => `<li>– ${esc(h(f))}</li>`).join('')}</ul>` : esc(h(n.fn[0]));
+  const nutrTableHtml = () => `<table class="ntab"><thead><tr><th>Nährstoffe</th>${NUTR.map(n => `<th>${esc(SHY(n.name))}</th>`).join('')}</tr></thead><tbody>
+      <tr><th>enthalten in</th>${NUTR.map(n => `<td>${n.food.map(esc).join('<br>')}</td>`).join('')}</tr>
+      <tr><th>empfohlene Menge (%)</th>${NUTR.map(n => `<td>${esc(n.pct)}</td>`).join('')}</tr>
+      <tr><th>Funktion</th>${NUTR.map(n => `<td>${fnHtml(n, SHY)}</td>`).join('')}</tr></tbody></table>
+    <div class="ncards">${NUTR.map(n => `<div class="ncard"><h4>${esc(n.name)}</h4><dl><dt>enthalten in</dt><dd>${esc(n.food.join(', '))}</dd><dt>empfohlene Menge</dt><dd>${esc(n.pct)}</dd><dt>Funktion</dt><dd>${fnHtml(n)}</dd></dl></div>`).join('')}</div>`;
+  const koerperHtml = () => `<div class="koerper">${KOERPER.map(esc).join('<br>')}</div>`;
+  const sayNutr = () => NUTR.map(n => `${n.name}: enthalten in ${n.food.join(', ')}. Empfohlene Menge: ${n.pct}. Funktion: ${n.fn.join(', ')}.`).join(' ') + ` ${KOERPER.join(' ').replace('(Fette)', 'Fette')}`;
+
+  // Page 3: particle models as on the sheet (fat comb, blue hexagons, chain of different shapes)
+  const AMINO_SEQ = ['c', 't', 'd', 'c', 's', 'd'];
+  const f1 = n => +n.toFixed(1);
+  const pts = a => a.map(([x, y]) => `${f1(x)},${f1(y)}`).join(' ');
+  function shapeEl(kind, x, y, r) {
+    if (kind === 'hex') { const h = r * 0.87; return `<polygon class="hex" points="${pts([[x - r, y], [x - r / 2, y - h], [x + r / 2, y - h], [x + r, y], [x + r / 2, y + h], [x - r / 2, y + h]])}"/>`; }
+    if (kind === 'c') return `<circle class="am am-c" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r * 0.8)}"/>`;
+    if (kind === 't') return `<polygon class="am am-t" points="${pts([[x, y - r * 0.85], [x + r * 0.9, y + r * 0.72], [x - r * 0.9, y + r * 0.72]])}"/>`;
+    if (kind === 'd') return `<polygon class="am am-d" points="${pts([[x, y - r], [x + r, y], [x, y + r], [x - r, y]])}"/>`;
+    const st = [];
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.42 : r; st.push([x + rr * Math.cos(a), y + rr * Math.sin(a)]); }
+    return `<polygon class="am am-s" points="${pts(st)}"/>`;
+  }
+  // o.h = display height in px; o.cuts = cut bonds; o.cutMode = bonds can be tapped; o.open = 'left'/'right' chain goes on
+  function chainSVG(kind, n, o = {}) {
+    const big = o.cuts !== undefined;
+    const r = big ? 20 : 16, step = big ? 70 : 2 * r + 16, gap = big ? 16 : 0, pad = r + 4, tail = o.open ? 22 : 0;
+    const cuts = o.cuts || [];
+    const H = big ? 2 * r + 44 : 2 * r + 6, cy = H / 2;
+    const xs = [];
+    let x = pad + (o.open === 'left' ? tail : 0);
+    for (let i = 0; i < n; i++) { if (i) x += step + (cuts.includes(i - 1) ? gap : 0); xs.push(x); }
+    const W = 2 * pad + tail + (n - 1) * (step + gap);
+    const bc = kind === 'kh' ? 'bond kbond' : 'bond';
+    let s = '';
+    if (o.open === 'left') s += `<line class="${bc}" x1="2" y1="${cy}" x2="${f1(xs[0] - r)}" y2="${cy}"/>`;
+    if (o.open === 'right') s += `<line class="${bc}" x1="${f1(xs[n - 1] + r)}" y1="${cy}" x2="${W - 2}" y2="${cy}"/>`;
+    for (let i = 0; i < n - 1; i++) if (!cuts.includes(i)) s += `<line class="${bc}" x1="${f1(xs[i] + r * 0.9)}" y1="${cy}" x2="${f1(xs[i + 1] - r * 0.9)}" y2="${cy}"/>`;
+    xs.forEach((cx, i) => { s += shapeEl(kind === 'kh' ? 'hex' : AMINO_SEQ[i % AMINO_SEQ.length], cx, cy, r); });
+    if (o.cutMode) for (let i = 0; i < n - 1; i++) {
+      if (cuts.includes(i)) continue;
+      const mx = (xs[i] + xs[i + 1]) / 2;
+      s += `<g class="cutzone" data-act="cut" data-arg="${i}" role="button" tabindex="0" aria-label="Verbindung ${i + 1} zerschneiden"><rect class="hit" x="${f1(xs[i])}" y="0" width="${f1(xs[i + 1] - xs[i])}" height="${H}"/><line class="snip" x1="${f1(mx)}" y1="${f1(cy - r - 12)}" x2="${f1(mx)}" y2="${f1(cy + r + 12)}"/></g>`;
+    }
+    const label = o.aria || (kind === 'kh' ? `${n === 1 ? 'ein blaues Sechseck' : `${n} verbundene blaue Sechsecke`}` : 'Kette aus Kreis, Dreieck, Raute, Kreis, Stern und Raute');
+    const size = o.h ? `width="${Math.round(W * o.h / H)}" height="${o.h}"` : '';
+    return `<svg class="tm chain" viewBox="0 0 ${W} ${H}" ${size} ${o.cutMode ? `role="group" aria-label="${esc(label)}"` : `role="img" aria-label="${esc(label)}"`}>${s}</svg>`;
+  }
+  const fatSVG = (h = 52) => `<svg class="tm" viewBox="0 0 112 64" width="${Math.round(112 * h / 64)}" height="${h}" role="img" aria-label="Fett-Teilchen: gelber Balken mit drei Streifen">${[6, 26, 46].map(y => `<rect class="fat" x="14" y="${y}" width="94" height="12"/>`).join('')}<rect class="fat" x="4" y="3" width="16" height="58"/></svg>`;
+  const legendSVG = () => `<svg class="tm" viewBox="0 0 76 58" width="76" height="58" role="img" aria-label="Kreis, Stern, Dreieck und Raute">${shapeEl('c', 22, 14, 11)}${shapeEl('s', 56, 18, 13)}${shapeEl('t', 16, 42, 12)}${shapeEl('d', 44, 44, 11)}</svg>`;
+  const legendFig = () => `<div class="legend">${legendSVG()}<b>?</b></div>`;
+  const zuckerFig = () => `<div class="tsub" style="align-items:center">${chainSVG('kh', 5, { open: 'left', h: 34 })}${chainSVG('kh', 2, { h: 34 })}${chainSVG('kh', 1, { h: 34 })}</div>`;
+  const teilchenHtml = () => `<div class="tsheet">
+      <div class="trow"><span class="tl">Fett-Teilchen:</span>${fatSVG(52)}</div>
+      <div class="trow"><span class="tl">Kohlenhydrat-Teilchen:</span><div class="tsub">
+        <div class="tpair">${chainSVG('kh', 5, { open: 'left', h: 34 })}<b>→ Mehrfachzucker</b></div>
+        <div class="tpair">${chainSVG('kh', 2, { h: 34 })}<b>→ Zweifachzucker</b></div>
+        <div class="tpair">${chainSVG('kh', 1, { h: 34 })}<b>→ Einfachzucker</b></div></div></div>
+      <div class="trow"><span class="tl">Eiweiß-Teilchen:</span><div class="tsub">${chainSVG('ei', 6, { open: 'right', h: 34 })}<div class="legend">${legendSVG()}<b>verschiedene Aminosäuren</b></div></div></div>
+    </div><p class="figcap">Selbst gezeichnet nach dem Blatt „Teilchenmodelle“ im Heft.</p>`;
+  const SAY_TEILCHEN = 'Fett-Teilchen: ein gelber Balken mit drei Streifen. Kohlenhydrat-Teilchen: blaue Sechsecke. Viele verbundene Sechsecke: Mehrfachzucker. Zwei Sechsecke: Zweifachzucker. Ein Sechseck: Einfachzucker. Eiweiß-Teilchen: eine Kette aus Kreis, Dreieck, Raute und Stern. Das sind verschiedene Aminosäuren.';
+  const verbindungHtml = () => '<div class="rueck"><span class="label">Verbindung zu Seite 2 (Ergänzung)</span><span>Auf Seite 2 heißen Kohlenhydrate, Fette und Proteine zusammen Makronährstoffe. Die Proteine sind die Eiweiße aus der Tabelle.</span></div>';
+  const zerlegHtml = () => `<div class="muster"><span class="label">Anwendung: Seite 2 und 3 zusammen</span><p>Auf Seite 2 steht: Makronährstoffe werden bei Verdauung in kleinste Bestandteile zerlegt. Im Teilchenmodell heißt das: ${esc(ZERL_MUSTER)}</p></div>`;
+  const VERD_LATER = 'Die Abbildung zum Verdauungssystem auf Heftseite 3 kommt später dazu.';
 
   // ---------- Learning cards ----------
   const LEARN = {
@@ -842,6 +1077,15 @@
     4: () => ({
       html: `<h3>2.2 Ernährung und Verdauung</h3>${mindHtml()}<p class="muted small">Tipp: Merk dir, welche drei in den linken Kasten gehören. Gleich zählst du beide Gruppen aus dem Kopf auf.</p>`,
       say: `2.2 Ernährung und Verdauung. a) Unsere Nahrung. Linker Kasten: ${LINKS.props.join(', ')}, gleich ${LINKS.name}: ${LINKS.items.join(', ')}. Rechter Kasten: ${RECHTS.props.join(', ')}: ${RECHTS.items.join(', ')}.`
+    }),
+    6: () => ({
+      html: `<h3>Heftseite 1: Nährstoffe</h3>${nutrTableHtml()}${koerperHtml()}${verbindungHtml()}
+        <p class="muted small">Tipp: Lies jede Spalte einmal laut und merk dir die drei Prozentzahlen. Gleich ordnest du zu und füllst die Tabelle aus dem Kopf.</p>`,
+      say: `Heftseite 1: Nährstoffe. ${sayNutr()} Verbindung zu Seite 2: Kohlenhydrate, Fette und Proteine heißen zusammen Makronährstoffe. Die Proteine sind die Eiweiße aus der Tabelle.`
+    }),
+    7: () => ({
+      html: `<h3>Heftseite 3: Teilchenmodelle</h3>${teilchenHtml()}${zerlegHtml()}<p class="muted small">${esc(VERD_LATER)}</p>`,
+      say: `Heftseite 3: Teilchenmodelle. ${SAY_TEILCHEN} Anwendung: Bei der Verdauung werden Makronährstoffe in kleinste Bestandteile zerlegt. ${ZERL_MUSTER}`
     })
   };
 
@@ -869,15 +1113,16 @@
     const nx = nextStation();
     return `<ol class="path">${STATIONS.map(s => {
       const cs = stCards(s.n), d = cs.filter(k => sicher(k.id)).length, p = pathOf(s.n);
-      const started = s.n === 1 ? P.vid.v1?.guess !== undefined : cs.some(k => seen(k.id)) || p.e;
-      const steps = s.n === 1
-        ? `<span class="steps"><span class="${P.vid.v1?.guess !== undefined ? 'on' : ''}">Raten</span><span class="${P.vid.v1?.watched ? 'on' : ''}">Schauen</span><span class="${P.vid.v1?.quiz ? 'on' : ''}">2 Fragen</span></span>`
+      const started = stStarted(s.n), v = s.video ? vidOf(s.n) : null;
+      const isNew = s.neu && !!R(1).end && !stDone(s.n);
+      const steps = v
+        ? `<span class="steps"><span class="${v.guess !== undefined ? 'on' : ''}">Raten</span><span class="${v.watched ? 'on' : ''}">Schauen</span><span class="${v.quiz ? 'on' : ''}">2 Fragen</span></span>`
         : `<span class="steps"><span class="${p.e ? 'on' : ''}">Erklären</span><span class="${p.a ? 'on' : ''}">Abrufen</span><span class="${p.w ? 'on' : ''}">Anwenden</span></span>`;
-      return `<li><button class="station ${started ? 'started' : ''} ${stDone(s.n) ? 'complete' : ''} ${nx === s.n ? 'next' : ''}" data-act="${s.n === 1 ? 'openVideo' : 'station'}" data-arg="${s.n}">
+      return `<li><button class="station ${started ? 'started' : ''} ${stDone(s.n) ? 'complete' : ''} ${nx === s.n ? 'next' : ''}" data-act="${goAct(s.n)}" data-arg="${s.n}">
         <span class="num">${stDone(s.n) ? '✓' : s.n}</span>
         <span class="card">
-          <span class="top"><h3>${esc(s.title)}</h3>${s.n === 1 ? '' : starHtml(s.n)}</span>
-          ${nx === s.n ? `<span class="nexttag">${started ? 'Hier geht es weiter' : 'Als Nächstes'}</span>` : ''}
+          <span class="top"><h3>${esc(s.title)}</h3>${s.video ? '' : starHtml(s.n)}</span>
+          ${nx === s.n || isNew ? `<span class="nexttag">${[isNew ? 'Neu dazu' : '', nx === s.n ? (started ? 'Hier geht es weiter' : 'Als Nächstes') : ''].filter(Boolean).join(' · ')}</span>` : ''}
           <span class="muted small">${esc(s.sub)}</span>
           ${steps}
           <span class="mini"><span class="bar thin ocker" aria-hidden="true"><span style="width:${Math.round(100 * d / cs.length)}%"></span></span>${d}/${cs.length} sicher</span>
@@ -888,11 +1133,13 @@
   function roundCard(k) {
     const r = R(k);
     if (k === 1) {
-      const n = STATIONS.filter(s => stDone(s.n)).length;
-      const state = r.end ? 'done' : 'now';
+      const n = STATIONS.filter(s => stDone(s.n)).length, all = STATIONS.length;
+      const fin = !!r.end && r1Done(), more = !!r.end && !fin;
+      const state = fin ? 'done' : 'now';
       return `<section class="round ${state}" aria-label="Runde 1">
-        <div class="rhead"><span class="rnum">${r.end ? '✓' : 1}</span><div><h3>Runde 1 · Heute Abend</h3><p class="muted small">Alles einmal: Video und drei Stationen · ca. 30 Minuten</p></div><span class="rtag">${r.end ? 'Geschafft' : r.start ? 'Läuft' : 'Jetzt'}</span></div>
-        <span class="mini"><span class="bar" aria-hidden="true"><span style="width:${25 * n}%"></span></span>${n} von 4 Schritten</span>
+        <div class="rhead"><span class="rnum">${fin ? '✓' : 1}</span><div><h3>Runde 1 · Heute Abend</h3><p class="muted small">Alles einmal: zwei Videos und fünf Stationen · ca. 50 Minuten</p></div><span class="rtag">${fin ? 'Geschafft' : more ? 'Neu dazu' : r.start ? 'Läuft' : 'Jetzt'}</span></div>
+        <span class="mini"><span class="bar" aria-hidden="true"><span style="width:${Math.round(100 * n / all)}%"></span></span>${n} von ${all} Schritten</span>
+        ${more ? '<p class="note">Neu dazu: Video 2 und die Stationen „Die Nährstoffe“ (Heftseite 1) und „Die Teilchenmodelle“ (Heftseite 3). Mach sie als Nächstes, gern noch vor Runde 2.</p>' : ''}
         ${stationList()}
         ${r.end ? '' : '<p class="muted small">Nicht direkt vor dem Schlafen, aber gern am Abend. Danach Pause und gut schlafen: Im Schlaf speichert das Gehirn, was du gelernt hast.</p>'}
       </section>`;
@@ -904,7 +1151,7 @@
       if (r.end) body = `<p>Geschafft: ${plan.length} Karten, Fehler zuerst.</p>`;
       else if (r.start) body = `<span class="mini"><span class="bar" aria-hidden="true"><span style="width:${plan.length ? Math.round(100 * got / plan.length) : 100}%"></span></span>${got} von ${plan.length} Karten</span><div class="row"><button class="btn" data-act="runRound" data-arg="2">Weiter mit Runde 2</button></div>`;
       else if (open) body = `<p>Zuerst kommen die Karten, die in Runde 1 falsch oder geraten waren. Dann ein gemischter Rest aus allen Stationen.</p><div class="row"><button class="btn" data-act="runRound" data-arg="2">Runde 2 starten</button></div>`;
-      else if (!R(1).start || !r1Done()) body = '<p class="lock">Öffnet, wenn Runde 1 fertig ist und du einmal geschlafen hast.</p>';
+      else if (!R(1).start || !r1Ok()) body = '<p class="lock">Öffnet, wenn Runde 1 fertig ist und du einmal geschlafen hast.</p>';
       else { const at = r2OpenAt(); body = `<p class="lock">Öffnet ${dayNum(at) > today() ? 'morgen früh' : `um ${new Date(at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr`}. Zwischen den Runden soll Schlaf liegen, dann bleibt mehr hängen.</p>`; }
       return `<section class="round ${state}" aria-label="Runde 2">
         <div class="rhead"><span class="rnum">${r.end ? '✓' : 2}</span><div><h3>Runde 2 · Morgen früh</h3><p class="muted small">Fehler zuerst, dann gemischt · ca. 10 Minuten</p></div><span class="rtag">${r.end ? 'Geschafft' : r.start ? 'Läuft' : open ? 'Offen' : 'Später'}</span></div>
@@ -916,7 +1163,7 @@
     const exD = exDay() - today();
     const body = open
       ? `<div class="r3steps">
-          <button class="r3step ${r.probe ? 'ok' : ''}" data-act="probe"><h3>${r.probe ? '✓ ' : ''}Probe-Ex</h3><span class="muted small">10 Aufgaben wie in der Ex. Selbst vergleichen mit dem Erwartungshorizont.</span></button>
+          <button class="r3step ${r.probe ? 'ok' : ''}" data-act="probe"><h3>${r.probe ? '✓ ' : ''}Probe-Ex</h3><span class="muted small">${PROBE.length} Aufgaben wie in der Ex. Selbst vergleichen mit dem Erwartungshorizont.</span></button>
           <button class="r3step ${planDone(3) ? 'ok' : ''}" data-act="runRound" data-arg="3"><h3>${planDone(3) ? '✓ ' : ''}Letzter Check</h3><span class="muted small">${r.start ? `${got} von ${plan.length} Karten` : 'Die Karten, die noch nicht sitzen. Fehler zuerst.'}</span></button>
         </div>${r.end ? '' : `<p class="muted small">${exD >= 1 ? `Am besten am Ex-Tag früh (${fmtDay(exDay())}). Wenn dann keine Zeit ist, mach sie heute als Letztes.` : exD === 0 ? 'Die Ex ist heute: Jetzt ist der richtige Moment. Danach nur noch den Lernzettel lesen.' : 'Die Ex ist vorbei. Üben kannst du trotzdem.'}</p>`}`
       : '<p class="lock">Öffnet nach Runde 2.</p>';
@@ -942,13 +1189,13 @@
       </section>
       <section class="stack"><h2>Dein Plan bis zur Ex</h2>${roundCard(1)}${roundCard(2)}${roundCard(3)}</section>
       <section class="tiles">
-        <button class="tile" data-act="zettel"><h3>Lernzettel</h3><p>Die ganze Heftseite zum Nachlesen und Anhören.</p></button>
-        <button class="tile" data-act="probe"><h3>Probe-Ex</h3><p>10 Aufgaben wie in der Ex, mit Erwartungshorizont.</p></button>
+        <button class="tile" data-act="zettel"><h3>Lernzettel</h3><p>Die Heftseiten 1 bis 3 zum Nachlesen und Anhören.</p></button>
+        <button class="tile" data-act="probe"><h3>Probe-Ex</h3><p>${PROBE.length} Aufgaben wie in der Ex, mit Erwartungshorizont.</p></button>
         ${errs ? `<button class="tile" data-act="free"><h3>Fehler üben</h3><p>${errs} ${errs === 1 ? 'Karte war' : 'Karten waren'} zuletzt falsch. Gleich nochmal üben.</p></button>` : ''}
       </section>
       <div class="row spread">
         <button class="linkbtn" data-act="parents">Für Eltern</button>
-        <span class="muted small">Heft „Natur und Technik“, Seite vom 8.12.</span>
+        <span class="muted small">Heft „Natur und Technik“, Seiten 1 bis 3</span>
       </div>`;
   }
 
@@ -961,7 +1208,7 @@
       <p class="muted">${esc(s.sub)} · ${d} von ${cs.length} Karten sicher</p>
       ${step(p.e, 1, 'Erklären', 'Heftseite lesen oder anhören.', `<button class="btn ${p.e ? 'ghost' : ''}" data-act="learn">${p.e ? 'Nochmal lesen' : 'Lernkarte öffnen'}</button>`)}
       ${step(p.a, 2, 'Abrufen', `${pa.abruf.length} Aufgaben ohne Spicken, direkt nach dem Lesen.`, `<button class="btn ${p.a ? 'ghost' : ''}" data-act="path" data-arg="abruf">${p.a ? 'Nochmal abrufen' : 'Abrufen'}</button>`)}
-      ${step(p.w, 3, 'Anwenden', `${pa.anwenden.length} Aufgaben: ${st === 3 ? 'Wortgleichung legen und schreiben, Fehler finden' : st === 4 ? 'Mindmap sortieren, Fragen zum Alltag' : 'aus dem Kopf schreiben, Fragen zum Alltag'}.`, `<button class="btn ${p.w ? 'ghost' : ''}" data-act="path" data-arg="anwenden">${p.w ? 'Nochmal anwenden' : 'Anwenden'}</button>`)}
+      ${step(p.w, 3, 'Anwenden', `${pa.anwenden.length} Aufgaben: ${s.anw}.`, `<button class="btn ${p.w ? 'ghost' : ''}" data-act="path" data-arg="anwenden">${p.w ? 'Nochmal anwenden' : 'Anwenden'}</button>`)}
       <p class="muted small">Was du hier übst, zählt für die Runde, in der du gerade bist. Fragen mit „Anwendung“ stehen so nicht im Heft, du kannst sie aber mit dem Heftwissen lösen.</p>`;
   }
 
@@ -975,7 +1222,7 @@
 
   // ---------- Video ----------
   function renderVideo() {
-    const v = VIDEO, s = P.vid.v1 || {};
+    const v = VIDEOS[ST[vd.n].video], s = P.vid[v.id] || {};
     let body;
     if (vd.step === 'pre') {
       body = `
@@ -1002,12 +1249,13 @@
     };
     el.addEventListener('error', fail, true);
     el.querySelector('source')?.addEventListener('error', fail);
-    const mark = () => { P.vid.v1 = { ...(P.vid.v1 || {}), watched: true }; save(); };
+    const id = ST[vd.n].video;
+    const mark = () => { P.vid[id] = { ...(P.vid[id] || {}), watched: true }; save(); };
     el.addEventListener('play', mark, { once: true });
     el.addEventListener('ended', mark);
     const probe = new Image();
     probe.onerror = fail;
-    probe.src = `videos/${VIDEO.file}.jpg`;
+    probe.src = `videos/${VIDEOS[ST[vd.n].video].file}.jpg`;
   }
 
   // ---------- Text matching ----------
@@ -1036,6 +1284,7 @@
   }
   // rej: look-alike words that must not pass the typo tolerance; alt: accepted, but with a note
   function fieldOk(f, val) {
+    if (f.num) { const ns = (String(val).match(/\d+/g) || []).map(Number); return ns.length === f.num.length && f.num.every(x => ns.includes(x)); }
     const n = stripArticles(norm(val));
     if (!n) return false;
     if ((f.rej || []).some(r => n.split(' ').some(w => w.startsWith(r)))) return false;
@@ -1057,10 +1306,10 @@
     card.fields.forEach((_, i) => {
       const v = (vals[i] || '').trim();
       const f = card.fields.find(g => fieldOk(g, v));
-      if (!res[i] || !f?.show) return;
+      if (!res[i] || !f?.show || f.num) return;
       const n = stripArticles(norm(v));
       const word = v.split(/\s+/).pop() || '';
-      if (!f.acc.includes(n) || (f.show[0] === f.show[0].toUpperCase() && word[0] !== word[0].toUpperCase())) out.push(f.show);
+      if (!f.acc.includes(n) || (f.show[0] === f.show[0].toUpperCase() && word[0] !== word[0].toUpperCase()) || (f.lower && word[0] !== word[0].toLowerCase())) out.push(f.show);
     });
     return [...new Set(out)];
   }
@@ -1144,7 +1393,9 @@
   // Errors first, then guessed, then the rest of the open cards (mixed across stations), then unseen cards
   function buildPlan(max) {
     const rank = id => { const s = P.c[id]; return !s ? 3 : !s.lastOk ? 0 : s.g ? 1 : 2; };
-    const open = CARDS.map(c => c.id).filter(id => !sicher(id));
+    const notSure = CARDS.filter(c => !sicher(c.id));
+    const intro = notSure.filter(c => seen(c.id) || stStarted(c.st));
+    const open = (intro.length ? intro : notSure).map(c => c.id);
     const ordered = [0, 1, 2, 3].flatMap(t => spreadIds(shuffle(open.filter(id => rank(id) === t))));
     const items = itemsFor(ordered);
     const must = items.filter(it => it.ids.some(id => rank(id) <= 1)).length;
@@ -1170,6 +1421,7 @@
     } else if (item.type === 'sort') {
       q.order = shuffle(item.ids);
       q.placed = {};
+      q.where = {};
       q.sel = q.order[0];
       q.fb = null;
     } else if (item.type === 'cell') {
@@ -1178,6 +1430,17 @@
       q.placed = {};
       q.sel = q.order[0];
       q.fb = null;
+    } else if (item.type === 'multi') {
+      q.options = shuffle(card.opts);
+      q.right = card.right.map(t => q.options.indexOf(t));
+      q.sel = [];
+    } else if (item.type === 'cut') {
+      q.cuts = [];
+      q.options = shuffle([card.right, ...shuffle(card.wrongs).slice(0, 3)]);
+      q.correct = q.options.indexOf(card.right);
+      q.prompt = card.ask;
+    } else if (item.type === 'table') {
+      q.vals = {};
     } else if (item.type === 'eq') {
       q.bank = shuffle(['Traubenzucker', 'Sauerstoff', 'Kohlenstoffdioxid', 'Wasser', 'Energie', 'Mitochondrien', 'Zellatmung']);
       q.slots = [null, null, null, null, null];
@@ -1195,7 +1458,7 @@
     round.q.done = true;
     round.q.allOk = ok;
     const it = round.items[round.idx];
-    if (!ok && !it.retry && ['mc', 'type'].includes(it.type)) round.items.push({ ...it, retry: true });
+    if (!ok && !it.retry && ['mc', 'type', 'multi', 'cut'].includes(it.type)) round.items.push({ ...it, retry: true });
     save();
     render();
     focusFeedback();
@@ -1216,7 +1479,7 @@
       const p = P.path[round.st] = { ...pathOf(round.st) };
       p[round.kind === 'abruf' ? 'a' : 'w'] = true;
     }
-    if (round.kind === 'video') P.vid.v1 = { ...(P.vid.v1 || {}), quiz: true };
+    if (round.kind === 'video') { const id = ST[round.vn].video; P.vid[id] = { ...(P.vid[id] || {}), quiz: true }; }
     save();
     round.closed = checkRounds();
     show('result');
@@ -1239,7 +1502,7 @@
 
   function renderQuiz() {
     const q = round.q, card = CARD[q.ids[0]];
-    const body = { mc: renderMC, type: renderType, recall: renderRecall, self: renderSelf, sort: renderSort, cell: renderCell, eq: renderEq }[q.type](q, card);
+    const body = { mc: renderMC, type: renderType, recall: renderRecall, self: renderSelf, sort: renderSort, cell: renderCell, eq: renderEq, multi: renderMulti, cut: renderCut, table: renderTable }[q.type](q, card);
     return `
       <div class="qbar">${closeBtn('quit', 'Runde beenden')}<div class="track" aria-label="Aufgabe ${round.idx + 1} von ${round.items.length}">${trackHtml()}</div></div>
       ${q.retry ? '<p class="muted small">Gleich nochmal, damit es sitzt. Diese Wiederholung zählt nicht für die Karte.</p>' : ''}
@@ -1248,7 +1511,7 @@
   const nextBtn = () => `<button class="btn" data-act="next" id="nextBtn">${round.idx + 1 >= round.items.length ? 'Fertig' : 'Weiter'}</button>`;
   const heftOf = card => heftQuote(card.heft, card.heftLabel || 'Im Heft');
 
-  function renderMC(q, card) {
+  function renderMC(q, card, top) {
     const a = q.answer;
     const opts = q.options.map((o, i) => {
       let cls = '';
@@ -1258,9 +1521,9 @@
     }).join('');
     const conf = q.pending !== undefined && !a ? `<section class="confask"><h3>Wie sicher bist du?</h3><div class="options two"><button class="btn" data-act="conf" data-arg="1">Ganz sicher</button><button class="btn ghost" data-act="conf" data-arg="0">Eher geraten</button></div><button class="linkbtn" data-act="unpick">Doch eine andere Antwort</button></section>` : '';
     const sol = q.fbText ? `<p>${esc(q.fbText)}</p>` : `<p>Richtig ist: <strong>${esc(q.options[q.correct])}</strong></p>`;
-    const fb = a ? `<section class="feedback ${a.ok ? '' : 'no'}"><div class="verdict">${a.ok ? esc(pick(PRAISE)) : 'Nicht ganz.'}</div>${a.ok && !q.fbText ? '' : sol}${heftOf(card)}${whenLine(a.r)}<div class="row spread">${speakBtn(card.heft, 'Heftsatz vorlesen')}${nextBtn()}</div></section>` : '';
+    const fb = a ? `<section class="feedback ${a.ok ? '' : 'no'}"><div class="verdict">${a.ok ? esc(pick(PRAISE)) : 'Nicht ganz.'}</div>${a.ok && !q.fbText ? '' : sol}${card.explain ? `<p>${esc(card.explain)}</p>` : ''}${heftOf(card)}${whenLine(a.r)}<div class="row spread">${speakBtn(card.heft, 'Heftsatz vorlesen')}${nextBtn()}</div></section>` : '';
     return `
-      <section class="sheet prompt"><span class="label">${esc(qLabel())}</span><div class="question">${esc(q.prompt)}</div>${a ? '' : speakBtn(q.prompt + ' ' + q.options.join('. '))}</section>
+      ${top || `<section class="sheet prompt"><span class="label">${esc(qLabel())}</span><div class="question">${esc(q.prompt)}</div>${card.fig ? card.fig() : ''}${a ? '' : speakBtn(q.prompt + ' ' + q.options.join('. '))}</section>`}
       <div class="options ${q.two ? 'two' : ''}">${opts}</div>
       ${conf}${fb}`;
   }
@@ -1275,8 +1538,8 @@
     const spellHtml = (a && usedAlt(card, q.vals) ? '<p>Im Heft stehen hier Wörter, keine Abkürzungen.</p>' : '') + (spell.length ? `<p>So schreibt man es: <strong>${spell.map(esc).join(', ')}</strong></p>` : '');
     const fb = a ? `<section class="feedback ${a.ok ? '' : a.res.some(Boolean) ? 'almost' : 'no'}"><div class="verdict">${a.ok ? esc(pick(PRAISE)) : a.res.some(Boolean) ? 'Teilweise richtig.' : 'Nicht ganz.'}</div>${a.ok ? '' : `<p>Lösung: <strong>${esc(card.solution)}</strong></p>`}${spellHtml}${heftOf(card)}${whenLine(a.r)}<div class="row spread">${speakBtn(card.heft, 'Heftsatz vorlesen')}${nextBtn()}</div></section>` : '';
     return `
-      <section class="sheet prompt"><span class="label">${esc(qLabel())}</span><div class="question">${esc(card.prompt)}</div>${a ? '' : speakBtn(card.prompt + ' ' + card.tpl)}</section>
-      <section class="sheet stack"><form data-form="type" class="stack" autocomplete="off">${field}</form>${actions}</section>
+      <section class="sheet prompt"><span class="label">${esc(qLabel())}</span><div class="question">${esc(card.prompt)}</div>${card.fig ? card.fig() : ''}${a ? '' : speakBtn(card.prompt + ' ' + card.tpl)}</section>
+      <section class="sheet stack"><form data-form="type" class="stack" autocomplete="off">${field}</form>${card.hint && !a ? `<p class="muted small">${esc(card.hint)}</p>` : ''}${actions}</section>
       ${fb}`;
   }
 
@@ -1349,21 +1612,30 @@
   }
 
   const ZONE_DAT = { A: 'linken Kasten', B: 'rechten Kasten' };
+  const zonesOf = c => [].concat(c.zone);
+  const zoneList = G => G.zones || [['A', ...G.A], ['B', ...G.B]];
+  const zoneDat = (G, z) => (zoneList(G).find(x => x[0] === z) || [])[3];
+  const itemHtml = c => c.svg ? c.svg() : esc(c.text);
   function renderSort(q) {
-    const G = SORTS[CARD[q.ids[0]].group];
+    const G = SORTS[CARD[q.ids[0]].group], ZL = zoneList(G);
     const left = q.order.filter(id => !q.placed[id]);
-    const zones = ['A', 'B'].map(z => {
-      const here = q.order.filter(id => q.placed[id] && CARD[id].zone === z);
-      return `<button class="zone ${q.sel ? 'ready' : ''}" data-act="sortZone" data-arg="${z}" ${q.sel ? '' : 'aria-disabled="true"'}><h3>${esc(G[z][0])}<br><span class="zs">${esc(G[z][1])}</span></h3>${here.map(id => `<span class="chipok ${q.placed[id] === 'help' ? 'help' : ''}">${esc(CARD[id].text)}</span>`).join('')}</button>`;
+    const zones = ZL.map(([z, name, sub]) => {
+      const here = q.order.filter(id => q.placed[id] && (q.where[id] || zonesOf(CARD[id])[0]) === z);
+      return `<button class="zone ${q.sel ? 'ready' : ''}" data-act="sortZone" data-arg="${z}" ${q.sel ? '' : 'aria-disabled="true"'}><h3>${esc(name)}${sub ? `<br><span class="zs">${esc(sub)}</span>` : ''}</h3>${here.map(id => `<span class="chipok ${q.placed[id] === 'help' ? 'help' : ''}" ${CARD[id].svg ? `aria-label="${esc(CARD[id].text)}"` : ''}>${itemHtml(CARD[id])}</span>`).join('')}</button>`;
     }).join('');
     const other = z => z === 'A' ? 'B' : 'A';
-    const fb = q.fb ? `<section class="feedback ${q.fb.ok ? '' : 'no'}"><div class="verdict">${q.fb.ok ? esc(pick(PRAISE)) : 'Nicht ganz.'}</div>${q.fb.ok ? '' : `<p>„<strong>${esc(CARD[q.fb.id].text)}</strong>“ steht im <strong>${ZONE_DAT[CARD[q.fb.id].zone]}</strong>, nicht im ${ZONE_DAT[other(CARD[q.fb.id].zone)]}.</p>`}${heftOf(CARD[q.fb.id])}${whenLine(q.fb.r)}</section>` : '';
+    const fc = q.fb ? CARD[q.fb.id] : null;
+    const wrongText = fc ? (G.zones
+      ? `<p>${fc.svg ? 'Das' : `„<strong>${esc(fc.text)}</strong>“`} ${esc(G.verb)} <strong>${esc(joinUnd(zonesOf(fc).map(z => zoneDat(G, z))))}</strong>.</p>`
+      : `<p>„<strong>${esc(fc.text)}</strong>“ steht im <strong>${ZONE_DAT[fc.zone]}</strong>, nicht im ${ZONE_DAT[other(fc.zone)]}.</p>`) : '';
+    const fb = q.fb ? `<section class="feedback ${q.fb.ok ? '' : 'no'}"><div class="verdict">${q.fb.ok ? esc(pick(PRAISE)) : 'Nicht ganz.'}</div>${q.fb.ok ? '' : wrongText}${q.fb.ok && fc.note ? `<p>${esc(fc.note)}</p>` : ''}${heftOf(fc)}${whenLine(q.fb.r)}</section>` : '';
     const firstOk = Object.values(q.placed).filter(v => v === 'ok').length;
     const end = q.done ? `<section class="feedback ${firstOk === q.ids.length ? '' : 'almost'}"><div class="verdict">${q.ids.length > 1 ? 'Alles zugeordnet!' : 'Erledigt.'}</div>${q.ids.length > 1 ? `<p>${firstOk} von ${q.ids.length} auf Anhieb richtig.</p>` : ''}<div class="row center">${nextBtn()}</div></section>` : '';
+    const sc = q.sel ? CARD[q.sel] : null;
     return `
-      <section class="sheet prompt"><span class="label">${esc(qLabel())} · Mindmap</span><div class="question">${esc(G.task)}</div><p class="muted">Tippe für jeden Begriff den passenden Kasten an.</p></section>
-      ${q.sel ? `<section class="sheet stack" style="align-items:center;text-align:center"><span class="label">Begriff ${q.ids.length - left.length + 1} von ${q.ids.length}</span><span class="term sel" style="cursor:default">${esc(CARD[q.sel].text)}</span><span class="muted small">In welchen Kasten gehört das?</span></section>` : ''}
-      <div class="zones">${zones}</div>
+      <section class="sheet prompt"><span class="label">${esc(qLabel())} · ${esc(G.label || 'Mindmap')}</span><div class="question">${esc(G.task)}</div><p class="muted">${esc(G.hint || 'Tippe für jeden Begriff den passenden Kasten an.')}</p></section>
+      ${sc ? `<section class="sheet stack" style="align-items:center;text-align:center"><span class="label">${esc(G.unit || 'Begriff')} ${q.ids.length - left.length + 1} von ${q.ids.length}</span><span class="term sel" style="cursor:default" ${sc.svg ? `role="img" aria-label="${esc(sc.text)}"` : ''}>${itemHtml(sc)}</span><span class="muted small">${esc(G.ask || 'In welchen Kasten gehört das?')}</span></section>` : ''}
+      <div class="zones ${ZL.length > 2 ? 'three' : ''}">${zones}</div>
       ${fb}${end}`;
   }
 
@@ -1412,6 +1684,124 @@
       ${fb}`;
   }
 
+  // Several answers can be right (e.g. Fisch is in two columns of the table)
+  function renderMulti(q, card) {
+    const a = q.answer;
+    const opts = q.options.map((o, i) => {
+      const on = q.sel.includes(i), right = q.right.includes(i);
+      const cls = a ? (right && on ? 'correct' : on ? 'wrong' : right ? 'missed' : 'dim') : on ? 'chosen' : '';
+      return `<button class="opt ${cls}" data-act="mToggle" data-arg="${i}" aria-pressed="${on}" ${a ? 'disabled' : ''}><span class="key box">${on ? '✓' : ''}</span><span>${esc(o)}</span></button>`;
+    }).join('');
+    const actions = a ? '' : `<section class="sheet stack" style="gap:8px"><span class="label">Prüfen: Wie sicher bist du?</span><div class="options two"><button class="btn" data-act="mCheck" data-arg="1" ${q.sel.length ? '' : 'disabled'}>Ganz sicher</button><button class="btn ghost" data-act="mCheck" data-arg="0" ${q.sel.length ? '' : 'disabled'}>Eher geraten</button></div></section>`;
+    const fb = a ? `<section class="feedback ${a.ok ? '' : 'no'}"><div class="verdict">${a.ok ? esc(pick(PRAISE)) : 'Nicht ganz.'}</div>${a.ok ? '' : `<p>Richtig ist: <strong>${esc(joinUnd(q.right.map(i => q.options[i])))}</strong></p>`}${card.explain ? `<p>${esc(card.explain)}</p>` : ''}${heftOf(card)}${whenLine(a.r)}<div class="row spread">${speakBtn(card.heft, 'Heftsatz vorlesen')}${nextBtn()}</div></section>` : '';
+    return `
+      <section class="sheet prompt"><span class="label">${esc(qLabel())} · mehrere richtig</span><div class="question">${esc(card.prompt)}</div>${card.fig ? card.fig() : ''}<p class="muted small">Tippe alle passenden Antworten an.</p>${a ? '' : speakBtn(card.prompt + ' ' + q.options.join('. '))}</section>
+      <div class="options">${opts}</div>
+      ${actions}${fb}`;
+  }
+
+  // Application: cut a chain into its smallest parts, then say what is left
+  const CHAIN_N = { kh: 5, ei: 6 };
+  function renderCut(q, card) {
+    const n = CHAIN_N[card.chain], left = n - 1 - q.cuts.length;
+    const top = `<section class="sheet prompt"><span class="label">${esc(qLabel())}</span><div class="question">${esc(card.prompt)}</div>
+      ${chainSVG(card.chain, n, { cuts: q.cuts, cutMode: left > 0, aria: card.chain === 'kh' ? 'Mehrfachzucker aus blauen Sechsecken' : 'Eiweiß-Teilchen aus verschiedenen Formen' })}
+      <p class="muted small">${left > 0 ? `Tippe auf die gestrichelten Stellen zwischen den Teilchen. Noch ${left} ${left === 1 ? 'Verbindung' : 'Verbindungen'}.` : 'Alles zerschnitten!'}</p>${left > 0 ? speakBtn(card.prompt) : ''}</section>`;
+    if (left > 0) return top;
+    return renderMC(q, card, `${top}<section class="sheet prompt" style="padding-block:12px"><div class="question">${esc(card.ask)}</div>${q.answer ? '' : speakBtn(card.ask + ' ' + q.options.join('. '))}</section>`);
+  }
+
+  // Whole table from memory: each field is checked on its own, typos are accepted with a spelling note
+  const TROWS = [['food', 'enthalten in'], ['pct', 'empfohlene Menge (%)'], ['fn', 'Funktion']];
+  const FOOD_SYN = { Nudeln: ['nudeln', 'nudel'], Brot: ['brot', 'brote'], Kartoffeln: ['kartoffeln', 'kartoffel'], Milch: ['milch'], Fleisch: ['fleisch'], Fisch: ['fisch', 'fische'], Eiern: ['eiern', 'eier', 'ei'], 'Öle': ['oele', 'oel'], Butter: ['butter'], Wurst: ['wurst', 'wuerste'] };
+  const FN_SYN = { 'Haupt-Energielieferant': ['haupt energielieferant', 'hauptenergielieferant', 'haupt energie lieferant', 'hauptenergie lieferant'], Energielieferant: ['energielieferant', 'energielieferanten', 'energie lieferant'], Baustoff: ['baustoff', 'baustoffe'] };
+  const PHRASE = 'essenzielle Fettsäuren für die Aufnahme von Vitaminen';
+  const PHRASE_KEYS = [['fettsaeure', 'Fettsäuren'], ['vitamin', 'Vitaminen']];
+  const isPhrasePart = e => ['essenz', 'essent', 'fettsaeur', 'aufnahm', 'vitamin'].some(k => keyHit(e, [k]));
+  const heftCell = (nu, r) => r === 'food' ? nu.food.join(', ') : r === 'pct' ? nu.pct : nu.fn.join(', ');
+  const splitEntries = t => String(t).replace(/(haupt)\s*[-–]\s*/gi, '$1-').split(/[,;\n/]+|\s+und\s+|\s+sowie\s+|\s[-–•]\s/i)
+    .map(s => s.replace(/^[\s\-–•.]+|[\s\-–.]+$/g, '').trim()).filter(Boolean);
+  function checkCell(nu, r, text) {
+    const out = { ok: false, missing: [], bad: [], notes: [], extra: [] };
+    if (!String(text).trim()) { out.missing.push(heftCell(nu, r)); return out; }
+    if (r === 'pct') {
+      const ns = (String(text).match(/\d+/g) || []).map(Number);
+      out.ok = ns.length === 2 && nu.num.every(x => ns.includes(x));
+      if (!out.ok) { const o = NUTR.find(x => x !== nu && x.num.every(v => ns.includes(v))); out.bad.push({ e: text.trim(), hint: o ? `${o.pct} steht ${o.dat}.` : 'Diese Zahlen stehen so nicht im Heft.' }); }
+      return out;
+    }
+    const found = new Set();
+    // "kein …" / "nicht …" is never what the table says
+    const entries = splitEntries(text).filter(e => { if (!negated(e)) return true; out.bad.push({ e, hint: 'Im Heft steht das ohne „kein“ oder „nicht“.' }); return false; });
+    const items = r === 'food' ? nu.food.map(f => ({ name: f, syn: FOOD_SYN[f] })) : nu.fn.filter(f => f !== PHRASE).map(f => ({ name: f, syn: FN_SYN[f] }));
+    const hasPhrase = r === 'fn' && nu.fn.includes(PHRASE);
+    if (hasPhrase) {
+      const pos = entries.join(', '), words = norm(pos).split(' ');
+      const ms = PHRASE_KEYS.map(([k, w]) => keyMatch(pos, [k], w));
+      const full = words.some(w => w.startsWith('essenz')) && words.includes('aufnahme');
+      if (ms.every(m => m.hit)) { found.add(PHRASE); if (!full || ms.some(m => !m.exact)) out.notes.push(`So schreibt man es: ${PHRASE}`); }
+      else if (ms.some(m => m.hit)) out.notes.push(`Im Heft ist das ein Punkt: „${PHRASE}“`);
+    }
+    entries.forEach(e => {
+      if (hasPhrase && isPhrasePart(e)) {
+        // keep what is written in front of or behind the phrase ("Energielieferant Baustoff essenzielle Fettsäuren …")
+        const ts = e.split(/\s+/), idx = ts.map((t, i) => isPhrasePart(t) ? i : -1).filter(i => i >= 0);
+        e = [...ts.slice(0, idx[0]), ...ts.slice(idx[idx.length - 1] + 1)].join(' ').replace(/(\s+|^)((für|fuer|die|von)(\s+|$))+$/i, '').trim();
+        if (!e || !isContent(e)) return;
+      }
+      const n = norm(e);
+      if (r === 'fn' && nu.k !== 'kh' && n.split(' ').some(w => w.startsWith('haupt'))) { out.bad.push({ e, hint: '„Haupt-Energielieferant“ steht nur bei den Kohlenhydraten.' }); return; }
+      const hits = items.filter(it => synHit(n, it.syn));
+      if (hits.length) {
+        hits.forEach(it => {
+          found.add(it.name);
+          const exact = it.syn.includes(n) || n.split(' ').some(w => it.syn.includes(w));
+          const tok = e.split(/\s+/).find(t => synHit(norm(t), it.syn)) || e.trim();
+          const first = tok[0] || '';
+          if (!exact || (first.toLowerCase() !== first.toUpperCase() && first === first.toLowerCase())) out.notes.push(`So schreibt man es: ${it.name}`);
+        });
+        return;
+      }
+      if (r === 'food') {
+        const other = Object.keys(FOOD_SYN).find(f => synHit(n, FOOD_SYN[f]));
+        if (other) { out.bad.push({ e, hint: `Steht im Heft ${joinUnd(NUTR.filter(x => x.food.includes(other)).map(x => x.dat))}.` }); return; }
+      } else {
+        if (isPhrasePart(e)) { out.bad.push({ e, hint: 'Das steht nur bei den Fetten.' }); return; }
+        if (synHit(n, FN_SYN.Baustoff)) { out.bad.push({ e, hint: '„Baustoff“ steht nur bei den Eiweißen und den Fetten.' }); return; }
+        if (synHit(n, FN_SYN.Energielieferant)) { out.bad.push({ e, hint: 'Bei den Kohlenhydraten steht „Haupt-Energielieferant“.' }); return; }
+      }
+      out.extra.push(e);
+    });
+    out.missing = [...items.map(it => it.name), ...(hasPhrase ? [PHRASE] : [])].filter(x => !found.has(x));
+    out.ok = !out.missing.length && !out.bad.length;
+    return out;
+  }
+  function cellFb(res, nu, r) {
+    const lines = [res.ok ? `<span class="ok-t">✓ Richtig</span>` : `<span><span class="no-t">✗</span> Im Heft: <strong>${esc(heftCell(nu, r))}</strong></span>`];
+    const total = r === 'food' ? nu.food.length : nu.fn.length;
+    if (!res.ok && res.missing.length && res.missing.length < total && r !== 'pct') lines.push(`<span>Fehlt: ${esc(res.missing.join(', '))}</span>`);
+    res.bad.forEach(b => lines.push(`<span>„${esc(b.e)}“: ${esc(b.hint)}</span>`));
+    res.notes.forEach(t => lines.push(`<span class="spellnote">${esc(t)}</span>`));
+    res.extra.forEach(x => lines.push(`<span class="muted">„${esc(x)}“ steht so nicht im Heft.</span>`));
+    return `<div class="cres">${lines.join('')}</div>`;
+  }
+  function renderTable(q, card) {
+    const a = q.answer;
+    const cols = NUTR.map(nu => `<div class="tcol"><h4>${esc(nu.name)}</h4>${TROWS.map(([r, lab]) => {
+      const key = `${nu.k}-${r}`, res = a?.cells[key], cls = res ? (res.ok ? 'ok' : 'no') : '';
+      const attrs = `class="tin ${cls}" data-tin="${key}" ${a ? 'disabled' : ''} autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"`;
+      const input = r === 'pct' ? `<input type="text" ${attrs} value="${esc(q.vals[key] || '')}">` : `<textarea ${attrs} rows="2">${esc(q.vals[key] || '')}</textarea>`;
+      return `<label>${esc(lab)}${input}</label>${res ? cellFb(res, nu, r) : ''}`;
+    }).join('')}</div>`).join('');
+    const actions = a ? '' : `<div class="stack" style="gap:8px"><span class="label">Prüfen: Wie sicher bist du?</span><div class="options two"><button class="btn" data-act="tabCheck" data-arg="1">Ganz sicher</button><button class="btn ghost" data-act="tabCheck" data-arg="0">Eher geraten</button></div><button class="linkbtn" data-act="tabCheck" data-arg="x">Weiß ich nicht</button></div>`;
+    const nOk = a ? Object.values(a.cells).filter(c => c.ok).length : 0, nAll = NUTR.length * TROWS.length;
+    const fb = a ? `<section class="feedback ${a.ok ? '' : nOk ? 'almost' : 'no'}"><div class="verdict">${a.ok ? 'Die ganze Tabelle stimmt!' : `${nOk} von ${nAll} Feldern richtig.`}</div>${a.ok ? '' : `<p>So steht die Tabelle im Heft:</p>${nutrTableHtml()}`}${whenLine(a.r)}<div class="row spread">${speakBtn(sayNutr().split(' Eiweiße und Fette werden')[0], 'Tabelle vorlesen')}${nextBtn()}</div></section>` : '';
+    return `
+      <section class="sheet prompt"><span class="label">${esc(qLabel())} · aus dem Kopf</span><div class="question">${esc(card.prompt)}</div>${a ? '' : speakBtn(card.prompt)}</section>
+      <section class="sheet stack"><p class="muted small">Schreib in jedes Feld, was im Heft steht. Mehrere Wörter trennst du mit Komma. Kleine Tippfehler sind kein Problem, du siehst dann, wie man es schreibt.</p><div class="tgrid">${cols}</div>${actions}</section>
+      ${fb}`;
+  }
+
   function renderResult() {
     const r = round;
     const real = r.log.filter(l => !l.retry);
@@ -1419,17 +1809,17 @@
     const okN = real.filter(l => l.ok).length;
     let vid = '';
     if (r.kind === 'video') {
-      const g = P.vid.v1?.guess;
-      if (g !== undefined) vid = `<section class="sheet stack"><span class="label">Und dein Tipp vor dem Video?</span><p>Du hast „<strong>${esc(VIDEO.pre.options[g])}</strong>“ getippt. ${g === VIDEO.pre.correct ? 'Das war richtig!' : `Richtig ist „<strong>${esc(VIDEO.pre.options[VIDEO.pre.correct])}</strong>“.`}</p>${heftQuote(MERKE)}</section>`;
+      const V = VIDEOS[ST[r.vn].video], g = P.vid[V.id]?.guess;
+      if (g !== undefined) vid = `<section class="sheet stack"><span class="label">Und dein Tipp vor dem Video?</span><p>Du hast „<strong>${esc(V.pre.options[g])}</strong>“ getippt. ${g === V.pre.correct ? 'Das war richtig!' : `Richtig ist „<strong>${esc(V.pre.options[V.pre.correct])}</strong>“.`}</p>${heftQuote(V.heft)}</section>`;
     }
     const closed = (r.closed || []).map(k => k === 1
-      ? '<p><strong>Runde 1 ist geschafft.</strong> Jetzt Pause und gut schlafen. Runde 2 öffnet morgen früh.</p>'
+      ? `<p><strong>Runde 1 ist geschafft.</strong> ${r2Open() ? 'Runde 2 ist schon offen.' : 'Jetzt Pause und gut schlafen. Runde 2 öffnet morgen früh.'}</p>`
       : k === 2 ? '<p><strong>Runde 2 ist geschafft.</strong> Runde 3 (Probe-Ex und letzter Check) machst du am besten kurz vor der Ex.</p>'
         : '<p><strong>Runde 3 ist geschafft.</strong> Lies vor der Ex nur noch einmal den Lernzettel. Viel Erfolg!</p>').join('');
     const s = r.st;
+    const nx = nextStation();
     const nextAct = r.kind === 'abruf' ? `<button class="btn" data-act="path" data-arg="anwenden">Weiter: Anwenden</button>`
-      : r.kind === 'anwenden' && nextStation() ? `<button class="btn" data-act="${nextStation() === 1 ? 'openVideo' : 'station'}" data-arg="${nextStation()}">Weiter: ${esc(ST[nextStation()].title)}</button>`
-        : r.kind === 'video' && nextStation() ? `<button class="btn" data-act="station" data-arg="${nextStation()}">Weiter: ${esc(ST[nextStation()].title)}</button>`
+      : (r.kind === 'anwenden' || r.kind === 'video') && nx ? `<button class="btn" data-act="${goAct(nx)}" data-arg="${nx}">Weiter: ${esc(ST[nx].title)}</button>`
           : r.kind === 'r3' && !R(3).probe ? '<button class="btn" data-act="probe">Weiter: Probe-Ex</button>' : '';
     const title = { abruf: 'Abrufen geschafft', anwenden: 'Anwenden geschafft', video: 'Video-Fragen geschafft', r2: 'Runde 2 geschafft', r3: 'Letzter Check geschafft', free: 'Üben geschafft' }[r.kind];
     const backAct = s ? `data-act="station" data-arg="${s}"` : 'data-act="home"';
@@ -1445,12 +1835,14 @@
       <div class="row center">${nextAct}<button class="btn ${nextAct ? 'ghost' : ''}" ${backAct}>${s ? 'Zur Station' : 'Zum Plan'}</button>${s ? '<button class="btn ghost" data-act="home">Zum Plan</button>' : ''}</div>`;
   }
 
-  // ---------- Notes (complete page 2) ----------
+  // ---------- Notes (pages 1 to 3, without the digestion picture) ----------
   function zettelSections() {
     return [
+      ['Seite 1: Nährstoffe', `${nutrTableHtml()}${koerperHtml()}${verbindungHtml()}`, `${sayNutr()} Kohlenhydrate, Fette und Proteine heißen zusammen Makronährstoffe. Die Proteine sind die Eiweiße aus der Tabelle.`],
       [HEAD, `<div class="merk"><span class="label">Merke</span>${esc(MERKE1)}<br>${esc(MERKE2)}</div>`, MERKE],
       ['2.1 Die Zellatmung', `${cellFigure()}<span class="label">Wortgleichung</span>${eqHtml()}`, `${BILD} Wortgleichung: ${GLEICHUNG}. Darunter ein Blitz: Energie.`],
       ['2.2 Ernährung und Verdauung', mindHtml(), `a) Unsere Nahrung. Linker Kasten: ${LINKS.props.join(', ')}, gleich ${LINKS.name}: ${LINKS.items.join(', ')}. Rechter Kasten: ${RECHTS.props.join(', ')}: ${RECHTS.items.join(', ')}.`],
+      ['Seite 3: Teilchenmodelle', `${teilchenHtml()}${zerlegHtml()}<p class="muted small">${esc(VERD_LATER)}</p>`, `${SAY_TEILCHEN} Anwendung: ${ZERL_MUSTER}`],
       ['Rückblick: Zellen', `${rueckHtml()}<p class="muted small">Steht in deinem früheren Heft zu den Zellen, nicht auf dieser Seite.</p>`, `Aus deinem früheren Heft: ${RUECK.join('. ')}.`]
     ];
   }
@@ -1458,7 +1850,7 @@
     const secs = zettelSections();
     return `
       <div class="qbar">${closeBtn()}<h2 style="flex:1">Lernzettel</h2><button class="btn ghost small noprint" data-act="print">Drucken</button></div>
-      <p class="muted">Die ganze Heftseite vom 8.12., sauber abgeschrieben. Das Bild ist selbst nachgezeichnet. Tipp: Lies alles einmal laut, deck es dann ab und sag es auswendig.</p>
+      <p class="muted">Die Heftseiten 1 bis 3, sauber abgeschrieben. Die Bilder sind selbst nachgezeichnet. ${esc(VERD_LATER)} Tipp: Lies alles einmal laut, deck es dann ab und sag es auswendig.</p>
       <nav class="toc">${secs.map(([t], i) => `<a href="#z${i}">${esc(t)}</a>`).join('')}</nav>
       ${secs.map(([t, body, say], i) => `<section class="sheet stack notes" id="z${i}"><h2>${esc(t)}</h2>${body}${speakBtn(`${t}. ${say}`)}</section>`).join('')}
       <div class="row center noprint"><button class="btn" data-act="home">Zum Plan</button></div>`;
@@ -1471,13 +1863,110 @@
     const parts = n.split(/ pfeil | ergibt | ergeben | wird zu | werden zu | entsteht | entstehen /);
     return { l: parts[0] || '', r: parts.slice(1).join(' ') };
   }
+  // Answers about Kohlenhydrate, Eiweiße and Fette: which words belong to which nutrient (whole text if no name is written).
+  // A sentence with one nutrient name belongs to it, wherever the name stands. With several names the words after each
+  // name count ("Kohlenhydrate: …, Eiweiße: …"), or the words before it if the sentence starts with them ("55-60 % Kohlenhydrate, …").
+  // Names joined only by "und" share their words ("Eiweiße und Fette: Energielieferant").
+  const HEADS = { kh: ['kohlenhydrat', 'kohlehydrat'], ei: ['eiweiss', 'eiweis', 'protein'], fe: ['fett'] };
+  const SEG_FILL = new Set(['und', 'oder', 'sowie', 'auch', 'in', 'im', 'die', 'der', 'das', 'den', 'dem', 'sind', 'ist', 'haben', 'hat', 'bei', 'fuer', 'mit', 'z', 'b', 'zb']);
+  const headOf = w => { const n = norm(w).split(' ')[0] || ''; return n.startsWith('fettsaeur') ? null : Object.keys(HEADS).find(x => HEADS[x].some(p => n.startsWith(p))) || null; };
+  const isContent = w => norm(w).split(' ').some(t => t && !SEG_FILL.has(t));
+  function nutrSegs(text) {
+    const seg = { kh: [], ei: [], fe: [] };
+    const sents = String(text).split(/[.;!?\n]+/).map(s => s.split(/\s+/).filter(Boolean)).filter(s => s.length);
+    let any = false, last = null, carry = [];
+    sents.forEach(raw => {
+      const ws = carry.concat(raw);
+      const heads = ws.map((w, i) => [headOf(w), i]).filter(([h]) => h);
+      if (!heads.length) { if (last) last.forEach(h => seg[h].push(...ws)); carry = []; return; }
+      if (!ws.some(w => !headOf(w) && isContent(w))) { carry = ws; return; }
+      carry = [];
+      any = true;
+      const kinds = [...new Set(heads.map(([h]) => h))];
+      if (kinds.length === 1) { seg[kinds[0]].push(...ws); last = kinds; return; }
+      const pre = ws.slice(0, heads[0][1]).some(isContent), post = ws.slice(heads[heads.length - 1][1] + 1).some(isContent);
+      const before = pre && !post;
+      const parts = heads.map(([h, i], j) => {
+        const from = before ? (j ? heads[j - 1][1] + 1 : 0) : i, to = before ? i + 1 : (j < heads.length - 1 ? heads[j + 1][1] : ws.length);
+        return { h, ws: ws.slice(from, to) };
+      });
+      let group = [];
+      const order = before ? parts.slice().reverse() : parts;
+      order.forEach(p => {
+        group.push(p.h);
+        if (!p.ws.some(w => !headOf(w) && isContent(w))) return;
+        group.forEach(h => seg[h].push(...p.ws));
+        group = [];
+      });
+      last = [parts[parts.length - 1].h];
+    });
+    if (carry.length) carry.forEach(w => { const h = headOf(w); if (h) seg[h].push(w); });
+    return any ? seg : null;
+  }
+  function segOf(text, k) {
+    const seg = nutrSegs(text);
+    return seg ? seg[k].join(' ') : String(text);
+  }
+  // src: "Fette → Depotfett" — the keyword must belong to the right starting substance. Looks for the nearest substance before it
+  // in the same part of the sentence (else after it, else in earlier parts). Words after "zu", "in" or "körpereigen…" are results, not starting substances.
+  // Two different substances joined by "und" ("Mehrfachzucker und Eiweiße werden in …") cannot be told apart: counts.
+  function srcHit(text, keys, mine, other) {
+    const parts = String(text).split(/[.;,\n]+/).map(s => norm(s).split(' ').filter(Boolean));
+    const kind = (ws, j) => {
+      const w = ws[j];
+      if (/^(zu|zum|zur|in)$/.test(ws[j - 1] || '') || (ws[j - 1] || '').startsWith('koerpereigen')) return '';
+      return mine.some(k => wordHit(w, k)) ? 'm' : other.some(k => wordHit(w, k)) ? 'o' : '';
+    };
+    const isKey = w => keys.some(k => wordHit(w, k));
+    const decide = (ws, j) => {
+      const a = kind(ws, j);
+      if (ws[j - 1] === 'und' && j >= 2) { const b = kind(ws, j - 2); if (b && b !== a) return true; }
+      return a === 'm';
+    };
+    return parts.some((ws, p) => ws.some((w, i) => {
+      if (!isKey(w)) return false;
+      for (let j = i - 1; j >= 0; j--) if (kind(ws, j)) return decide(ws, j);
+      for (let j = i + 1; j < ws.length; j++) if (kind(ws, j)) return decide(ws, j);
+      for (let q = p - 1; q >= 0; q--) for (let j = parts[q].length - 1; j >= 0; j--) if (kind(parts[q], j)) return decide(parts[q], j);
+      return true;
+    }));
+  }
+  // anchor: "viele → Mehrfachzucker, zwei → Zweifachzucker, eins → Einfachzucker". Only checked if the part of the sentence names a number;
+  // the nearest number word before the keyword decides (else the one after it). "ein" directly before the keyword is an article.
+  const ANCHORS = { viel: w => w.startsWith('viel') || w === 'mehrere', zwei: w => w === 'zwei' || w === '2' || w === 'zweien', ein: w => ['ein', 'eins', 'einem', 'einer', 'einen', '1'].includes(w) || w.startsWith('einzel') || w.startsWith('einzig') };
+  function anchorHit(text, keys, want) {
+    const parts = String(text).split(/[.;,\n]+/).map(s => norm(s).split(' ').filter(Boolean));
+    const isKey = w => keys.some(k => wordHit(w, k));
+    const anc = (ws, j, i) => (j === i - 1 && ['ein', 'einen', 'einem', 'einer'].includes(ws[j])) ? '' : Object.keys(ANCHORS).find(a => ANCHORS[a](ws[j])) || '';
+    let seen = false;
+    const ok = parts.some(ws => ws.some((w, i) => {
+      if (!isKey(w)) return false;
+      seen = true;
+      for (let j = i - 1; j >= 0; j--) { const a = anc(ws, j, i); if (a) return a === want; }
+      for (let j = i + 1; j < ws.length; j++) { const a = anc(ws, j, i); if (a) return a === want; }
+      return true;
+    }));
+    return ok || !seen;
+  }
   // Returns { hit, note }: hit = keyword found (only a hint, never pre-ticked), note = spelling hint
   function autoCrit(c, val) {
+    if (c.seg) {
+      const r = autoCritSeg(c, segOf(val, c.seg));
+      if (c.seg === 'kh' && norm(val).split(' ').some(w => w.startsWith('kohlehydrat'))) r.note = 'So schreibt man es: Kohlenhydrate';
+      return r;
+    }
+    return autoCritSeg(c, val);
+  }
+  function autoCritSeg(c, val) {
+    if (c.nums) { const ns = (String(val).match(/\d+/g) || []).map(Number); return { hit: c.nums.every(x => ns.includes(x)) }; }
+    if (c.min) return { hit: c.k.filter(k => keyHit(val, [k])).length >= c.min };
     if (c.auto === 'eqL') { const { l } = eqSides(val); return { hit: keyHit(l, ['traubenzucker']) && keyHit(l, ['sauerstoff']) }; }
     if (c.auto === 'eqR') { const { r } = eqSides(val); return { hit: keyHit(r, ['kohlenstoffdioxid', 'kohlendioxid', 'co2']) && keyHit(r, ['wasser']) }; }
     const n = norm(val);
     if ((c.bad || []).some(b => n.split(' ').some(w => w.startsWith(b)))) return { hit: false, note: `So schreibt man es: ${c.w} (mit ll)` };
     if (c.pair && !pairHit(val, ...c.pair)) return { hit: false };
+    if (c.src && !srcHit(val, c.k, ...c.src)) return { hit: false };
+    if (c.anchor && !anchorHit(val, c.k, c.anchor)) return { hit: false };
     const parts = c.neg ? clauses(val).filter(cl => !negated(cl)) : [val];
     const ms = c.all ? c.k.map(k => parts.map(p => keyMatch(p, [k], c.w)).find(m => m.hit)) : [parts.map(p => keyMatch(p, c.k, c.w)).find(m => m.hit)];
     if (!ms.every(Boolean)) return { hit: false };
@@ -1492,14 +1981,14 @@
     const head = `<div class="qbar">${closeBtn('home', 'Probe-Ex beenden')}<div class="track" aria-label="Aufgabe ${pr.idx + 1} von ${pr.ids.length}">${pr.ids.map((_, i) => `<span class="${i < pr.idx ? 'ok' : i === pr.idx ? 'now' : ''}"></span>`).join('')}</div></div>`;
     if (pr.phase === 'write') {
       return `${head}
-        <section class="sheet prompt"><span class="label">Probe-Ex · Aufgabe ${pr.idx + 1} von ${pr.ids.length}</span><div class="question">${esc(p.q)}</div>${speakBtn(p.q)}</section>
+        <section class="sheet prompt"><span class="label">Probe-Ex · Aufgabe ${pr.idx + 1} von ${pr.ids.length}</span><div class="question">${esc(p.q)}</div>${p.fig ? p.fig() : ''}${speakBtn(p.q)}</section>
         <section class="sheet stack"><label class="stack" style="gap:6px"><span class="label">Deine Antwort</span><textarea class="tin" data-pin="${p.id}" rows="5" spellcheck="true">${esc(val)}</textarea></label>
         <div class="row spread"><button class="linkbtn" data-act="prShow">Weiß ich nicht</button><button class="btn" data-act="prShow">Fertig: Erwartungshorizont</button></div></section>`;
     }
     const chk = pr.checks[p.id];
     const pts = chk.filter(Boolean).length;
     return `${head}
-      <section class="sheet stack"><span class="label">Aufgabe ${pr.idx + 1}</span><h3>${esc(p.q)}</h3><span class="label">Deine Antwort</span><div class="yours">${val.trim() ? esc(val) : '<span class="muted">(nichts geschrieben)</span>'}</div></section>
+      <section class="sheet stack"><span class="label">Aufgabe ${pr.idx + 1}</span><h3>${esc(p.q)}</h3>${p.fig ? p.fig() : ''}<span class="label">Deine Antwort</span><div class="yours">${val.trim() ? esc(val) : '<span class="muted">(nichts geschrieben)</span>'}</div></section>
       <section class="sheet stack"><h3>Erwartungshorizont</h3>
         <p class="muted small">Hake selbst an, was in deiner Antwort richtig steht. „Stichwort gefunden“ heißt nur: Das Wort kommt vor. Ob dein Satz stimmt, entscheidest du. Sei ehrlich, das hilft dir am meisten.</p>
         ${p.crit.map((c, i) => { const f = (pr.found[p.id] || [])[i] || {}; return `<button class="critbtn" data-act="prCheck" data-arg="${i}" aria-pressed="${!!chk[i]}"><span class="box" aria-hidden="true">${chk[i] ? '✓' : ''}</span><span>${esc(c.t)}${f.hit || f.note ? `<span class="found">${f.hit ? 'Stichwort gefunden' : ''}${f.hit && f.note ? ' · ' : ''}${f.note ? `<span class="spellnote">${esc(f.note)}</span>` : ''}</span>` : ''}</span></button>`; }).join('')}
@@ -1529,13 +2018,13 @@
     const selfStats = Object.values(P.self).reduce((s, v) => ({ h: s.h + (v.h || 0), t: s.t + (v.t || 0), f: s.f + (v.f || 0) }), { h: 0, t: 0, f: 0 });
     const stRows = STATIONS.map(s => {
       const cs = stCards(s.n), p = pathOf(s.n);
-      const path = s.n === 1 ? (P.vid.v1?.quiz ? '✓' : '–') : ['e', 'a', 'w'].map(k => p[k] ? '✓' : '–').join(' ');
-      return `<tr><td>${s.n}. ${esc(s.title)}</td><td>${s.n === 1 ? '' : starHtml(s.n)}</td><td>${path}</td><td class="num">${cs.filter(k => sicher(k.id)).length}/${cs.length}</td></tr>`;
+      const path = s.video ? (vidOf(s.n).quiz ? '✓' : '–') : ['e', 'a', 'w'].map(k => p[k] ? '✓' : '–').join(' ');
+      return `<tr><td>${s.n}. ${esc(s.title)}</td><td>${s.video ? '' : starHtml(s.n)}</td><td>${path}</td><td class="num">${cs.filter(k => sicher(k.id)).length}/${cs.length}</td></tr>`;
     }).join('');
     const rRow = k => {
       const r = R(k), plan = r.plan || [];
-      const state = r.end ? `fertig ${fmtWhen(r.end)}` : r.start ? `läuft seit ${fmtWhen(r.start)}` : (k === 1 || (k === 2 ? r2Open() : r3Open())) ? 'offen' : 'gesperrt';
-      const prog = k === 1 ? `${STATIONS.filter(s => stDone(s.n)).length}/4 Schritte` : k === 2 ? (r.start ? `${plan.filter(id => answeredIn(id, 2)).length}/${plan.length} Karten` : '–') : (r.start ? `Probe ${r.probe ? '✓' : '–'}, Check ${plan.filter(id => answeredIn(id, 3)).length}/${plan.length}` : '–');
+      const state = k === 1 && r.end && !r1Done() ? `fertig ${fmtWhen(r.end)} (alte Version), neu dazu: ${STATIONS.filter(s => !stDone(s.n)).length} Schritte` : r.end ? `fertig ${fmtWhen(r.end)}` : r.start ? `läuft seit ${fmtWhen(r.start)}` : (k === 1 || (k === 2 ? r2Open() : r3Open())) ? 'offen' : 'gesperrt';
+      const prog = k === 1 ? `${STATIONS.filter(s => stDone(s.n)).length}/${STATIONS.length} Schritte` : k === 2 ? (r.start ? `${plan.filter(id => answeredIn(id, 2)).length}/${plan.length} Karten` : '–') : (r.start ? `Probe ${r.probe ? '✓' : '–'}, Check ${plan.filter(id => answeredIn(id, 3)).length}/${plan.length}` : '–');
       const unlock = k > 1 && !(k === 2 ? r2Open() : r3Open()) ? `<button class="btn ghost small" data-act="unlock" data-arg="${k}">Jetzt freischalten</button>` : '';
       return `<tr><td>Runde ${k}</td><td>${esc(state)}</td><td>${esc(prog)}</td><td>${unlock}</td></tr>`;
     };
@@ -1544,7 +2033,6 @@
       const x = P.c[c.id];
       return `<tr><td>${esc(c.title)}</td><td>${sicher(c.id) ? '<strong>sicher</strong>' : x ? (x.lastOk ? 'einmal richtig' : 'zuletzt falsch') : '–'}</td><td class="num">${(x?.ok || []).join(', ') || '–'}</td><td class="num">${x?.w || 0}</td></tr>`;
     }).join('')).join('');
-    const v = P.vid.v1 || {};
     const reset = resetAsk
       ? `<div class="confirm"><strong>Wirklich den ganzen Fortschritt löschen?</strong><span>Alle Karten, Runden, Selbstbewertungen, der Video-Tipp und die Probe-Ex-Ergebnisse werden gelöscht. Das Ex-Datum bleibt. Das lässt sich nicht rückgängig machen.</span><div class="row"><button class="btn" data-act="resetYes">Ja, alles löschen</button><button class="btn ghost" data-act="resetNo">Abbrechen</button></div></div>`
       : `<button class="btn ghost" data-act="resetAsk">Fortschritt zurücksetzen</button>`;
@@ -1587,11 +2075,12 @@
       </section>
       <section class="sheet stack">
         <span class="label">Hinweise zum Inhalt</span>
-        <p class="note">Nur Heftseite 2 vom 8.12. (Merke, 2.1 Zellatmung, 2.2 a) Unsere Nahrung). Die Nährstoff-Tabelle (Seite 1) und Teilchenmodelle und Verdauungsorgane (Seite 3) sind bewusst nicht enthalten.</p>
-        <p class="note">Heftinhalt wörtlich, nur Tippfehler korrigiert (u. a. „Balaststoffe“ → „Ballaststoffe“). Fragen mit „Anwendung“ und die Musterlösungen stehen so nicht im Heft, sind aber mit dem Heftwissen lösbar. Der Rückblick „Kraftwerke der Zelle“ stammt aus dem früheren Heft zu den Zellen.</p>
+        <p class="note">Heftseiten 1 bis 3: Nährstoff-Tabelle mit körpereigenen Stoffen (Seite 1), Merke, 2.1 Zellatmung und 2.2 a) Unsere Nahrung (Seite 2 vom 8.12.), Blatt Teilchenmodelle (Seite 3). Die Abbildung zum Verdauungssystem (Seite 3, Nr. 1–11) ist bewusst noch nicht enthalten: Sie war Hausaufgabe und wird nach der Besprechung im Unterricht nachgereicht.</p>
+        <p class="note">Heftinhalt wörtlich, nur Tippfehler korrigiert (u. a. „Balaststoffe“ → „Ballaststoffe“, „öle“ → „Öle“, „Körpereigene“ → „körpereigene“, „Haupt - Energie.-lieferant“ → „Haupt-Energielieferant“, „empfohlen Menge“ → „empfohlene Menge“, „für Aufnahmen“ → „für die Aufnahme“). Fragen mit „Anwendung“ und die Musterlösungen stehen so nicht im Heft, sind aber mit dem Heftwissen lösbar. Der Rückblick „Kraftwerke der Zelle“ stammt aus dem früheren Heft zu den Zellen.</p>
+        <p class="note">Fisch steht in der Tabelle bei Eiweißen und bei Fetten, beides zählt. „Proteine“ (Seite 2) und „Eiweiße“ (Seite 1) zählen gegenseitig, mit Hinweis auf das Heftwort. Die Prozentwerte stehen so im Heft; heutige Empfehlungen der DGE sind etwas anders formuliert (siehe README).</p>
         <p class="note">Das Zellbild ist selbst gezeichnet. Auf der Ausgangsseite ist bewusst kein Organ eingezeichnet; wohin Wasser und Kohlenstoffdioxid danach gehen, wird nicht abgefragt.</p>
       </section>
-      <section class="sheet stack"><span class="label">Video</span><div>${esc(VIDEO.title)}: ${v.watched ? 'angeschaut' : 'noch nicht angeschaut'}${v.guess !== undefined ? `, Tipp vorher „${esc(VIDEO.pre.options[v.guess])}“ (${v.guess === VIDEO.pre.correct ? 'richtig' : 'falsch'})` : ''}${v.quiz ? ', Fragen beantwortet' : ''}.</div><div class="muted small">Datei: videos/${VIDEO.file}.mp4. Fehlt sie, zeigt der Ex-Trainer „Video folgt bald“.</div></section>
+      <section class="sheet stack"><span class="label">Videos</span>${Object.values(VIDEOS).map(V => { const v = P.vid[V.id] || {}; return `<div>${esc(V.title)}: ${v.watched ? 'angeschaut' : 'noch nicht angeschaut'}${v.guess !== undefined ? `, Tipp vorher „${esc(V.pre.options[v.guess])}“ (${v.guess === V.pre.correct ? 'richtig' : 'falsch'})` : ''}${v.quiz ? ', Fragen beantwortet' : ''}. <span class="muted small">Datei: videos/${esc(V.file)}.mp4</span></div>`; }).join('')}<div class="muted small">Fehlt eine Datei, zeigt der Ex-Trainer „Video folgt bald“.</div></section>
       <section class="sheet stack">
         <span class="label">Alle Karten</span>
         <div class="tablewrap"><table><thead><tr><th>Karte</th><th>Status</th><th style="text-align:right">Richtig in Runde</th><th style="text-align:right">Fehler</th></tr></thead><tbody>${allRows}</tbody></table></div>
@@ -1644,7 +2133,7 @@
     quit: () => {
       const r = round;
       round = null;
-      if (r?.kind === 'video') { vd = { step: 'watch' }; show('video'); }
+      if (r?.kind === 'video') { vd = { n: r.vn, step: 'watch' }; show('video'); }
       else if (r?.st) { st = r.st; show('station'); }
       else show('home');
     },
@@ -1685,9 +2174,10 @@
       const q = round.q;
       if (!q.sel || q.done) return;
       const card = CARD[q.sel];
-      const ok = card.zone === z;
+      const ok = zonesOf(card).includes(z);
       const r = log(card.id, ok);
       q.placed[card.id] = ok ? 'ok' : 'help';
+      q.where[card.id] = ok ? z : zonesOf(card)[0];
       q.fb = { ok, id: card.id, r };
       q.sel = q.order.find(id => !q.placed[id]) || null;
       if (q.ids.every(id => q.placed[id])) return finishItem(q.ids.every(id => q.placed[id] === 'ok'));
@@ -1723,6 +2213,40 @@
       q.slots[k] = i;
       render();
     },
+    mToggle: i => {
+      const q = round.q;
+      if (q.answer) return;
+      i = Number(i);
+      q.sel = q.sel.includes(i) ? q.sel.filter(x => x !== i) : [...q.sel, i];
+      render();
+    },
+    mCheck: v => {
+      const q = round.q;
+      if (q.answer || !q.sel.length) return;
+      const ok = q.sel.length === q.right.length && q.right.every(i => q.sel.includes(i));
+      const r = log(q.ids[0], ok, { sure: v === '1' });
+      q.answer = { ok, r };
+      finishItem(ok);
+    },
+    cut: i => {
+      const q = round.q;
+      if (q?.type !== 'cut' || q.answer) return;
+      i = Number(i);
+      if (!q.cuts.includes(i)) q.cuts.push(i);
+      render();
+      if (q.cuts.length >= CHAIN_N[CARD[q.ids[0]].chain] - 1) document.querySelector('.options')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+    },
+    tabCheck: arg => {
+      const q = round.q;
+      if (q.answer) return;
+      document.querySelectorAll('[data-tin]').forEach(el => { q.vals[el.dataset.tin] = el.value; });
+      const cells = {};
+      NUTR.forEach(nu => TROWS.forEach(([r]) => { cells[`${nu.k}-${r}`] = checkCell(nu, r, arg === 'x' ? '' : q.vals[`${nu.k}-${r}`] || ''); }));
+      const ok = arg !== 'x' && Object.values(cells).every(c => c.ok);
+      const r = log(q.ids[0], ok, arg === 'x' ? {} : { sure: arg === '1' });
+      q.answer = { cells, ok, r };
+      finishItem(ok);
+    },
     eqSlot: k => { const q = round.q; if (q.res) return; q.slots[Number(k)] = null; render(); },
     eqCheck: () => {
       const q = round.q, card = CARD[q.ids[0]];
@@ -1733,9 +2257,9 @@
       finishItem(ok);
     },
     // video
-    openVideo: () => { const g = P.vid.v1?.guess; vd = { step: g === undefined ? 'pre' : 'watch' }; show('video'); },
-    preGuess: i => { touchR1(); P.vid.v1 = { ...(P.vid.v1 || {}), guess: Number(i) }; save(); vd.step = 'watch'; render(); },
-    videoQuiz: () => startRound('video', shuffle(CARDS.filter(c => c.video).map(c => ({ type: 'mc', ids: [c.id] })))),
+    openVideo: n => { n = ST[Number(n)]?.video ? Number(n) : 1; vd = { n, step: vidOf(n).guess === undefined ? 'pre' : 'watch' }; show('video'); },
+    preGuess: i => { touchR1(); const id = ST[vd.n].video; P.vid[id] = { ...(P.vid[id] || {}), guess: Number(i) }; save(); vd.step = 'watch'; render(); },
+    videoQuiz: () => startRound('video', shuffle(CARDS.filter(c => c.video && c.st === vd.n).map(c => ({ type: 'mc', ids: [c.id] }))), { vn: vd.n }),
     // probe
     probe: () => {
       const r3 = r3Open() && !R(3).probe;
@@ -1784,6 +2308,7 @@
     const t = e.target;
     if (t.dataset.in !== undefined && round?.q) round.q.vals[Number(t.dataset.in)] = t.value;
     if (t.dataset.pin && pr) pr.vals[t.dataset.pin] = t.value;
+    if (t.dataset.tin && round?.q?.type === 'table') round.q.vals[t.dataset.tin] = t.value;
   });
   document.addEventListener('change', e => {
     const t = e.target;
@@ -1823,6 +2348,8 @@
     }
   });
   window.addEventListener('pageshow', e => { if (e.persisted) { P = load(); render(); } });
+  // After an update with more cards: keep the hub summary in step without touching "last"
+  try { const h = JSON.parse(localStorage.getItem(HUB_KEY) || 'null'); if (h && h.total !== TOTAL) localStorage.setItem(HUB_KEY, JSON.stringify({ ...h, done: doneCount(), total: TOTAL })); } catch (e) {}
 
   render();
 </script>
