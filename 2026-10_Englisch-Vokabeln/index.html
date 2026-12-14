@@ -10,7 +10,7 @@
 <link rel="icon" href="/lernzentrale/icon.png">
 <style>:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }</style>
 <title>Vokabel-Bus</title>
-<meta name="description" content="Englisch, Vokabeln aus dem Heft: 207 Wörter und Sätze hören, nachsprechen und schreiben, dazu das Alphabet.">
+<meta name="description" content="Englisch, Vokabeln aus dem Heft: 269 Wörter und Sätze hören, nachsprechen und schreiben, dazu das Alphabet.">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -51,6 +51,8 @@
     --g-rosa: #f4a8cb;
     --g-koralle: #ef8a74;
     --g-sand: #e0b884;
+    --g-beere: #d9799b;
+    --g-petrol: #4fa3a5;
     --f-hand: 'Playpen Sans', 'Chalkboard SE', 'Comic Sans MS', cursive;
     --f-body: 'Andika', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
     --radius: 14px;
@@ -144,6 +146,7 @@
   /* Home */
   .hero { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 20px; align-items: center; }
   .bus { width: 100%; height: auto; display: block; }
+  .bus + .bus { margin-top: 10px; }
   .bus .body { fill: var(--bus); }
   .bus .roof { fill: var(--bus-dark); }
   .bus .band { fill: var(--bus-band); }
@@ -322,11 +325,14 @@
     { id: 'orte', label: 'Orte & Unterwegs', short: 'Orte', color: 'lila' },
     { id: 'unterricht', label: 'Im Unterricht', short: 'Schule', color: 'tuerkis' },
     { id: 'treffen', label: 'Treffen & Spielen', short: 'Treffen', color: 'koralle' },
-    { id: 'hobbys', label: 'Hobbys', short: 'Hobbys', color: 'sand' }
+    { id: 'hobbys', label: 'Hobbys & Schulsachen', short: 'Hobbys', color: 'sand' },
+    { id: 'schule', label: 'In der Schule', short: 'Klasse', color: 'beere' },
+    { id: 'essen', label: 'Essen & Taschengeld', short: 'Essen', color: 'petrol' }
   ];
 
   // [lesson, English, German, options] – exactly the notebook entries, spelling corrected (see README).
-  // options: say = text for the voice, ans = more accepted spellings, ok = also correct (with note), tip = hint for German → English
+  // options: say = text for the voice, ans = more accepted spellings, ok = also correct (with note), tip = hint for German → English,
+  // key = own progress key when the English text is already on another card
   const RAW = [
     ['hallo', "I'm from Greenwich.", 'Ich bin aus Greenwich.'],
     ['hallo', 'Look!', 'Schau/Schaut mal!'],
@@ -542,7 +548,71 @@
     ['hobbys', 'DVD', 'DVD'],
     ['hobbys', 'Me too.', 'Ich auch.'],
     ['hobbys', 'bike', 'Fahrrad'],
-    ['hobbys', 'silly', 'dumm; doof; albern']
+    ['hobbys', 'silly', 'dumm; doof; albern'],
+    ['hobbys', 'rule', 'Regel'],
+    ['hobbys', 'planner', 'Handbuch; Kalender'],
+    ['hobbys', 'lunch', 'Mittagessen'],
+    ['hobbys', 'cafeteria', 'Cafeteria'],
+    ['hobbys', 'money', 'Geld'],
+    ['hobbys', 'machine', 'Automat; Maschine; Apparat; Gerät'],
+    ['hobbys', 'to pay (for)', 'bezahlen', { say: 'to pay for', ans: ['to pay'] }],
+    ['hobbys', 'finger', 'Finger'],
+    ['hobbys', 'Art', 'Kunstunterricht'],
+    ['hobbys', 'to buy', 'kaufen'],
+    ['hobbys', 'sweets', 'Süßigkeiten; Bonbons'],
+    ['hobbys', 'shop', 'Geschäft; Laden'],
+    ['hobbys', 'pen', 'Füller'],
+    ['hobbys', 'pencil', 'Bleistift; Buntstift'],
+    ['hobbys', 'pencil case', 'Federmäppchen; Mäppchen', { ans: ['pencil-case', 'pencilcase'] }],
+
+    ['schule', 'exercise book', 'Übungsheft'],
+    ['schule', 'ruler', 'Lineal'],
+    ['schule', 'rubber', 'Radiergummi', { ok: ['eraser'] }],
+    ['schule', 'uniform', 'Uniform'],
+    ['schule', 'recording studio', 'Aufnahmestudio; Tonstudio'],
+    ['schule', 'tutor', 'Klassenlehrer/in'],
+    ['schule', 'classroom', 'Klassenzimmer'],
+    ['schule', 'classmate', 'Klassenkamerad/in; Mitschüler/in'],
+    ['schule', 'rubber (BE) = eraser (AE)', 'Radiergummi', { say: 'rubber, eraser', ans: ['rubber', 'eraser', 'rubber eraser'], tip: 'britisch und amerikanisch' }],
+    ['schule', 'to have got', 'besitzen; haben'],
+    ['schule', 'question', 'Frage'],
+    ['schule', 'today', 'heute'],
+    ['schule', 'schoolbag', 'Schultasche', { ans: ['school bag'] }],
+    ['schule', 'tutor group', 'Klasse (in einer englischen Schule)'],
+    ['schule', 'Good morning.', 'Guten Morgen.'],
+    ['schule', 'everyone', 'jeder; alle'],
+    ['schule', 'student', 'Schüler'],
+    ['schule', 'to call', 'nennen'],
+    ['schule', 'him', 'ihn; ihm'],
+    ['schule', 'no', 'kein/e', { key: 'no (kein/e)' }],
+    ['schule', 'I like singing and dancing.', 'Ich singe und tanze gern.'],
+    ['schule', 'to sing', 'singen'],
+    ['schule', 'to dance', 'tanzen'],
+    ['schule', 'project', 'Projekt'],
+    ['schule', 'well', 'tja; nun'],
+    ['schule', 'something', 'etwas'],
+    ['schule', 'Wait and see!', 'Warte ab!'],
+    ['schule', 'teacher', 'Lehrer/-in'],
+    ['schule', 'board', 'Tafel'],
+
+    ['essen', 'group', 'Gruppe; Klasse'],
+    ['essen', 'lots (of)', 'viel/-e; jede Menge', { say: 'lots of', ans: ['lots'] }],
+    ['essen', 'office', 'Büro'],
+    ['essen', 'grandparents', 'Großeltern'],
+    ['essen', 'talent show', 'Talentwettbewerb'],
+    ['essen', 'to send', 'schicken; senden'],
+    ['essen', 'food', 'Essen; Lebensmittel'],
+    ['essen', 'carrot', 'Karotte; Möhre'],
+    ['essen', 'pudding', 'Pudding; Nachtisch'],
+    ['essen', 'restaurant', 'Restaurant; Gaststätte'],
+    ['essen', 'pocket money', 'Taschengeld'],
+    ['essen', 'to use', 'benutzen; verwenden; gebrauchen'],
+    ['essen', 'Here you are.', 'Bitte schön.'],
+    ['essen', 'Be polite.', 'Sei/seid höflich.'],
+    ['essen', 'whose', 'wessen'],
+    ['essen', 'German students are lucky.', 'Deutsche Schüler haben Glück.'],
+    ['essen', 'lesson', 'Unterrichtsstunde; Schulstunde; Unterricht'],
+    ['essen', 'building', 'Gebäude']
   ];
 
   // Alphabet box from the notebook: [letter, IPA, memory aid]
@@ -583,7 +653,7 @@
   const PRAISE = ['Richtig!', 'Super!', 'Genau!', 'Klasse!', 'Stark!', 'Spitze!', 'Well done!', 'Great!'];
   const COMFORT = ['Nicht ganz.', 'Knapp daneben.', 'Das üben wir noch.'];
 
-  const WORDS = RAW.map(([l, en, de, o = {}], i) => ({ i, l, en, de, ...o, kind: /[.!?…]$/.test(en) ? 'sentence' : 'word' }));
+  const WORDS = RAW.map(([l, en, de, o = {}], i) => ({ i, l, en, de, key: en, ...o, kind: /[.!?…]$/.test(en) ? 'sentence' : 'word' }));
   const LESSON = Object.fromEntries(LESSONS.map(l => [l.id, l]));
   const LETTERS = ALPHABET.map(([c, ipa, tip], i) => ({ i, c, ipa, tip }));
   const TOTAL = WORDS.length + LETTERS.length;
@@ -627,8 +697,8 @@
   }
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const lvl = e => Math.min(MASTER, P.prod[e.en] || 0);
-  const recLvl = e => Math.min(MASTER, P.rec[e.en] || 0);
+  const lvl = e => Math.min(MASTER, P.prod[e.key] || 0);
+  const recLvl = e => Math.min(MASTER, P.rec[e.key] || 0);
   const mastered = e => lvl(e) >= MASTER;
   const abcLvl = l => Math.min(MASTER, P.abc[l.c] || 0);
   const letterDone = l => abcLvl(l) >= MASTER;
@@ -667,10 +737,10 @@
   }
 
   // Spaced repetition: low levels come up often, learned words return after a few days
-  const due = e => Date.now() - (P.last[e.en] || 0) > REVIEW_DAYS * DAY;
+  const due = e => Date.now() - (P.last[e.key] || 0) > REVIEW_DAYS * DAY;
   const weightProd = e => mastered(e) && due(e) ? 4 : WEIGHT[lvl(e)];
   const weightRec = e => recLvl(e) >= MASTER && due(e) ? 3 : WEIGHT[recLvl(e)];
-  const weightSaid = e => WEIGHT[Math.min(3, P.said[e.en] || 0)];
+  const weightSaid = e => WEIGHT[Math.min(3, P.said[e.key] || 0)];
   const weightLetter = l => WEIGHT[abcLvl(l)];
 
   function distractors(e, n) {
@@ -850,46 +920,41 @@
 
   // ---------- Bus ----------
   function busSVG() {
-    const units = [
-      ...LESSONS.map(l => {
-        const ws = lessonWords(l.id);
-        return { short: l.short, c: l.color, n: ws.length, done: ws.filter(mastered).length, started: ws.filter(e => lvl(e) > 0 || recLvl(e) > 0).length };
-      }),
-      { short: 'ABC', c: 'dunkelblau', n: LETTERS.length, done: LETTERS.filter(letterDone).length, started: LETTERS.filter(l => abcLvl(l) > 0).length }
-    ];
-    // Lessons fill the upper deck and the lower deck; the ABC sits in the wide front window under the destination sign.
-    // The bus gets longer when more lessons come in.
-    const k = units.length - 1, low = Math.floor(k / 2), up = k - low;
-    const W = 70, F = 98, G = 10, H = 62, X0 = 34;
-    const inner = Math.max(up * W + (up - 1) * G, low * (W + G) + F);
-    const R = X0 + inner, bodyR = R + 14, VW = bodyR + 14;
-    const gapUp = up > 1 ? (inner - up * W) / (up - 1) : 0;
-    const gapLow = low > 1 ? (inner - F - G - low * W) / (low - 1) : 0;
-    const pos = [
-      ...Array.from({ length: up }, (_, i) => [X0 + i * (W + gapUp), 40, W]),
-      ...Array.from({ length: low }, (_, i) => [X0 + i * (W + gapLow), 128, W]),
-      [R - F, 128, F]
-    ];
-    let s = `<svg class="bus" viewBox="0 0 ${VW} 252" role="img" aria-label="Vokabel-Bus: ${doneCount()} von ${TOTAL} gelernt">`;
-    s += `<rect class="roof" x="22" y="14" width="${bodyR - 30}" height="16" rx="8"/>`;
-    s += `<rect class="body" x="14" y="20" width="${bodyR - 14}" height="200" rx="20"/>`;
-    s += `<rect class="band" x="14" y="108" width="${bodyR - 14}" height="12"/>`;
-    units.forEach((u, i) => {
-      const [x, y, w] = pos[i];
-      const dy = i === units.length - 1 ? 10 : 0;
+    const unit = (short, c, items, done, started) => ({ short, c, n: items.length, done: items.filter(done).length, started: items.filter(started).length });
+    const lessons = LESSONS.map(l => unit(l.short, l.color, lessonWords(l.id), mastered, e => lvl(e) > 0 || recLvl(e) > 0));
+    const abc = unit('ABC', 'dunkelblau', LETTERS, letterDone, l => abcLvl(l) > 0);
+    // Each bus has 8 windows: 4 on the upper deck, 3 below and the wide front window under the destination sign.
+    // The first bus carries the ABC in front; more lessons fill a second (third …) bus.
+    const buses = [[...lessons.slice(0, 7), abc]];
+    for (let i = 7; i < lessons.length; i += 8) buses.push(lessons.slice(i, i + 8));
+    return buses.map((units, b) => oneBus(units, b)).join('');
+  }
+
+  function oneBus(units, b) {
+    const W = 70, H = 62, F = 98;
+    const pos = [[34, 40], [123.3, 40], [212.7, 40], [302, 40], [34, 128], [114, 128], [194, 128], [274, 128]];
+    const label = b === 0 ? `Vokabel-Bus: ${doneCount()} von ${TOTAL} gelernt` : `Bus ${b + 1} mit weiteren Lektionen`;
+    let s = `<svg class="bus" viewBox="0 0 400 252" role="img" aria-label="${label}">`;
+    s += '<rect class="roof" x="22" y="14" width="356" height="16" rx="8"/>';
+    s += '<rect class="body" x="14" y="20" width="372" height="200" rx="20"/>';
+    s += '<rect class="band" x="14" y="108" width="372" height="12"/>';
+    pos.forEach(([x, y], i) => {
+      const front = i === pos.length - 1, w = front ? F : W, dy = front ? 10 : 0, u = units[i], id = `win${b}-${i}`;
+      s += `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${H}" rx="7"/></clipPath>`;
+      s += `<g clip-path="url(#${id})"><rect class="glass" x="${x}" y="${y}" width="${w}" height="${H}"/>`;
+      if (!u) { s += '</g>'; return; }
       const light = H * u.started / u.n, solid = H * u.done / u.n;
-      s += `<clipPath id="win${i}"><rect x="${x}" y="${y}" width="${w}" height="${H}" rx="7"/></clipPath>`;
-      s += `<g clip-path="url(#win${i})"><rect class="glass" x="${x}" y="${y}" width="${w}" height="${H}"/>`;
       s += `<rect x="${x}" y="${(y + H - light).toFixed(1)}" width="${w}" height="${light.toFixed(1)}" style="fill:color-mix(in srgb, var(--g-${u.c}) 40%, var(--glass))"/>`;
       s += `<rect x="${x}" y="${(y + H - solid).toFixed(1)}" width="${w}" height="${solid.toFixed(1)}" style="fill:var(--g-${u.c})"/></g>`;
       s += `<text class="win-label" x="${x + w / 2}" y="${y + 26 + dy}">${esc(u.short)}${u.done === u.n ? ' ★' : ''}</text>`;
       s += `<text class="win-count" x="${x + w / 2}" y="${y + 46 + dy}">${u.done}/${u.n}</text>`;
     });
-    s += `<rect class="sign" x="${R - F}" y="128" width="${F}" height="20" rx="5"/><text class="sign-text" x="${R - F / 2}" y="142">GREENWICH</text>`;
-    s += `<circle class="lamp" cx="${bodyR - 7}" cy="204" r="5"/>`;
-    [92, bodyR - 74].forEach(cx => { s += `<circle class="tyre" cx="${cx}" cy="220" r="25"/><circle class="hub" cx="${cx}" cy="220" r="9"/>`; });
+    s += '<rect class="sign" x="274" y="128" width="98" height="20" rx="5"/><text class="sign-text" x="323" y="142">GREENWICH</text>';
+    s += '<circle class="lamp" cx="379" cy="204" r="5"/>';
+    [92, 312].forEach(cx => { s += `<circle class="tyre" cx="${cx}" cy="220" r="25"/><circle class="hub" cx="${cx}" cy="220" r="9"/>`; });
     return s + '</svg>';
   }
+
 
   // ---------- Views ----------
   function updatePoints() {
@@ -1185,11 +1250,11 @@
 
   function renderParents() {
     const done = WORDS.filter(mastered).length;
-    const seen = WORDS.filter(e => P.seen[e.en]).length;
-    const said = WORDS.filter(e => P.said[e.en]).length;
+    const seen = WORDS.filter(e => P.seen[e.key]).length;
+    const said = WORDS.filter(e => P.said[e.key]).length;
     const dots = n => `${'●'.repeat(n)}${'○'.repeat(MASTER - n)}`;
-    const rows = WORDS.slice().sort((a, b) => (P.wrong[b.en] || 0) - (P.wrong[a.en] || 0) || lvl(a) - lvl(b) || a.i - b.i)
-      .map(e => `<tr><td>${strip(e.en, color(e))}</td><td>${esc(e.de)}</td><td class="lv" aria-label="Schreiben Stufe ${lvl(e)} von ${MASTER}">${dots(lvl(e))}</td><td class="lv" aria-label="Erkennen Stufe ${recLvl(e)} von ${MASTER}">${dots(recLvl(e))}</td><td class="num">${P.wrong[e.en] || 0}</td></tr>`).join('');
+    const rows = WORDS.slice().sort((a, b) => (P.wrong[b.key] || 0) - (P.wrong[a.key] || 0) || lvl(a) - lvl(b) || a.i - b.i)
+      .map(e => `<tr><td>${strip(e.en, color(e))}</td><td>${esc(e.de)}</td><td class="lv" aria-label="Schreiben Stufe ${lvl(e)} von ${MASTER}">${dots(lvl(e))}</td><td class="lv" aria-label="Erkennen Stufe ${recLvl(e)} von ${MASTER}">${dots(recLvl(e))}</td><td class="num">${P.wrong[e.key] || 0}</td></tr>`).join('');
     const reset = resetAsk
       ? `<div class="confirm"><strong>Wirklich den ganzen Fortschritt löschen?</strong><span>Punkte, Rekord, Alphabet und alle gelernten Vokabeln werden auf null gesetzt.</span><div class="row"><button class="btn" data-act="resetYes">Ja, alles löschen</button><button class="btn ghost" data-act="resetNo">Abbrechen</button></div></div>`
       : `<button class="btn ghost" data-act="resetAsk">Fortschritt zurücksetzen</button>`;
@@ -1320,9 +1385,9 @@
       if (!ok) round.mistakes.push(q.l);
     } else {
       const e = q.e;
-      P.rec[e.en] = ok ? Math.min(MASTER, recLvl(e) + 1) : 0;
-      P.last[e.en] = Date.now();
-      if (!ok) { P.wrong[e.en] = (P.wrong[e.en] || 0) + 1; round.mistakes.push(e); }
+      P.rec[e.key] = ok ? Math.min(MASTER, recLvl(e) + 1) : 0;
+      P.last[e.key] = Date.now();
+      if (!ok) { P.wrong[e.key] = (P.wrong[e.key] || 0) + 1; round.mistakes.push(e); }
     }
     score(ok);
     noteMastered(q.l || q.e, newly);
@@ -1351,9 +1416,9 @@
     let newly = false;
     if (q.type === 'type') {
       const before = mastered(e);
-      if (res.kind === 'ok' && !hinted) { P.prod[e.en] = Math.min(MASTER, lvl(e) + 1); P.rec[e.en] = MASTER; }
-      else if (res.kind === 'wrong') { P.prod[e.en] = 0; P.wrong[e.en] = (P.wrong[e.en] || 0) + 1; }
-      P.last[e.en] = Date.now();
+      if (res.kind === 'ok' && !hinted) { P.prod[e.key] = Math.min(MASTER, lvl(e) + 1); P.rec[e.key] = MASTER; }
+      else if (res.kind === 'wrong') { P.prod[e.key] = 0; P.wrong[e.key] = (P.wrong[e.key] || 0) + 1; }
+      P.last[e.key] = Date.now();
       newly = !before && mastered(e);
     }
     const ok = res.kind === 'ok';
@@ -1375,7 +1440,7 @@
   function selfRate(ok) {
     if (!round || round.answered) return;
     const e = round.q.e;
-    if (ok) P.said[e.en] = (P.said[e.en] || 0) + 1;
+    if (ok) P.said[e.key] = (P.said[e.key] || 0) + 1;
     score(ok, 5);
     round.marks[round.idx] = ok ? 'ok' : 'almost';
     const again = !ok && retry(e);
@@ -1446,7 +1511,7 @@
     c.height = H * dpr;
     ctx.scale(dpr, dpr);
     const cs = getComputedStyle(document.documentElement);
-    const cols = ['rot', 'gelb', 'gruen', 'hellblau', 'rosa', 'lila', 'orange', 'dunkelblau', 'tuerkis', 'koralle', 'sand'].map(g => cs.getPropertyValue(`--g-${g}`).trim());
+    const cols = ['rot', 'gelb', 'gruen', 'hellblau', 'rosa', 'lila', 'orange', 'dunkelblau', 'tuerkis', 'koralle', 'sand', 'beere', 'petrol'].map(g => cs.getPropertyValue(`--g-${g}`).trim());
     const parts = Array.from({ length: 130 }, () => ({
       x: W / 2 + (Math.random() - 0.5) * 160, y: H * 0.3,
       vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 13 - 4,
@@ -1498,7 +1563,7 @@
     letter: i => { abcSel = Number(i); render(); speak(letterSay(LETTERS[abcSel].c)); },
     flip: () => {
       learn.open = !learn.open;
-      if (learn.open) { P.seen[learn.list[learn.i].en] = true; save(); }
+      if (learn.open) { P.seen[learn.list[learn.i].key] = true; save(); }
       render();
     },
     prevCard: () => { if (learn.i > 0) { learn.i--; learn.open = false; render(); autoSay(learn.list[learn.i]); } },
