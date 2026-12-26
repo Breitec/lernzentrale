@@ -10,7 +10,7 @@
 <link rel="icon" href="/lernzentrale/icon.png">
 <style>:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }</style>
 <title>Vokabel-Bus</title>
-<meta name="description" content="Englisch, Vokabeln aus dem Heft: 269 Wörter und Sätze hören, nachsprechen und schreiben, dazu das Alphabet.">
+<meta name="description" content="Englisch, Vokabeln aus dem Heft: 295 Wörter und Sätze hören, nachsprechen und schreiben, dazu das Alphabet.">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -53,6 +53,7 @@
     --g-sand: #e0b884;
     --g-beere: #d9799b;
     --g-petrol: #4fa3a5;
+    --g-olive: #b5b159;
     --f-hand: 'Playpen Sans', 'Chalkboard SE', 'Comic Sans MS', cursive;
     --f-body: 'Andika', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
     --radius: 14px;
@@ -327,7 +328,8 @@
     { id: 'treffen', label: 'Treffen & Spielen', short: 'Treffen', color: 'koralle' },
     { id: 'hobbys', label: 'Hobbys & Schulsachen', short: 'Hobbys', color: 'sand' },
     { id: 'schule', label: 'In der Schule', short: 'Klasse', color: 'beere' },
-    { id: 'essen', label: 'Essen & Taschengeld', short: 'Essen', color: 'petrol' }
+    { id: 'essen', label: 'Essen & Schulfächer', short: 'Essen', color: 'petrol' },
+    { id: 'pause', label: 'In der Mittagspause', short: 'Pause', color: 'olive' }
   ];
 
   // [lesson, English, German, options] – exactly the notebook entries, spelling corrected (see README).
@@ -612,7 +614,34 @@
     ['essen', 'whose', 'wessen'],
     ['essen', 'German students are lucky.', 'Deutsche Schüler haben Glück.'],
     ['essen', 'lesson', 'Unterrichtsstunde; Schulstunde; Unterricht'],
-    ['essen', 'building', 'Gebäude']
+    ['essen', 'building', 'Gebäude'],
+    ['essen', 'skill', 'Fähigkeit'],
+    ['essen', 'mediation', 'Mediation'],
+    ['essen', 'Art', 'Kunst', { key: 'Art (Kunst)' }],
+    ['essen', 'English', 'Englisch'],
+    ['essen', 'German', 'Deutsch', { key: 'German (Deutsch)' }],
+    ['essen', 'Geography', 'Erdkunde'],
+    ['essen', 'Maths', 'Mathematik'],
+    ['essen', 'Science', 'Naturwissenschaften'],
+    ['essen', 'Music', 'Musik'],
+    ['essen', 'Latin', 'Latein'],
+
+    ['pause', 'French', 'Französisch'],
+    ['pause', 'History', 'Geschichte', { tip: 'Schulfach' }],
+    ['pause', 'PE', 'Sport', { say: 'P. E.', tip: 'Schulfach, zwei Buchstaben' }],
+    ['pause', 'RE', 'Religion', { say: 'R. E.', tip: 'Schulfach, zwei Buchstaben' }],
+    ['pause', 'to stare', 'starren; anstarren'],
+    ['pause', 'rude', 'unhöflich; unverschämt'],
+    ['pause', 'funny', 'lustig; witzig', { ok: ['fun'] }],
+    ['pause', 'to sit', 'sitzen'],
+    ['pause', 'lunch break', 'Mittagspause'],
+    ['pause', 'them', 'sie (Pl.); ihnen'],
+    ['pause', 'to forget', 'vergessen'],
+    ['pause', 'to do', 'machen; tun'],
+    ['pause', 'fun', 'lustig; witzig; fröhlich', { ok: ['funny'] }],
+    ['pause', 'into', 'in; in … hinein'],
+    ['pause', 'alone', 'allein; ohne fremde Hilfe'],
+    ['pause', 'to bring', 'bringen; mitbringen']
   ];
 
   // Alphabet box from the notebook: [letter, IPA, memory aid]
@@ -744,7 +773,9 @@
   const weightLetter = l => WEIGHT[abcLvl(l)];
 
   function distractors(e, n) {
-    const others = WORDS.filter(x => x !== e && x.kind === e.kind && x.de !== e.de);
+    // Never offer a second right answer: same English on another card (no, Art) or an accepted alternative (fun/funny)
+    const right = [e.en, ...(e.ok || [])].map(a => norm(a));
+    const others = WORDS.filter(x => x !== e && x.kind === e.kind && x.de !== e.de && !right.includes(norm(x.en)));
     const same = shuffle(others.filter(x => x.l === e.l)).slice(0, 2);
     const rest = shuffle(others.filter(x => !same.includes(x)));
     return [...same, ...rest].slice(0, n);
@@ -1511,7 +1542,7 @@
     c.height = H * dpr;
     ctx.scale(dpr, dpr);
     const cs = getComputedStyle(document.documentElement);
-    const cols = ['rot', 'gelb', 'gruen', 'hellblau', 'rosa', 'lila', 'orange', 'dunkelblau', 'tuerkis', 'koralle', 'sand', 'beere', 'petrol'].map(g => cs.getPropertyValue(`--g-${g}`).trim());
+    const cols = ['rot', 'gelb', 'gruen', 'hellblau', 'rosa', 'lila', 'orange', 'dunkelblau', 'tuerkis', 'koralle', 'sand', 'beere', 'petrol', 'olive'].map(g => cs.getPropertyValue(`--g-${g}`).trim());
     const parts = Array.from({ length: 130 }, () => ({
       x: W / 2 + (Math.random() - 0.5) * 160, y: H * 0.3,
       vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 13 - 4,
